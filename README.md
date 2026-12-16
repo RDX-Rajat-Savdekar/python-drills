@@ -5,7 +5,7 @@ and the Python behind LLD and code comprehension. Each **drill** is a tiny snipp
 your head, predict the output, then check.
 
 - **Practice in the browser:** [QBank · Python Drills](https://rdx-rajat-savdekar.github.io/QBank/pydrills). You can run each drill, predict its output and step through the dry run.
-- **Watch:** the "Python Drill for DSA" playlist on YouTube. There is one video per section.
+- **Watch:** [Python Drill for DSA](https://www.youtube.com/playlist?list=PLU0tIPU63wxI) on YouTube. There is one video per section; it starts with [01 Core I](https://youtu.be/vzr96U8BNAk).
 
 ## Sections
 | Part | Sections |
