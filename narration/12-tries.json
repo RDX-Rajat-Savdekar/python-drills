@@ -1,0 +1,260 @@
+{
+ "section": "12-tries",
+ "drills": {
+  "trie-01": {
+   "narration": "A trie as nested dicts. Here root is an empty dict, and node starts as root. We loop over the letters of the string c, a, t. Each step sets node to node dot setdefault of ch, with an empty dict as the default. Then we print root. Pause and predict the output. Trace it. For c, root gets a key c holding an empty dict, and node moves into it. Then a goes inside that, and t inside that. The output is: c maps to a, which maps to t, which maps to an empty dict. Gotcha: each dict level is one letter, so walking a word means indexing one dict per character. Implement Trie starts here.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "trie-02": {
+   "narration": "Insert with setdefault and root. Here root is an empty dict. For each word in to and tea, node starts at root. For each letter, node moves to node dot setdefault of ch, with an empty dict. After the letters, we set node of dollar to True. Then we print root. Pause and predict the output. Trace it. To builds t, then o, then the end marker. Tea reuses t, branches to e, then a, and gets its own marker. The output is: t maps to o with a dollar True, and to e, a, with a dollar True. Gotcha: keep root separate and walk with node, because reassigning root loses the trie.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "trie-03": {
+   "narration": "The end marker. Here root already holds the word to, as t, then o, then dollar True. The word is to, and node starts at root. For each letter, node becomes node dot get of ch, with an empty dict as the fallback. Then we print whether dollar is in node. Then whether dollar is in root of t. Pause and predict the output. Trace it. After t and o, node is the dict holding the marker, so the first check is True. Root of t is only the middle node, with no marker. The output is: True, then False. Gotcha: reaching the end of a path is not enough. Check the dollar marker, or prefixes look like words.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "trie-04": {
+   "narration": "The TrieNode class. Here TrieNode has an init that sets children to an empty dict and is end to False. Root is a new TrieNode. We set root dot children of a to another TrieNode. Then we set that node's is end to True. Last, we print the list of root dot children, root dot is end, and the a node's is end. Pause and predict the output. Trace it. The only child key is a. Root never ended a word, so it stays False. The a node was marked True. The output is: the list a, then False, then True. Gotcha: give each node its own children dict, because a shared default would link every node together.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "trie-05": {
+   "narration": "Insert, search and startswith. Here a Trie holds a root TrieNode. Insert adds a node per letter with setdefault, and marks the last one as the end. Walk follows a string and returns None if a letter is missing. We insert apple. First we print whether walk of apple exists and is an end. Then whether walk of app is an end, and whether walk of app exists at all. Pause and predict the output. Trace it. Apple is found and ends there. App exists on the path, but its node is not an end. The output is: True. Then False, True. Gotcha: search needs is end at the last node, while startswith only needs the path to exist.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "trie-06": {
+   "narration": "Search versus prefix check. Here we build apple into a dict trie, one nested dict per letter, and put a dollar marker at the end. Walk takes a string and follows it from root. It returns None if a letter is missing, otherwise the node. We print two things for the string app. Whether dollar is in the walked node, using an empty dict if None. And whether the walk is not None. Pause and predict the output. Trace it. The path for app exists, so the second check is True. But that node has no dollar marker, so the first is False. The output is: False, True. Gotcha: a word that is only a prefix of stored words is not found by search.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "trie-07": {
+   "narration": "A defaultdict trie. Here make returns a defaultdict whose default factory is make itself. Root is make called. We touch root of a, then of b, and print the list of root, and the list of root of a. Then we test whether z is in root, and print it. Then we touch root of z, and print the same test again. Pause and predict the output. Trace it. The first prints show a, then b. A membership test never creates a key, so z is missing. But indexing z creates it. The output is: the list a, and the list b. Then False. Then True. Gotcha: looking up a missing key with defaultdict creates it, so a search can silently grow the trie.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "trie-08": {
+   "narration": "Count words per prefix. Here root is an empty dict. For each word in ab, abc and b, node starts at root. For each letter, node becomes node dot setdefault of ch, with a dict holding a hash key at zero. Then we add one to that node's hash count. We print the counts for root a, for root a b, and for root b. Pause and predict the output. Trace it. Ab and abc both pass through a, so a is two. They both pass through b under a, so that is two. The word b alone gives one. The output is: two, two, one. Gotcha: increment a count on every node you pass, including the last one, to count words by prefix.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "trie-09": {
+   "narration": "A wildcard search skeleton. Here root holds cat and cup, each with a dollar marker. Find takes a node and a word. An empty word returns whether dollar is in the node. A dot tries every child except dollar, using any. Any other letter must be in node, and is followed. We print find of c dot p, c dot t, and c dot n. Pause and predict the output. Trace it. C dot p tries a, then u, and cup matches. C dot t matches cat. C dot n fails in both branches. The output is: True, True, False. Gotcha: on a dot, try every child with recursion. On a letter, follow only that child.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "trie-10": {
+   "narration": "Collect all words under a prefix. Here root holds ab, abc, and a separate branch z. Node is root of a, then b. Out is an empty list. Dfs loops over the sorted keys. A dollar key appends the letters so far. Any other key recurses with the letter added. We call dfs on node with the string a b, then print out. Pause and predict the output. Trace it. Dollar sorts first, so ab is added. Then c leads to abc, which adds a second word. The output is: the list ab, abc. Gotcha: walk to the prefix node first, then dfs below it, passing the letters so far. Search Suggestions uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "trie-01",
+    "trie-02",
+    "trie-03",
+    "trie-04",
+    "trie-05",
+    "trie-06",
+    "trie-07",
+    "trie-08",
+    "trie-09",
+    "trie-10"
+   ],
+   "title": "Prefix trees, end to end",
+   "subtitle": "tries \u00b7 prefixes \u00b7 wildcards",
+   "items": [
+    "Trie as nested dicts",
+    "Insert with setdefault",
+    "End marker dollar",
+    "TrieNode class",
+    "Insert, search, startswith",
+    "Search vs prefix check",
+    "defaultdict trie",
+    "Count words per prefix",
+    "Wildcard search skeleton",
+    "Collect words under a prefix"
+   ],
+   "map": "This is Python Drill for DSA, episode seventeen. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twelve, Tries. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twelve, Tries. Ten drills on three ideas. First, building a trie: nested dicts, setdefault, and the root and node split. Second, searching: end markers, the TrieNode class, search versus startswith, and the defaultdict trap. Third, going further: prefix counts, wildcard search and collecting every word under a prefix. Let's begin.",
+   "recap": "Let's recap the traps. One: each dict level is one letter, so walking a word indexes one dict per character. Two: keep root separate and walk with node, or the trie is lost. Three: reaching the end of a path is not enough, so check the end marker. Four: give each node its own children dict. Five: a word that is only a prefix is not found by search. Six: looking up a missing key in a defaultdict creates it. Seven: increment a count on every node you pass, to count by prefix. Eight: on a dot, try every child with recursion. Nine: walk to the prefix node first, then dfs below it. Next time, Graphs part one begins section thirteen. Until then, practise all ten of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "trie-01",
+    "trie-02",
+    "trie-03",
+    "trie-04",
+    "trie-06",
+    "trie-07",
+    "trie-08",
+    "trie-09",
+    "trie-10"
+   ],
+   "summary": "Tries of Python Drill for DSA: 10 drills on prefix trees built from nested dicts and a TrieNode class, insert with setdefault, end markers, search versus startswith, the defaultdict trap, prefix counts, wildcard search and collecting every word under a prefix. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 17 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

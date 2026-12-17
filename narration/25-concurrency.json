@@ -1,0 +1,490 @@
+{
+ "section": "25-concurrency",
+ "drills": {
+  "conc-01": {
+   "narration": "Lost update. Here count starts at zero. Thread A reads count into a. Thread B reads count into b, before A has written anything. Then count is set to a plus one. Then count is set to b plus one. Then we print count. Pause and predict the output. Trace it. Both a and b hold zero. A writes one. B also writes one, computed from the stale zero, so A's update is overwritten. Two increments, but count only moved once. The output is one. Gotcha: count plus equals one is read, add, write. Two threads can read the same old value, and one update is lost. This is the idea behind every answer that says it needs a lock.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-02": {
+   "narration": "Thread start and join. Here we import threading. The function work prints worker. Then t is a Thread with target work. We call t dot start, then t dot join, then print main done. Pause and predict the output. Trace it. Start launches the new thread, which runs work and prints worker. Join makes main wait until that thread has finished. Only then does main print its last line. The output is worker, then main done. Gotcha: start launches the thread, and join waits for it. Without join, main may finish first. LLD questions about running workers rely on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-03": {
+   "narration": "Thread args and results. Here res is a list of three Nones. The function work takes i and stores i times i into slot i of res. We build three threads, one for each i in range three, passing args as the tuple i, comma. We start them all, then join them all. Then we print res. Pause and predict the output. Trace it. Each thread writes only its own slot. Zero squared is zero, one squared is one, two squared is four. The output is the list zero, one, four. Gotcha: pass args as a tuple, with the trailing comma. Threads cannot return values, so write into a pre sized list slot. Parallel fetches use this shape.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-04": {
+   "narration": "Lock makes the counter exact. Here count is zero, and lock is a threading Lock. The function bump declares count global, then loops one thousand times. Each time, with lock, it does count plus equals one. We start four threads running bump, join them all, and print count. Pause and predict the output. Trace it. Only one thread at a time can hold the lock, so each read, add and write finishes before another begins. Four threads times one thousand is four thousand. The output is four thousand. Gotcha: wrap the read, modify, write in with lock. The GIL does not make count plus equals one atomic. Bank accounts and rate limiters need this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-05": {
+   "narration": "With lock releases on error. Here lock is a threading Lock. In a try block, with lock, we raise ValueError with the message oops. We catch ValueError and print caught. Then we print lock dot locked. Pause and predict the output. Trace it. The with block enters, taking the lock. The raise jumps out of the block, and with releases the lock on the way out. The except branch prints caught. By then the lock is free, so locked is False. The output is caught, then False. Gotcha: with lock releases even when the body raises. Manual acquire and release can leak the lock. This matters for critical sections that can throw.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-06": {
+   "narration": "Lock is not re-entrant. Here lock is a threading Lock, and we acquire it. Then we print lock dot acquire with blocking False. We release the lock. Then we print acquire with blocking False again. Pause and predict the output. Trace it. The first acquire takes the lock. The second try, in the same thread, is refused, and blocking False returns False instead of waiting. Release frees it. The next try succeeds and returns True. The output is False, then True. Gotcha: re acquiring a held Lock in the same thread blocks forever. Here blocking False just shows it is refused. It bites when method A locks and calls method B, which also locks.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-07": {
+   "narration": "RLock allows re entry. Here rlock is a threading RLock. The function outer does with rlock, then calls inner. The function inner also does with rlock, then prints inner ok. We call outer. Pause and predict the output. Trace it. Outer takes the rlock. Inner asks for the same rlock, from the same thread. An RLock counts holds per thread, so this succeeds instead of deadlocking. Inner prints, and both with blocks release in turn. The output is inner ok. Gotcha: an RLock can be re acquired by the thread that holds it. A locked method can call another locked method. Synchronized methods that call each other need this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-08": {
+   "narration": "Class with a lock per instance. Here Counter has an init that sets underscore n to zero and underscore lock to a new Lock. The method inc does with self underscore lock, then adds one to self underscore n. We make c, then three threads. Each runs a lambda that calls c dot inc, five hundred times. We start and join them all, then print c dot underscore n. Pause and predict the output. Trace it. Every inc holds the same lock. Three times five hundred is fifteen hundred. The output is one thousand five hundred. Gotcha: create the lock in init, one per object, and guard every method that touches shared state.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-09": {
+   "narration": "Queue basics. Here we import queue, and q is a new Queue. We put a, then put b. We print q dot get and q dot qsize. Then we call q dot get again, and discard it. In a try, q dot get underscore nowait, and on queue dot Empty we print Empty. Pause and predict the output. Trace it. Queue is first in, first out. The first get returns a, and one item is left. The second get removes b. Now the queue is empty, so get nowait raises Empty. The output is a and one, then Empty. Gotcha: Queue is a thread safe FIFO. Get blocks when empty, while get nowait raises. Worker pipelines use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-10": {
+   "narration": "Producer and consumer. Here q is a Queue and out is an empty list. The consumer loops while the item from q dot get is not None, and appends item times ten to out. We start the consumer thread. The main thread puts zero, one and two, then puts None, and joins the thread. Then we print out. Pause and predict the output. Trace it. The consumer takes zero, one, two in order, and stores zero, ten, twenty. Then it receives None, which ends the loop, and the thread exits. The output is the list zero, ten, twenty. Gotcha: send a sentinel, here None, to tell the consumer to stop. Otherwise it blocks forever on get. Logging workers and job dispatchers use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-11": {
+   "narration": "Task done and join. Here q is a Queue and done is an empty list. The worker loops forever: it gets x, appends it to done, and calls q dot task done. We start it as a daemon thread. Then we put zero, one and two, call q dot join, and print done. Pause and predict the output. Trace it. Join blocks until task done has been called once per put, three times. Then main prints. The output is the list zero, one, two. Gotcha: q dot join waits until every item has been matched by task done, so count your calls carefully.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-12": {
+   "narration": "Bounded queue. Here q is a Queue with maxsize two. We put one, then put two. We print q dot full. In a try, we call put nowait with three, and on queue dot Full we print Full. Pause and predict the output. Trace it. After two puts, the queue holds its maximum. So full is True. Put nowait cannot wait for room, so it raises Full, and we print Full. The output is True, then Full. Gotcha: Queue with maxsize makes put block when full, and put nowait raises queue dot Full. This gives you backpressure, as in a bounded buffer or a rate limiter.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-13": {
+   "narration": "Threading Event. Here ready is a threading Event, and log is an empty list. The waiter calls ready dot wait, then appends go to log. We start the waiter thread. Main appends setup, then calls ready dot set, then joins. Finally we print log and ready dot is set. Pause and predict the output. Trace it. The waiter starts, then blocks on wait. Main appends setup, then sets the event, which wakes the waiter. It appends go. The event stays set. The output is the list setup, go, and True. Gotcha: an Event is a flag that threads can wait on. Wait blocks until another thread calls set. Start signals and shutdown flags use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-14": {
+   "narration": "Executor map keeps order. Here sq returns x times x. With a ThreadPoolExecutor of three workers, we print a list of pool dot map of sq over one, two, three, four. Pause and predict the output. Trace it. Four tasks run on three workers, in any timing. But map hands results back in the order of the inputs. One squared is one, two squared is four, three squared is nine, four squared is sixteen. The output is the list one, four, nine, sixteen. Gotcha: pool dot map returns results in input order, regardless of which task finishes first. Parallel downloads and batch processing rely on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-15": {
+   "narration": "Submit and future result. Here risky raises ValueError with the message bad two when x is two, and otherwise returns x. With a pool of two workers, we submit risky for one and for two, keeping the futures. We print the result of the first future. In a try, we ask for the result of the second, and on ValueError as e, we print ValueError and e. Pause and predict the output. Trace it. The second task raised inside its thread, and result re raises that error in main. The output is one, then ValueError bad two. Gotcha: submit returns a Future. Result waits for the value and re raises any exception from the task.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-16": {
+   "narration": "Threads share memory. Here shared is an empty list. The function add appends x to shared. We create three threads, one for each i in range three, with args i. We start them all, join them all, and print sorted shared. Pause and predict the output. Trace it. All three threads append to the very same list. Their order may vary, so we sort before printing. Each of zero, one and two lands exactly once. The output is the list zero, one, two. Gotcha: threads see the same objects. List dot append from several threads is safe, but plus equals on a number is not. This is the heart of choosing threading versus multiprocessing.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-17": {
+   "narration": "Singleton with double checked locking. Here Config has a class attribute underscore inst, set to None, and a class lock. The class method get checks if underscore inst is None. If so, it takes the lock, checks again, and only then sets underscore inst to cls called. It returns underscore inst. We print whether Config dot get is Config dot get. Pause and predict the output. Trace it. The first call locks, checks again, and builds one object. The second call skips the lock. Both return the same object. The output is True. Gotcha: check, lock, check again. The outer check avoids locking every call, and the inner check prevents double creation.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-18": {
+   "narration": "Singleton via new. Here Logger has a class attribute underscore inst, set to None. The method dunder new takes cls. If underscore inst is None, it builds one with super dot dunder new of cls. Then it returns underscore inst. We print whether Logger called is Logger called. Pause and predict the output. Trace it. The first call creates the object and stores it. The second call finds it stored, and returns that same one. So both calls give the identical object. The output is True. Gotcha: dunder new builds the object. Returning the stored instance makes every Class call return the same one. This is the Singleton pattern for a shared logger.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-19": {
+   "narration": "Semaphore limits concurrency. Here sem is a threading Semaphore of two. We print sem dot acquire with blocking False, twice, on one line. Then we print one more acquire with blocking False. Then we release, and print another acquire with blocking False. Pause and predict the output. Trace it. Two permits are available, so the first two acquires both return True. The third finds zero permits and returns False. Release gives one permit back. The last acquire takes it and returns True. The output is True True, then False, then True. Gotcha: Semaphore of n lets at most n holders in. Acquire decrements the permit count and release increments it. Connection pools and parking lot slots use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "conc-20": {
+   "narration": "Condition wait and notify. Here cond is a threading Condition, and items is an empty list. The consumer takes the condition, loops while items is empty and calls cond dot wait, then prints got and items dot pop. We start it. Main takes the condition, appends job, calls notify, and joins. Pause and predict the output. Trace it. The consumer sees an empty list and waits, releasing the lock. Main adds job and notifies. The consumer wakes, re checks the list, which now has job, and pops it. The output is got job. Gotcha: wait must be called holding the condition, and the predicate must be re checked in a while loop. Blocking queue and bounded buffer implementations are built on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "conc-01",
+    "conc-02",
+    "conc-03",
+    "conc-04",
+    "conc-05",
+    "conc-06",
+    "conc-07",
+    "conc-08",
+    "conc-09",
+    "conc-10",
+    "conc-11",
+    "conc-12",
+    "conc-13",
+    "conc-14",
+    "conc-15",
+    "conc-16",
+    "conc-17",
+    "conc-18",
+    "conc-19",
+    "conc-20"
+   ],
+   "title": "Threads, locks, queues, singletons",
+   "subtitle": "threads \u00b7 locks \u00b7 queues \u00b7 executors",
+   "items": [
+    "Lost update race",
+    "Thread start and join",
+    "Thread args and results",
+    "Lock makes counter exact",
+    "with lock releases on error",
+    "Lock is not re-entrant",
+    "RLock allows re-entry",
+    "Lock per instance",
+    "queue.Queue basics",
+    "Producer and consumer",
+    "task_done and join",
+    "Bounded queue",
+    "threading.Event",
+    "Executor map keeps order",
+    "submit and future.result",
+    "Threads share memory",
+    "Double-checked singleton",
+    "Singleton via __new__",
+    "Semaphore limits concurrency",
+    "Condition wait and notify"
+   ],
+   "map": "This is Python Drill for DSA, episode thirty five. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty five, Concurrency. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty five, Concurrency, the last section of Part B. Twenty drills on four ideas. First, threads and the lost update race. Second, locks: Lock, RLock, and a lock per object. Third, coordination: queues, producers and consumers, Event, Semaphore and Condition. Fourth, thread pools with futures, and the Singleton pattern. Let's begin.",
+   "recap": "Let's recap the traps. One: count plus equals one is not atomic, so two threads can lose an update. Two: threads cannot return values, so write into a pre sized list slot. Three: with lock releases the lock even when the body raises. Four: a plain Lock is not re entrant, so use an RLock when a locked method calls another. Five: a consumer blocks forever unless you send a sentinel. Six: q dot join needs one task done for every item. Seven: pool dot map keeps input order, and result re raises task errors. Eight: double checked locking checks, locks, then checks again. Nine: wait on a Condition inside a while loop. That was the final episode of Python Drill for DSA. Thank you for watching. Practise all twenty of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "conc-01",
+    "conc-03",
+    "conc-05",
+    "conc-06",
+    "conc-10",
+    "conc-11",
+    "conc-15",
+    "conc-17",
+    "conc-20"
+   ],
+   "summary": "Concurrency of Python Drill for DSA: 20 drills on threads, start and join, the lost update race, Lock and RLock, a lock per object, queue dot Queue, producers and consumers, task_done, Event, Semaphore, Condition, ThreadPoolExecutor with futures, and the Singleton pattern. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 35, the final episode of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

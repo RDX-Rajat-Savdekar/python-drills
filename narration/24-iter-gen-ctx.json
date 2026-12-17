@@ -1,0 +1,950 @@
+{
+ "section": "24-iter-gen-ctx",
+ "drills": {
+  "gen-01": {
+   "narration": "Iter and next. Here it is iter of the list ten, twenty. We print next of it, twice. Then we print list of it. Pause and predict the output. Trace it. Iter gives a list iterator that remembers its position. The first next gives ten, the second gives twenty. Now the iterator is used up, so list of it is empty. The output is ten, twenty, and an empty list. Gotcha: each next advances the iterator, and it never goes backwards. Interviews use it for manual traversal and peeking at the first item.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-02": {
+   "narration": "StopIteration at the end. Here it is iter of the list with one item, one. We call next of it once and ignore the result. In a try, we call next again, and on StopIteration we print StopIteration. Last, we print next of it with the default done. Pause and predict the output. Trace it. The first next consumes the only item. The second next has nothing left, so it raises. The third passes a default, so it returns that instead. The output is StopIteration, then done. Gotcha: next past the end raises StopIteration, and a default value avoids it. Finding a first match uses next with a default.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-03": {
+   "narration": "What a for loop really does. Here it is iter of the string a, b. Then a while True loop. In a try we set ch to next of it. On StopIteration we break. Otherwise we print ch. Pause and predict the output. Trace it. First next gives a, we print it. Second next gives b, we print it. The third next raises StopIteration, and we break out. The output is a, then b. Gotcha: a for loop calls iter once, then calls next until StopIteration, which it swallows silently. Knowing this explains every loop, and custom iterables.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-04": {
+   "narration": "Iterable versus iterator. Here nums is the list one, two, and it is iter of nums. First we print whether iter of nums is nums, and whether iter of it is it. Then we print list of it twice. Then list of nums twice. Pause and predict the output. Trace it. A new iterator is not the list itself, so False. But an iterator returns itself, so True. The first list drains it, and the second finds it empty. The output is False, True. Then one, two, and empty. Then one, two, and one, two. Gotcha: a list can be iterated many times, but an iterator is used up by one pass.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-05": {
+   "narration": "Generator function with yield. Here count up yields one, then yields two. We call it to get g. We print the type name of g. Then we print next of g twice. Last, we print list of a fresh count up call. Pause and predict the output. Trace it. Calling the function runs none of its body. It just builds a generator object. Each next runs up to the following yield. The output is generator. Then one, two. Then the list one, two. Gotcha: a function with yield returns a generator, and no body code runs until you ask for a value. Tree traversals use yield for lazy sequences.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-06": {
+   "narration": "Generators run lazily. Here gen prints start, yields one, prints middle, yields two, then prints end. We make g, then print created. Then we print next of g, and again next of g. Pause and predict the output. Trace it. Making g runs nothing, so created prints first. The first next runs the body, prints start, and hands back one. We print that one. The second next prints middle, and hands back two. The end line never runs. The output is created, start, one, middle, two. Gotcha: code runs only up to the next yield on each call, so output interleaves with the consumer. Interviewers love tracing yield code.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-07": {
+   "narration": "A generator is exhausted after one pass. Here g is a generator expression, x times x for x in range three. We print list of g, then list of g again. Then we print the sum of a fresh generator, x times x over range three. Pause and predict the output. Trace it. The first list pulls zero, one, four, and drains g. The second list finds nothing left. The sum builds its own new generator, so it gets zero plus one plus four. The output is the list zero, one, four. Then an empty list. Then five. Gotcha: looping over a generator a second time yields nothing, so call the function again for a fresh one. Reusing one by mistake is common.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-08": {
+   "narration": "Map, zip and filter are one shot. Here m is map of str over one, two. We print list of m twice. Then z is zip of the string a, b with one, two, and we print the length of list z twice. Last, len of a map raises, and we print TypeError and its message. Pause and predict the output. Trace it. The first list drains m, so the second is empty. Zip does the same, two then zero. Len on a map fails. The output is one, two as strings, then an empty list. Then two, zero. Then TypeError, object of type map has no len. Gotcha: in Python three these return iterators, so reusing them finds nothing.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-09": {
+   "narration": "Generator expression versus list comprehension. Here we import sys. The list lst is x for x in range a thousand, and gen is the same in round brackets. We print whether the size of gen is less than the size of lst. Then we print the sum of gen and the sum of lst. Then the type name of gen. Pause and predict the output. Trace it. The generator is tiny, the list holds a thousand items. Both sums match. The output is True. Then four hundred ninety nine thousand, five hundred, twice. Then generator. Gotcha: a generator expression is lazy and tiny, while a list comprehension builds everything immediately.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-10": {
+   "narration": "Generator expressions are lazy. Here check prints check and x, and returns whether x is greater than one. any big is any of check x for x in one, two, three. We print any big. Then lst is a list comprehension of check x over the same items. Pause and predict the output. Trace it. Any pulls items one at a time. Check one is false, check two is true, so any stops. Check three never runs. The list calls all three. The output is check one, check two, True. Then check one, check two, check three. Gotcha: a generator does no work until consumed, while a list comprehension does it all up front.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-11": {
+   "narration": "A generator expression as the sole argument. Here words is a, b c d, e f. We print max of the length of w for w in words. Then we join with a dash the uppercase of each w. Last, max of words by key len, with the generator in its own brackets. Pause and predict the output. Trace it. The longest length is three. The join uppercases and dashes them. Max with a key returns the word itself. The output is three. Then A dash B C D dash E F. Then b c d. Gotcha: pass a bare generator expression to sum, max, min, any or join, with no extra brackets.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-12": {
+   "narration": "Yield from delegates. Here inorder takes a tree t. If t exists, it yields from inorder of the left child, yields the value, then yields from inorder of the right child. The tree has node two, with one on the left and three on the right. We print list of inorder tree. Pause and predict the output. Trace it. We visit the left subtree first and yield one. Then the root yields two. Then the right subtree yields three. Empty children yield nothing. The output is the list one, two, three. Gotcha: yield from sub hands out every item of sub in turn. It is the clean way to recurse in generators. Inorder traversal and flattening nested lists use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-13": {
+   "narration": "Infinite generator with islice. Here we import islice. Naturals sets n to zero, then loops forever, yielding n and adding one. We print list of islice of naturals, five. Then list of islice of naturals, from two to four. Pause and predict the output. Trace it. Islice takes only five items, then stops pulling, so the infinite loop never hangs. Each call makes a fresh generator starting at zero. The second slice skips zero and one, and keeps two and three. The output is zero, one, two, three, four. Then two, three. Gotcha: an infinite generator is fine if you only take what you need, and islice slices an iterator. Use it for id generators and fibonacci streams.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-14": {
+   "narration": "A custom iterator class. Here Countdown stores n. Its dunder iter returns self. Its dunder next raises StopIteration when n is zero. Otherwise it subtracts one from n and returns n plus one. We print list of Countdown three. Pause and predict the output. Trace it. List calls dunder next again and again. With n three, we drop to two and return three. Then one is returned as two, and so on. At zero, it raises, and list stops. The output is the list three, two, one. Gotcha: an iterator class needs dunder iter returning self, and dunder next raising StopIteration at the end. BST Iterator, Peeking Iterator and Flatten Nested List all work this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-15": {
+   "narration": "An iterable class with a generator dunder iter. Here Bag stores items. Its dunder iter loops over the items and yields each x. The bag b holds one, two. We print list of b twice. Then we print sum of b, and whether two is in b. Pause and predict the output. Trace it. Each loop calls dunder iter, which makes a fresh generator. So the second list is full again. Sum walks it too. The in check walks it until it finds two. The output is one, two, and one, two. Then three, and True. Gotcha: define dunder iter with yield and your class is re-iterable, since every for loop gets a fresh generator. Library, linked list and deck classes use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-16": {
+   "narration": "Send and the generator return value. Here g sets x to yield one, prints got and x, then returns bye. We make it, and print next of it. Then in a try we send hi, and on StopIteration we print its value. Pause and predict the output. Trace it. The first next runs to the yield and gives one. Send passes hi in as the result of that yield, so x is hi. We print got hi. Then the function returns, which raises StopIteration carrying bye. The output is one. Then got hi. Then bye. Gotcha: a generator's return value rides on StopIteration value, and send feeds a value into yield. It is rare in interviews, but shows up in coroutine style code.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-17": {
+   "narration": "A context manager class. Here Res has dunder enter, which prints open and returns self. Its dunder exit prints close. We run with Res as r, and inside we print inside. Pause and predict the output. Trace it. The with statement calls dunder enter first, which prints open. Then the body runs and prints inside. When the block ends, dunder exit runs and prints close. The output is open, inside, close. Gotcha: with calls dunder enter on entry and dunder exit on the way out, even when the body raises. Locks, files, database transactions and timers all rely on it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-18": {
+   "narration": "Dunder exit runs on exceptions too. Here Res returns self from enter. Its exit takes the type, value and traceback, and prints cleanup with the type name. In a try, we run with Res and raise ValueError, boom. Outside, we catch ValueError and print caught with it. Pause and predict the output. Trace it. The body raises, so Python calls exit with the ValueError type. It prints cleanup ValueError. Exit returns nothing, which is falsy, so the exception keeps travelling. The outer except catches it and prints caught boom. The output is cleanup ValueError, then caught boom. Gotcha: exit receives the exception info, and returning a falsy value lets the exception continue. Releasing locks and rolling back use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-19": {
+   "narration": "Dunder exit returning True swallows. Here Quiet has an enter that returns self. Its exit returns True. We run with Quiet and divide one by zero. After the block, we print still running. Pause and predict the output. Trace it. The division raises ZeroDivisionError inside the block. Python calls exit, which returns True. That tells Python the error is handled, so execution continues after the with. The output is still running. Gotcha: if exit returns True the exception is swallowed and the program continues after the with. Contextlib suppress and retry wrappers work this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-20": {
+   "narration": "The contextmanager decorator. Here we import contextmanager. The tag function prints an opening tag with the name. In a try, it yields name, and in finally it prints the closing tag. We run with tag b as t, and print hi and t. Pause and predict the output. Trace it. The code before yield runs first, printing open b. The yielded b becomes t. The body prints hi b. Then the code after yield runs, printing close b. The output is open b in angle brackets, then hi b, then close b in angle brackets. Gotcha: in a contextmanager function, the code before yield is enter and the code after is exit, so wrap the yield in try finally. Timers and lock helpers use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-21": {
+   "narration": "Contextlib suppress. Here we import suppress. The dict d holds a equals one. Inside with suppress KeyError, we delete the key zzz, then print never printed. After the block we print d. Pause and predict the output. Trace it. Deleting a missing key raises KeyError. Suppress catches it and leaves the block at once. So the print inside is skipped. Execution resumes after the with, and d is unchanged. The output is a dict with a mapped to one. Gotcha: suppress KeyError silently ignores that exception inside the block, so keep the block tiny. Optional removals and best effort cleanup use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-22": {
+   "narration": "Multiple with items. Here the contextmanager function res prints in and n, yields, then prints out and n. We run with res one, and res two, then print body. Pause and predict the output. Trace it. Items are entered from left to right, so in one, then in two. The body prints body. Then exit happens in reverse, like a stack. Res two leaves first, then res one. The output is in one, in two, body, out two, out one. Gotcha: with A as a, comma B as b enters left to right and exits in reverse order. Two locks, two files and nested resources follow this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-23": {
+   "narration": "Try, except, else, finally order. Here run takes x. In try, r is ten floor divided by x. On ZeroDivisionError we print except. In else we print else and r. In finally we print finally. We call run five, then run zero. Pause and predict the output. Trace it. With five, ten floor divided by five is two. No error, so else prints else two. Finally prints always. With zero, the division raises, so except prints, then finally prints. The output is else two, finally, except, finally. Gotcha: else runs only if no exception occurred, and finally always runs last. Predict the output questions on error flow test this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-24": {
+   "narration": "Raise and built in exceptions. Here we loop over five lambdas. They index an empty dict with k, index an empty list at zero, call int on x, divide one by zero, and add one to None. Each call is in a try, and we print the exception's type name. Pause and predict the output. Trace it. The missing dict key raises KeyError. Index zero of an empty list raises IndexError. Int of x is a bad value, so ValueError. Dividing by zero raises ZeroDivisionError. Adding to None is the wrong type, so TypeError. The output is KeyError, IndexError, ValueError, ZeroDivisionError, TypeError. Gotcha: know the common ones, KeyError for dicts, IndexError for lists, ValueError for bad values. Reading error handling in LLD code needs them.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-25": {
+   "narration": "A custom exception class. Here InsufficientFunds subclasses Exception and does nothing else. In a try we raise it with the message need fifty more. We catch it and print its type name, the exception itself, and its args. Pause and predict the output. Trace it. The type name is InsufficientFunds. Printing the exception shows its message, need fifty more. Args is a tuple holding that one message. The output is InsufficientFunds, need fifty more, and a tuple with need fifty more. Gotcha: subclass Exception, not BaseException, to make domain errors, and the message is stored in args. Think InsufficientFunds, OutOfStock and InvalidMove.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-26": {
+   "narration": "A custom exception with extra data. Here OutOfStock takes an item. It calls super dot init with the item and sold out, then stores self dot item. We raise OutOfStock pen, and catch it. We print e, a bar, and e dot item. Pause and predict the output. Trace it. Super init sets the message to pen sold out. So printing e gives that message. The item attribute holds pen. The output is pen sold out, a bar, pen. Gotcha: call super dot init with the message in a custom init, so str of e still works. It lets an error carry an amount or an item id.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-27": {
+   "narration": "Catch order: specific before general. Here AppError is an Exception, and NotFound is a subclass of AppError. We raise NotFound x. The first except is NotFound, which prints NotFound. The second is AppError, printing AppError. Pause and predict the output. Trace it. Python checks the except clauses from top to bottom. NotFound matches first, so it runs and the rest are skipped. The output is NotFound. Gotcha: the first matching except wins, so list subclasses before their parents. Service and LLD code often has several except clauses.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-28": {
+   "narration": "A general except first hides the specific one. Here NotFound subclasses AppError again. We raise NotFound x. This time the first except is AppError, printing AppError got it. The second is NotFound, printing never reached. Pause and predict the output. Trace it. NotFound is an AppError, so the first clause matches. Python stops looking there. The NotFound clause is dead code. The output is AppError got it. Gotcha: an except for the parent placed first catches the subclass too, so the later clause never runs. Watch for dead except branches.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-29": {
+   "narration": "The built in hierarchy and LookupError. Here we print whether KeyError is a subclass of LookupError, and IndexError too. Then whether ZeroDivisionError is a subclass of ArithmeticError. In a try, we index the list one at position five, and catch LookupError. We print lookup and the type name. Pause and predict the output. Trace it. KeyError and IndexError both inherit LookupError, so True and True. ZeroDivisionError inherits ArithmeticError, so True. Index five raises IndexError, which LookupError catches. The output is True, True. Then True. Then lookup IndexError. Gotcha: KeyError and IndexError share LookupError, and ZeroDivisionError sits under ArithmeticError. Use it to catch either a missing key or a bad index.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-30": {
+   "narration": "Except with a tuple. Here we loop over the string seven, the string x, and None. In a try we print int of v. We catch ValueError and TypeError in a tuple, and print bad with the type name. Pause and predict the output. Trace it. Int of the string seven gives seven. Int of x is a bad value, so ValueError. Int of None is the wrong type, so TypeError. The output is seven. Then bad ValueError. Then bad TypeError. Gotcha: catch several types in one clause by passing a tuple, not a comma list. Parsing with int often needs ValueError and TypeError together.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-31": {
+   "narration": "Except Exception as e. Here in a try, we index an empty dict with id. We catch Exception as e. We print str of e, repr of e, and the type name. Pause and predict the output. Trace it. The missing key raises KeyError with the key id. Str of e shows just the key in quotes. Repr shows the class and the key. The type name is KeyError. The output is id in quotes, KeyError of id in quotes, and KeyError. Gotcha: e exists only inside the except block. Str gives the message, and repr includes the class too. Use it for logging errors and printing failure reasons.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-32": {
+   "narration": "A bare raise re-raises. Here we have a nested try. The inner try calls int of x. On ValueError it prints log it, then raises with no argument. The outer except catches ValueError as e, and prints outer got e. Pause and predict the output. Trace it. Int of x fails with ValueError. The inner handler prints log it. The bare raise sends the same exception on. The outer handler catches it and prints its message. The output is log it. Then outer got invalid literal for int with base ten, x in quotes. Gotcha: a bare raise inside except re-raises the same exception after you log or clean up. Log and rethrow, and partial rollback, use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-33": {
+   "narration": "Raise from chains errors. Here NotFound is an Exception. In a nested try, the inner one indexes an empty dict with k. On KeyError as e, we raise NotFound, no k, from e. The outer except catches NotFound and prints e, an arrow, and the repr of e dot cause. Pause and predict the output. Trace it. The KeyError is caught first. Then we raise a NotFound from it, which stores the old error as its cause. The outer handler prints the message no k, then the cause, KeyError of k. The output is no k, arrow, KeyError of k. Gotcha: raise new from old wraps a low level error in a domain error and records the cause. It turns a KeyError into NotFound.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-34": {
+   "narration": "Finally runs on return. Here f has a try that returns the string try. Its finally prints finally. We print f of nothing. Pause and predict the output. Trace it. The try block reaches return and prepares the value try. Before leaving, Python runs the finally block, which prints finally. Only then does the function return, and the outer print shows try. The output is finally, then try. Gotcha: finally runs even when the try returns, and a return inside finally overrides it. Releasing a lock in finally relies on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-35": {
+   "narration": "A return in finally overrides. Here f has try returning try, and finally returning finally. Function g raises ValueError in a try, and its finally returns swallowed. We print f and g. Pause and predict the output. Trace it. In f, the finally return replaces the try return. So f gives finally. In g, the exception is raised, but the finally returns before it can leave. The error is lost, and g gives swallowed. The output is finally, swallowed. Gotcha: a return inside finally wins over the try's return, and even swallows an exception. It is a classic interview trick question.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-36": {
+   "narration": "Finally when the exception is uncaught. Here work has a try that raises RuntimeError fail. Its finally prints cleanup. Outside, we call work in a try, and catch RuntimeError as e, printing caught and e. Pause and predict the output. Trace it. Work raises, but before the error leaves the function, finally prints cleanup. Then the error travels up to the outer try. The outer except catches it and prints caught fail. The output is cleanup, then caught fail. Gotcha: finally runs while the exception travels up, and the outer except still sees it afterwards. Releasing a lock on error works this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-37": {
+   "narration": "The else clause skips on exception. Here in a try, n is int of the string twelve. On ValueError we print bad. Otherwise, in else, we print ok and n plus one. Pause and predict the output. Trace it. Int of twelve works, so n is twelve. No exception, so the except is skipped. The else block runs and prints ok, with twelve plus one. The output is ok thirteen. Gotcha: put code that must run only on success in else, so its own errors are not caught by the except. Parsing then using a value, and retry loops, fit this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-38": {
+   "narration": "Assert and AssertionError. Here in a try, we assert that one plus one equals three, with the message math broke. We catch AssertionError and print its name and the message. Then we assert two is greater than one, and print fine. Pause and predict the output. Trace it. One plus one is two, not three, so the assert fails and raises AssertionError with our message. We print it. The second assert is true, so nothing happens, and fine prints. The output is AssertionError math broke. Then fine. Gotcha: assert cond, message raises AssertionError when the condition is falsy, but do not use it for input validation. It suits invariants and test style checks.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "gen-39": {
+   "narration": "Next on an empty iterator. Here it is iter of an empty list. In a try, first is next of it. On StopIteration, first becomes None. Then we print first. Pause and predict the output. Trace it. The iterator has nothing, so next raises StopIteration. Our except catches it and sets first to None. Then print shows None. The output is None. Gotcha: calling next on an empty iterator, outside a for loop, raises StopIteration, so catch it or pass a default. Peek and has next iterators depend on it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "gen-01",
+    "gen-02",
+    "gen-03",
+    "gen-04",
+    "gen-05",
+    "gen-06",
+    "gen-07",
+    "gen-08",
+    "gen-09",
+    "gen-10",
+    "gen-11",
+    "gen-12",
+    "gen-13",
+    "gen-14",
+    "gen-15",
+    "gen-16",
+    "gen-17",
+    "gen-18",
+    "gen-19",
+    "gen-20"
+   ],
+   "title": "Iterators, generators, context managers",
+   "subtitle": "iterators · generators · context managers",
+   "items": [
+    "iter and next",
+    "StopIteration at the end",
+    "What a for loop really does",
+    "Iterable vs iterator",
+    "Generator function with yield",
+    "Generators run lazily",
+    "Generator exhausted after one pass",
+    "map, zip, filter are one-shot",
+    "Genexp vs list comprehension",
+    "Genexp is lazy",
+    "Genexp as a sole argument",
+    "yield from delegates",
+    "Infinite generator with islice",
+    "Custom iterator class",
+    "Iterable class with yield",
+    "send() and return value",
+    "Context manager class",
+    "exit runs on exceptions too",
+    "exit returning True swallows",
+    "The contextmanager decorator"
+   ],
+   "map": "This is Python Drill for DSA, episode thirty three. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty four, Iterators, Generators and Context Managers. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty four, Iterators, Generators and Context Managers, part one. Twenty drills on three ideas. First, iterators: iter, next, StopIteration, and what a for loop really does. Second, generators: yield, laziness, one shot iterators, generator expressions, yield from and custom iterator classes. Third, context managers: enter and exit, suppressing errors, and the contextmanager decorator. Let's begin.",
+   "recap": "Let's recap the traps. One: an iterator never goes backwards, and one pass uses it up. Two: next past the end raises StopIteration, unless you give a default. Three: no generator body runs until you ask for a value, and each next runs to the following yield. Four: a generator is exhausted after one pass, and map, zip and filter are one shot too. Five: a generator expression is lazy, while a list comprehension does all the work up front. Six: an iterator class needs dunder iter returning self, and dunder next raising StopIteration. Seven: dunder exit runs even on exceptions, and returning True swallows them. Eight: in a contextmanager, wrap the yield in try finally. Next time, section twenty four continues with exceptions, try, except, else and finally. Until then, practise all twenty of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "gen-01",
+    "gen-02",
+    "gen-06",
+    "gen-07",
+    "gen-10",
+    "gen-14",
+    "gen-19",
+    "gen-20"
+   ],
+   "summary": "Python Drill for DSA, section twenty four, part one: iterators and generators. Twenty short drills on iter and next, StopIteration, lazy generators, one shot iterators, generator expressions, yield from, custom iterator classes and context managers. For each one you predict the output, dry run it, and learn the gotcha."
+  },
+  {
+   "drills": [
+    "gen-21",
+    "gen-22",
+    "gen-23",
+    "gen-24",
+    "gen-25",
+    "gen-26",
+    "gen-27",
+    "gen-28",
+    "gen-29",
+    "gen-30",
+    "gen-31",
+    "gen-32",
+    "gen-33",
+    "gen-34",
+    "gen-35",
+    "gen-36",
+    "gen-37",
+    "gen-38",
+    "gen-39"
+   ],
+   "title": "Exceptions, try and finally",
+   "subtitle": "suppress · exceptions · finally",
+   "items": [
+    "contextlib.suppress",
+    "Multiple with items",
+    "try/except/else/finally order",
+    "raise and built-in exceptions",
+    "Custom exception class",
+    "Custom exception with data",
+    "Catch order: specific first",
+    "General except hides specific",
+    "LookupError hierarchy",
+    "except with a tuple",
+    "except Exception as e",
+    "Bare raise re-raises",
+    "raise from chains errors",
+    "finally runs on return",
+    "return in finally overrides",
+    "finally on uncaught error",
+    "else skips on exception",
+    "assert and AssertionError",
+    "next() on an empty iterator"
+   ],
+   "map": "This is Python Drill for DSA, episode thirty four. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty four, Iterators, Generators and Context Managers. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty four, Iterators, Generators and Context Managers, part two. Nineteen drills on three ideas. First, a few more context manager tools: suppress and multiple with items. Second, exceptions: built in types, custom classes, catch order, tuples, bare raise and raise from. Third, flow control: else, finally, return inside finally, assert, and next on an empty iterator. Let's begin.",
+   "recap": "Let's recap the traps. One: suppress ignores an error inside its block, so keep that block tiny. Two: multiple with items enter left to right and exit in reverse. Three: else runs only on success, and finally always runs last. Four: a custom exception should call super dot init with its message. Five: the first matching except wins, so list subclasses before their parents. Six: catch several types with a tuple, not a comma list. Seven: raise from records the cause of a wrapped error. Eight: finally runs even on return, and a return inside finally overrides everything. Nine: assert is for invariants, not input validation. Ten: next on an empty iterator raises StopIteration. Next time, we move on to section twenty five, Concurrency. Until then, practise all nineteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "gen-21",
+    "gen-22",
+    "gen-23",
+    "gen-26",
+    "gen-27",
+    "gen-30",
+    "gen-33",
+    "gen-35",
+    "gen-38",
+    "gen-39"
+   ],
+   "summary": "Python Drill for DSA, section twenty four, part two: context managers and exceptions. Nineteen short drills on suppress, multiple with items, try, except, else and finally, custom exceptions, catch order, raise from, return inside finally, assert and next on an empty iterator. For each one you predict the output, dry run it, and learn the gotcha."
+  }
+ ]
+}

@@ -1,0 +1,744 @@
+{
+ "section": "13-graphs",
+ "drills": {
+  "graph-01": {
+   "narration": "Adjacency list from an edge list. Here edges are zero one, zero two, and one two. G is a default dict of list. For each pair a, b, we append b to g of a, and a to g of b. Then we print g as a dict. Pause and predict the output. Trace it. Each edge is added in both directions, so zero gets one and two, one gets zero and two, and two gets zero and one. The output is: zero maps to one, two. One maps to zero, two. Two maps to zero, one. Gotcha: undirected needs two appends per edge, one for each direction. Clone Graph builds this first.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-02": {
+   "narration": "A directed edge adds one side. Here prereqs are one needs zero, and two needs one, written as course, needs. For each pair we append course to g of needs. We print the dict, then whether two is in g. Pause and predict the output. Trace it. Pair one, zero appends one under zero. Pair two, one appends two under one. Two has no outgoing edge, so it never becomes a key. The output is: zero maps to one, one maps to two. Then False. Gotcha: in a directed graph, append only to g of a. A node with no outgoing edges never becomes a key. Course Schedule starts here.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-03": {
+   "narration": "A graph as a dict of sets. Here g is a default dict of set. We loop over the edges one two, one two again, and two three. Each time we add b to g of a, and a to g of b. Then we discard one from g of two. Last, we print every key with its sorted neighbours. Pause and predict the output. Trace it. The repeated edge changes nothing, because a set drops duplicates. Discard then removes one from two, but only on that side. The output is: one maps to two, two maps to three, three maps to two. Gotcha: a set drops duplicate edges and removes an edge fast, but has no order. Redundant Connection uses this idea.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-04": {
+   "narration": "Reading a missing key creates it. Here g is a default dict of list. We append two to g of one. Then we print g of five, and print sorted g. Last, we print g dot get of nine with an empty list, and whether nine is in g. Pause and predict the output. Trace it. Reading g of five builds an empty list and inserts the key, so the keys are one and five. Get never inserts, and in only checks. The output is: an empty list. Then one, five. Then an empty list, and False. Gotcha: defaultdict inserts the key even on a plain read. Use dot get or in to peek. Course Schedule hits this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-05": {
+   "narration": "Build adjacency with range of n. Here n is four. G is a list of empty lists, one for each number in range of n. We add the edge zero one both ways, then print g. Next, bad is an empty list times two. We append seven to bad of zero, and print bad. Pause and predict the output. Trace it. The comprehension makes four separate lists, so only nodes zero and one change. Times two copies one reference, so seven shows up twice. The output is: one, then zero, then two empty lists. Then seven, and seven. Gotcha: isolated nodes are missing from a dict built from edges, and empty list times n shares one list. Connected Components needs every node.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-06": {
+   "narration": "Grid neighbours with a dirs list. Here dirs holds one zero, minus one zero, zero one, and zero minus one. Rows and cols are both three. R is zero and c is one. For each dr, dc pair, nr is r plus dr, and nc is c plus dc. If both are inside the grid, we print the pair. Pause and predict the output. Trace it. Down gives one, one, which is inside. Up gives minus one, which is out. Right gives zero, two. Left gives zero, zero. The output is: one, one. Then zero, two. Then zero, zero. Gotcha: loop over the pairs, add them to r and c, then check bounds before indexing. Number of Islands does this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-07": {
+   "narration": "Bounds check before indexing. Here grid is one, two, and three, four. We print grid of minus one, minus one. Then r is minus one and c is zero, and we print whether r is between zero and two, and grid of r, c. Last, in a try, we print grid of two, zero, and on IndexError we print the name and message. Pause and predict the output. Trace it. Minus one wraps to the last item, so we get four. The bounds test fails first, so indexing never runs. Row two is past the end. The output is four, False, then IndexError, list index out of range. Gotcha: check bounds before indexing, because minus one silently wraps.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-08": {
+   "narration": "A visited set of tuples. Here visited is an empty set. We add the tuple zero, one. Then we print whether zero, one is in visited, and whether one, zero is. Next, in a try, we add the list zero, one. If that raises TypeError, we print that a list is unhashable. Pause and predict the output. Trace it. The tuple is hashable, so it goes in. Zero, one is found, and one, zero is not. A list cannot be hashed, so add raises. The output is: True, False. Then TypeError, unhashable list. Gotcha: tuples are hashable and lists are not, so store r, c in the set, never a list. Pacific Atlantic Water Flow uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-09": {
+   "narration": "Marking the grid in place. Here grid is two rows. The first row is the strings one, one. The second is zero, one. We set grid of zero, zero to a hash mark. Then we print the grid. Last, we print whether a hash mark equals the string one, and whether grid of zero, one equals the string one. Pause and predict the output. Trace it. Only the first cell was overwritten. The hash mark is not one, and the neighbour still is. The output is: hash mark, one, then zero, one. Then False, True. Gotcha: writing into the grid saves a visited set but destroys the input. That is fine unless you must reuse it. Surrounded Regions does this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-10": {
+   "narration": "The string zero is truthy. Here grid is two strings, one one zero, and zero zero one. We print bool of the string zero, and bool of the number zero. Then we print whether grid of one, two equals the string one, and whether grid of zero, two does. Last, we print int of grid zero zero plus int of grid zero one. Pause and predict the output. Trace it. Any non empty string is truthy, even the string zero. The number zero is falsy. One plus one is two. The output is: True, False. Then True, False. Then two. Gotcha: grid strings are text, so the string zero is truthy. Compare with equals one.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-11": {
+   "narration": "Recursive depth first search. Here g maps zero to one, two. One maps to three. Two maps to three. Three maps to nothing. Visited is a set and order is a list. The function dfs of u adds u to visited, appends u to order, then calls itself on every neighbour not yet visited. We call dfs of zero and print order. Pause and predict the output. Trace it. Zero goes first, then its first neighbour one, then three. Three has no neighbours, so we return. Next comes two. Three is already visited, so we skip it. The output is: zero, one, three, two. Gotcha: add to visited before recursing, or cycles recurse forever. Clone Graph uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-12": {
+   "narration": "Iterative depth first search with a stack. Here g is the same graph. The stack holds zero, seen holds zero, and order is empty. While the stack has items, we pop u, append it to order, and for each neighbour not seen, we mark it seen and push it. Then we print order. Pause and predict the output. Trace it. Pop zero, push one, then two. Pop two, the last pushed, and push three. Pop three. Pop one, and three is already seen. The output is: zero, two, three, one. Gotcha: a stack pops the last neighbour first, so the visit order differs from recursive search. Number of Islands can use either.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-13": {
+   "narration": "Breadth first shortest path in a grid. Here the grid has three rows: dot dot hash, hash dot dot, and dot dot dot. A hash is a wall. The queue starts with row zero, column zero, distance zero, and seen holds that cell. We pop a cell. At two, two, we print the distance and stop. Otherwise, each open, unseen neighbour inside the grid is marked seen and queued with distance plus one. Pause and predict the output. Trace it. Distance grows ring by ring. We go right, down, then reach two, two after four steps. The output is four. Gotcha: breadth first gives the shortest path only on unweighted graphs, so store the distance with each cell. Rotting Oranges uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-14": {
+   "narration": "Level by level breadth first search. Here g is the same graph. The queue holds zero, seen holds zero, and level is zero. While the queue has items, we loop for the current length of the queue, pop each node, and queue its unseen neighbours. After that loop, level goes up by one. Then we print level. Pause and predict the output. Trace it. Level one pops zero and adds one and two. Level two pops them and adds three once. Level three pops three. The queue is empty, so level ends at three. The output is three. Gotcha: freeze the length of the queue before the inner loop, or the level size changes as you append. Word Ladder counts levels like this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-15": {
+   "narration": "Mark visited on push, not pop. Here g is the same graph. The queue holds zero, seen is empty, and pushes is zero. We pop u. If u is already seen, we skip it. Otherwise we add it to seen, then queue every neighbour and count each push. Then we print pushes and a message. Pause and predict the output. Trace it. Pop zero and push one and two. Pop one and push three. Pop two and push three again. That is the fourth push. The second three is later skipped. The output is: four, pushes for three new nodes. Gotcha: mark visited when you enqueue, because marking on pop lets one node enter the queue many times. Word Ladder depends on it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-16": {
+   "narration": "Counting islands. Here grid is three rows of lists: one one, zero one, and one zero. The function sink of r, c checks the cell is inside the grid and equals the string one. Then it sets the cell to zero and sinks all four neighbours. We loop over every cell. When a cell is land, count goes up by one, and we sink it. Then we print count. Pause and predict the output. Trace it. Cell zero, zero is land, so count is one, and sinking clears its whole piece. Cell two, zero is land again, so count is two. The output is two. Gotcha: count one island per land cell found, then flood fill it so it is not counted twice.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-17": {
+   "narration": "Multi source breadth first search. Here grid is two, one, one, then one, one, zero. The queue holds every cell equal to two. Minutes is zero. Each wave, we pop the current queue size of cells, turn each fresh neighbour from one to two, and queue it. After a wave, if the queue has cells, minutes goes up. Then we print minutes. Pause and predict the output. Trace it. Wave one rots two cells, so minutes is one. Wave two rots two more, so minutes is two. Wave three finds nothing fresh. The output is two. Gotcha: seed the queue with all sources at distance zero, so waves expand from every source at once.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-18": {
+   "narration": "Union Find with path compression. Here parent is zero, zero, one, two. That is a chain: three to two to one to zero. Find of x checks if parent of x is not x. If so, it sets parent of x to find of parent of x. Then it returns parent of x. We print find of three, then parent. Pause and predict the output. Trace it. Find three asks about two, then one, then zero. Zero is its own parent, so the answer is zero. On the way back, three and two point straight at zero. The output is: zero. Then zero, zero, zero, zero. Gotcha: point nodes straight at the root while finding it, so later finds are nearly constant time.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-19": {
+   "narration": "Union by rank. Here parent is range four, and rank is four zeros. Union finds both roots, and returns False if they match. Otherwise the lower rank root goes under the higher one, and equal ranks bump the winner. We print union zero one, union two three, and union one zero. Then whether one and zero share a root, and whether zero and two do. Pause and predict the output. Trace it. Zero joins one, and two joins three. Joining one and zero again finds one root, so False. Zero and two differ. The output is: True, True, False. Then True, False. Gotcha: attach the shorter tree under the taller one, and return False when both ends share a root.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-20": {
+   "narration": "Cycle in an undirected graph with union find. Here parent is range four. We loop over the edges zero one, one two, two zero, and two three. For each edge we find both roots. If the roots match, we print cycle at that edge, and stop. Otherwise we join them. Pause and predict the output. Trace it. Edge zero one joins. Edge one two joins, with two under zero. Edge two zero has both ends under root zero, so they already connect. We stop there, before two three. The output is: cycle at two, zero. Gotcha: an edge whose endpoints already share a root closes a cycle, and that edge is the redundant one. Redundant Connection asks for exactly that.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-21": {
+   "narration": "Counting components with union find. Here parent is range five, and comps is five. We loop over the edges zero one, one two, three four, and zero two. For each edge we find both roots. If they differ, we join them and subtract one from comps. Then we print comps. Pause and predict the output. Trace it. Zero one joins, so comps is four. One two joins, so comps is three. Three four joins, so comps is two. Zero two already share a root, so nothing changes. The output is two. Gotcha: start with n components, and subtract one on every successful union. Number of Connected Components is exactly this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-22": {
+   "narration": "Topological sort with Kahn. Here g maps zero to one, two. One and two map to three. Three maps to nothing. We count indegree for every node. The queue starts with nodes of indegree zero. We pop u, append it to order, and lower each neighbour's indegree. A neighbour reaching zero joins the queue. Last, we print order and whether it holds every node. Pause and predict the output. Trace it. Only zero starts at indegree zero. Popping zero frees one and two. Popping two lowers three, and popping one frees it. The output is: zero, one, two, three. Then True. Gotcha: start from indegree zero, and if fewer than n come out, there is a cycle. Course Schedule Two uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-23": {
+   "narration": "Kahn detects a cycle. Here g maps zero to one, one to two, and two to one. We build indegree for each node. The queue starts with indegree zero nodes, and done is zero. Each pop adds one to done and lowers neighbours. Last, we print done, the word of, the node count, and cycle if done is below the count, else ok. Pause and predict the output. Trace it. Only zero is queued. Popping it lowers one to one, not zero. The queue empties with done at one. The output is: one, of, three, arrow, cycle. Gotcha: nodes on a cycle never reach indegree zero, so the output is shorter than n.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-24": {
+   "narration": "A directed cycle with three colours. Here g maps zero to one, one to two, and two to zero. State is an empty dict: one means on the path, two means done. Has cycle of u returns True if u is on the path, and False if done. Otherwise it marks u on the path, checks every neighbour, then marks u done. We print has cycle of zero. Pause and predict the output. Trace it. We walk zero, one, two. Two points back to zero, which is still on the path, so True bubbles up. The output is True. Gotcha: a plain visited set is not enough. Only an edge to a node still on the path is a cycle.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-25": {
+   "narration": "A visited set misses directed cycles. Here g maps zero to one, two. One and two map to three. Seen is an empty set. Naive of u returns True if u is already seen. Otherwise it adds u and asks any neighbour. We print naive of zero, then a message. Pause and predict the output. Trace it. We visit zero, one, then three, which returns False. Next comes two, and its neighbour three is already seen. Naive calls that a cycle, which is wrong. The output is: True, but the graph has no cycle. Gotcha: reaching an already visited node is fine in a directed diamond. It only counts if it is on the path.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-26": {
+   "narration": "Dijkstra with heapq. Here g maps A to B with weight one and C with weight four. B maps to C with weight two. C maps to nothing. Dist holds A at zero, and the heap holds zero, A. We pop d, u, skipping stale ones. For each neighbour v with weight w, a better total d plus w updates dist and is pushed. Then we print dist. Pause and predict the output. Trace it. Pop A. B becomes one, C becomes four. Pop B. C through B costs three, so it improves. The old C at four is later skipped. The output is: A zero, B one, C three. Gotcha: push distance, node, and skip stale entries.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-27": {
+   "narration": "Stale entries in Dijkstra. Here dist has C at four, and the heap has four, C. Then we set dist of C to three and push three, C. While the heap has items, we pop d, u. We print the pair, then skip if d is bigger than dist of u, else use. Pause and predict the output. Trace it. The heap pops the smallest first, so three, C comes out. It equals dist, so we use it. Then four, C comes out. It is bigger than dist, so we skip it. The output is: three, C, use. Then four, C, skip. Gotcha: heapq cannot update a key. Push a better entry, and skip the old one when it pops.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-28": {
+   "narration": "The deep recursion limit. Here we import sys. Depth of n returns zero if n is zero, else one plus depth of n minus one. In a try, we call depth of five thousand, and on RecursionError we print its name. Then we set the recursion limit to ten thousand, and print depth of five thousand. Pause and predict the output. Trace it. The default limit is near one thousand frames, so the first call fails and prints the error. With the limit raised to ten thousand, five thousand frames fit, and the answer is five thousand. The output is: RecursionError. Then five thousand. Gotcha: Python caps recursion near one thousand frames, so long chains need a higher limit or a loop.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-29": {
+   "narration": "Cloning with an old to new dict. Here g maps one to two, and two to one. Clone is an empty dict. Copy of u returns clone of u if it exists. Otherwise it stores an empty list for u, appends a copy of every neighbour, and returns the list. We call copy of one, then print whether clone of one, zero is clone of two, and whether clone of two, zero is clone of one. Pause and predict the output. Trace it. Copy one stores its list first. Copy two finds one already in clone and reuses that list. The output is: True, True. Gotcha: map old to new before recursing, so cycles reuse the copy instead of looping.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "graph-30": {
+   "narration": "Reverse a graph's edges. Here edges are zero one, one two, and zero two. Fwd and rev are default dicts of list. For each pair a, b, we append b to fwd of a, and a to rev of b. Then we print rev as a dict. Pause and predict the output. Trace it. Edge zero one puts zero under one in rev. Edge one two puts one under two. Edge zero two puts zero under two as well. The output is: one maps to zero, and two maps to one, zero. Gotcha: build a second adjacency by swapping each pair, a, b to b, a. It is handy for who depends on me.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "graph-01",
+    "graph-02",
+    "graph-03",
+    "graph-04",
+    "graph-05",
+    "graph-06",
+    "graph-07",
+    "graph-08",
+    "graph-09",
+    "graph-10",
+    "graph-11",
+    "graph-12",
+    "graph-13",
+    "graph-14",
+    "graph-15"
+   ],
+   "title": "Graph basics, grids, DFS, BFS",
+   "subtitle": "adjacency · grids · DFS · BFS",
+   "items": [
+    "Adjacency list from edges",
+    "Directed edge, one side",
+    "Graph as dict of sets",
+    "Reading a missing key",
+    "Build adjacency with range",
+    "Grid neighbours with dirs",
+    "Bounds check before indexing",
+    "Visited set of tuples",
+    "Marking the grid in place",
+    "String zero is truthy",
+    "Recursive DFS",
+    "Iterative DFS with a stack",
+    "BFS shortest path in a grid",
+    "Level by level BFS",
+    "Mark visited on push"
+   ],
+   "map": "This is Python Drill for DSA, episode eighteen. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section thirteen, Graphs. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section thirteen, Graphs, part one. Fifteen drills on three ideas. First, building graphs: adjacency lists, directed edges, sets, and the missing key trap. Second, grids: neighbour directions, bounds checks, visited tuples, marking in place, and the string zero. Third, traversal: recursive and iterative depth first search, breadth first search, levels, and when to mark visited. Let's begin.",
+   "recap": "Let's recap the traps. One: undirected edges need two appends. Two: a directed edge adds only one side. Three: reading a default dict key creates it. Four: empty list times n shares one list. Five: minus one wraps to the last item, so check bounds first. Six: store tuples in a visited set, never lists. Seven: the string zero is truthy. Eight: mark visited before you recurse. Nine: a stack pops the last neighbour first. Ten: mark visited when you enqueue. Next time, Graphs part two covers islands, union find, topological sort and Dijkstra. Until then, practise all fifteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "graph-01",
+    "graph-02",
+    "graph-04",
+    "graph-05",
+    "graph-07",
+    "graph-08",
+    "graph-10",
+    "graph-11",
+    "graph-12",
+    "graph-15"
+   ],
+   "summary": "Graphs I of Python Drill for DSA: 15 drills on building adjacency lists and dicts of sets, directed edges, the defaultdict missing key trap, grid neighbours and bounds checks, visited sets of tuples, then recursive and iterative DFS and BFS with levels. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 18 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  },
+  {
+   "drills": [
+    "graph-16",
+    "graph-17",
+    "graph-18",
+    "graph-19",
+    "graph-20",
+    "graph-21",
+    "graph-22",
+    "graph-23",
+    "graph-24",
+    "graph-25",
+    "graph-26",
+    "graph-27",
+    "graph-28",
+    "graph-29",
+    "graph-30"
+   ],
+   "title": "Islands, union find, shortest paths",
+   "subtitle": "islands · union find · topo sort · Dijkstra",
+   "items": [
+    "Counting islands",
+    "Multi source BFS",
+    "Union Find path compression",
+    "Union by rank",
+    "Cycle with union find",
+    "Count components with DSU",
+    "Topological sort, Kahn",
+    "Kahn detects a cycle",
+    "Directed cycle, 3 colours",
+    "Visited set misses cycles",
+    "Dijkstra with heapq",
+    "Stale entries in Dijkstra",
+    "Deep recursion limit",
+    "Clone with old to new dict",
+    "Reverse a graph's edges"
+   ],
+   "map": "This is Python Drill for DSA, episode nineteen. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section thirteen, Graphs. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section thirteen, Graphs, part two. Fifteen drills on four ideas. First, flood fill: counting islands and multi source breadth first search. Second, union find: compression, rank, cycles and components. Third, ordering and cycles: Kahn's topological sort and directed cycle detection. Fourth, weighted paths with Dijkstra, then recursion limits, cloning, and reversed graphs. Let's begin.",
+   "recap": "Let's recap the traps. One: count one island per land cell, then flood fill it. Two: seed breadth first search with every source. Three: attach the shorter tree under the taller one. Four: if fewer than n nodes come out of Kahn, there is a cycle. Five: for directed cycles, only a node still on the path counts. Six: a visited set wrongly flags a directed diamond. Seven: heapq cannot update a key, so skip stale entries. Eight: recursion stops near one thousand frames. Nine: map old to new before recursing when you clone. Next time, section fourteen begins, Intervals and Sorting. Until then, practise all fifteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "graph-16",
+    "graph-17",
+    "graph-19",
+    "graph-23",
+    "graph-24",
+    "graph-25",
+    "graph-27",
+    "graph-28",
+    "graph-29"
+   ],
+   "summary": "Graphs II of Python Drill for DSA: 15 drills on counting islands, multi source BFS, union find with compression and rank, cycle detection, Kahn's topological sort, three colour cycle detection, Dijkstra with heapq and stale entries, the recursion limit, cloning graphs and reversing edges. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 19 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

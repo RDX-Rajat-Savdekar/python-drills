@@ -1,0 +1,559 @@
+{
+ "section": "08-binary-search",
+ "drills": {
+  "bs-01": {
+   "narration": "Exact search with lo at most hi. Here nums is one, three, five, seven, nine, and target is seven. Lo is zero, hi is the last index, ans is minus one. While lo is at most hi, mid is lo plus hi, floor divided by two. If nums at mid equals target, ans is mid, and we break. If it is smaller, lo becomes mid plus one. Otherwise hi becomes mid minus one. Print ans. Pause and predict the output. Trace it. Mid is two, holding five, too small, so lo is three. Mid is three, holding seven. Found. The output is three. Gotcha: with lo at most hi both ends are candidates, so move with mid plus one and mid minus one.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-02": {
+   "narration": "A miss leaves lo at the insert point. Here nums is one, three, five, seven, nine, and target is six. Lo is zero and hi is four. While lo is at most hi, mid is lo plus hi, floor divided by two. If nums at mid is less than target, lo becomes mid plus one. Otherwise hi becomes mid minus one. We print lo and hi. Pause and predict the output. Trace it. Mid is two, five is less than six, so lo is three. Mid is three, seven is not less, so hi is two. Lo has passed hi. The output is three two. Gotcha: when the search misses, lo ends at the index where the target would be inserted.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-03": {
+   "narration": "The lo less than hi trap. Here nums is just five, and target is five. Lo is zero, and hi is the length minus one, also zero. While lo is less than hi, the usual updates run. We print lo, hi, and whether nums at lo equals target. Last, we print whether lo is less than hi. Pause and predict the output. Trace it. Lo equals hi, so the loop body never runs. Nums at zero is five, so the match is True. The output is zero zero True. Then loop ran, False. Gotcha: pair lo less than hi with hi equals the length, or the last single candidate is never checked.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-04": {
+   "narration": "Lower bound by hand. Here nums is one, three, three, three, five, and target is three. Lo is zero and hi is the length, five. While lo is less than hi, mid is lo plus hi floor divided by two. If nums at mid is less than target, lo becomes mid plus one. Otherwise hi becomes mid. Print lo. Pause and predict the output. Trace it. Mid two holds three, so hi is two. Mid one holds three, so hi is one. Mid zero holds one, smaller, so lo is one. The output is one. Gotcha: use hi equals the length and hi equals mid. The answer is the first index with a value at least the target.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-05": {
+   "narration": "Upper bound by hand. Here nums is one, three, three, three, five, and target is three. Lo is zero and hi is five. While lo is less than hi, mid is lo plus hi floor divided by two. If nums at mid is at most target, lo becomes mid plus one. Otherwise hi becomes mid. Print lo. Pause and predict the output. Trace it. Mid two holds three, so lo is three. Mid four holds five, too big, so hi is four. Mid three holds three, so lo is four. The output is four. Gotcha: change less than to less than or equal in the comparison. The answer is the first index with a value greater than the target.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-06": {
+   "narration": "Mid must be an integer. Here nums is one, three, five, seven. Lo is zero and hi is three. Mid is lo plus hi, divided by two with a single slash. We print mid. In a try, we print nums at mid, and on a TypeError we print the word TypeError. Last, we print lo plus hi, floor divided by two. Pause and predict the output. Trace it. A single slash always gives a float, so mid is one point five. A float cannot index a list. Floor division gives one. The output is one point five, TypeError, one. Gotcha: a single slash gives a float, and indexing with it raises TypeError. Use double slash.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-07": {
+   "narration": "Lower mid versus upper mid. Here lo is zero and hi is one. We print lo plus hi floor divided by two, and lo plus hi plus one floor divided by two. Then we loop twice. Each time, mid is lo plus hi floor divided by two, lo becomes mid, and we print the word lo, lo, the word hi, hi. Pause and predict the output. Trace it. The first print is zero, then one. In the loop, mid is zero every time, so lo never moves. The output is zero one. Then lo zero hi one, twice. Gotcha: with lo equals mid you must round mid up, or lo zero and hi one loops forever.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-08": {
+   "narration": "Bisect left. Here we import bisect left. Nums is one, three, three, five. We print bisect left of nums and three. Then we print bisect left of nums with four, with zero, and with nine. Pause and predict the output. Trace it. Bisect left returns the first index where the value could be inserted and keep the list sorted. Three first appears at index one. Four fits at index three. Zero fits at the front. Nine fits at the end, index four. The output is one. Then three, zero, four. Gotcha: bisect left returns the first insert index, and it never raises when the value is missing. Search Insert Position uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-09": {
+   "narration": "Bisect left versus bisect right. Here we import both. Nums is one, three, three, five. Lo is bisect left of nums and three. Hi is bisect right of nums and three. We print lo and hi, then print hi minus lo. Pause and predict the output. Trace it. Left stops before the threes, at index one. Right stops after them, at index three. Their gap is the number of threes. The output is one three. Then two. Gotcha: with duplicates, left stops before them and right stops after them. Their difference is the count. Find First and Last Position uses this idea.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-10": {
+   "narration": "Membership check after bisect. Here we import bisect left. Nums is one, three, five. For x in three, four, six, i is bisect left of nums and x. We print x, i, and whether i is below the length and nums at i equals x. Pause and predict the output. Trace it. Three lands at index one, which holds three, so True. Four lands at index two, which holds five, so False. Six lands at index three, the length, so the check stops early, False. The output is three one True. Then four two False. Then six three False. Gotcha: bisect left can return the length, so check i is below the length before reading nums at i.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-11": {
+   "narration": "Insort keeps a list sorted. Here we import insort. Nums is one, three, five. Insort puts four into nums. Then insort puts zero into nums. We print nums. Pause and predict the output. Trace it. Insort finds the right spot by binary search. Four goes between three and five. Zero goes to the front. The list stays sorted the whole time. The output is zero, one, three, four, five. Gotcha: insort finds the spot in log n time, but list insert still shifts items, so one insert costs order n. My Calendar uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-12": {
+   "narration": "Bisect with a key. Here we import bisect left. People is a list of three pairs, a with twenty, b with thirty, c with forty. I is bisect left of people and thirty, with key set to a lambda that takes p and returns p at one. We print i and people at i. Pause and predict the output. Trace it. The key turns each pair into its age. So the list looks like twenty, thirty, forty. Thirty is first found at index one. The pair there is b with thirty. The output is one, then b and thirty. Gotcha: key maps each list item, but the searched value is already a key. It is not mapped. Time Based Key Value Store uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-13": {
+   "narration": "Insort with a key maps x too. Here we import insort. People is a with twenty, and c with forty. Insort puts the pair b with thirty into people, with key set to a lambda returning p at one. We print people. Pause and predict the output. Trace it. Insort maps the new pair to its age, thirty. The list ages are twenty and forty, so thirty goes in the middle. The output is the list a twenty, b thirty, c forty. Gotcha: unlike bisect, insort applies the key to the inserted item itself, so pass the whole record. Stock Price Fluctuation uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-14": {
+   "narration": "Bisect on a list of tuples. Here a is four tuples: one a, three b, three c, five d. We print bisect left and bisect right of a with the tuple three alone. Then bisect left of the tuple four alone, and bisect right of the tuple three, z. Pause and predict the output. Trace it. A short tuple sorts before longer ones that start the same. So three alone sits before every three pair, and both land at index one. Four alone lands at three. Three, z sorts after three, c, so index three. The output is one one. Then three three. Gotcha: three alone sorts before every three pair, so bisect right of it does not skip the threes.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-15": {
+   "narration": "Index minus one can wrap. Here we import bisect right. Times is one, four, seven. For t in five and zero, i is bisect right of times and t, minus one. We print t, i, and times at i. Pause and predict the output. Trace it. For five, bisect right gives two, so i is one, and times at one is four. For zero, bisect right gives zero, so i is minus one. Minus one reads the last item, seven. The output is five one four. Then zero minus one seven. Gotcha: bisect right minus one is the last item at most x, but minus one means none, and it silently reads the last item. Snapshot Array uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-16": {
+   "narration": "Flat index to row and column. Here m is a matrix with rows one, three, five and seven, nine, eleven. Cols is the length of the first row, three. I is four. Row and col come from divmod of i and cols. We print row, col, and m at row, at col. Pause and predict the output. Trace it. Four divided by three gives one with remainder one. So row is one and col is one. Row one, column one holds nine. The output is one one nine. Gotcha: treat the matrix as one sorted list, and use divmod of the index and the column count. Do not mix up rows and columns. Search a Two D Matrix uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-17": {
+   "narration": "Skeleton, first True. Here n is eight, and bad is five. Lo is one and hi is n. While lo is less than hi, mid is lo plus hi floor divided by two. If mid is at least bad, hi becomes mid. Otherwise lo becomes mid plus one. Print lo. Pause and predict the output. Trace it. Mid is four, below five, so lo becomes five. Mid is six, bad, so hi becomes six. Mid is five, bad, so hi becomes five. Now lo equals hi. The output is five. Gotcha: search for the first index where the condition becomes true, and keep hi equals mid, never mid minus one. First Bad Version uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-18": {
+   "narration": "Ceiling division without math. Here we import math. A is seven, and b is two. We print minus of, minus a floor divided by b. Then a plus b minus one, floor divided by b. Then math ceil of a divided by b. Next, we print a floor divided by b, and a divided by b. Pause and predict the output. Trace it. Seven over two is three point five. All three ceiling forms round up to four. Floor division gives three. The output is four four four. Then three, three point five. Gotcha: minus of minus a floor divided by b is a ceiling with integers only. Avoid float ceil for large numbers.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-19": {
+   "narration": "Search on the answer space. Here piles is three, six, seven, eleven, and h is eight. Lo is one, and hi is the biggest pile. While lo is less than hi, mid is the middle speed. Hours is the sum of the ceiling of p over mid, for each pile. If hours is at most h, hi becomes mid. Otherwise lo becomes mid plus one. Print lo. Pause and predict the output. Trace it. Speed six takes six hours, so hi is six. Speed three takes ten, so lo is four. Speeds five and four take eight each, so hi ends at four. The output is four. Gotcha: binary search the answer range itself, and the feasibility check must be monotonic.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-20": {
+   "narration": "Largest feasible, upper mid. Here x is ten. Lo is zero and hi is x. While lo is less than hi, mid is lo plus hi plus one, floor divided by two. If mid times mid is at most x, lo becomes mid. Otherwise hi becomes mid minus one. Print lo. Pause and predict the output. Trace it. Mid five gives twenty five, too big, so hi is four. Mid two fits, so lo is two. Mid three gives nine, fits, so lo is three. Mid four gives sixteen, so hi is three. The output is three. Gotcha: for the last good value, use mid equals lo plus hi plus one floor divided by two, with lo equals mid.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-21": {
+   "narration": "Bisect over a range with a key. Here we import bisect left. Piles is three, six, seven, eleven, and h is eight. Speeds is a range from one up to the biggest pile. I is bisect left of speeds and True, with a key that checks if the hours at that speed are at most h. We print speeds at i. Pause and predict the output. Trace it. The key is False for slow speeds and True from speed four on. Bisect left finds the first True, at index three. The output is four. Gotcha: range supports indexing, so bisect left works on it. The key must go from False to True once.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-22": {
+   "narration": "Rotated array minimum. Here nums is four, five, six, one, two, three. Lo is zero and hi is five. While lo is less than hi, mid is lo plus hi floor divided by two. If nums at mid is greater than nums at hi, lo becomes mid plus one. Otherwise hi becomes mid. Print nums at lo, and lo. Pause and predict the output. Trace it. Mid two holds six, bigger than three, so lo is three. Mid four holds two, so hi is four. Mid three holds one, so hi is three. The output is one three. Gotcha: compare nums at mid with nums at hi, not lo. If it is bigger, the minimum is on the right.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bs-23": {
+   "narration": "Rotated array, which half is sorted. Here nums is four, five, six, seven, zero, one, two, and target is zero. Each round, if nums at mid equals target, we stop. If nums at lo is at most nums at mid, the left half is sorted: keep it if the target lies in it, else go right. Otherwise we check the right half the same way. Print ans. Pause and predict the output. Trace it. Mid three, left sorted, no zero, so lo is four. Mid five, left sorted, zero fits, so hi is four. Mid four holds zero. The output is four. Gotcha: use less than or equal between nums at lo and nums at mid, since with two items lo equals mid.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "bs-01",
+    "bs-02",
+    "bs-03",
+    "bs-04",
+    "bs-05",
+    "bs-06",
+    "bs-07",
+    "bs-08",
+    "bs-09",
+    "bs-10",
+    "bs-11",
+    "bs-12",
+    "bs-13",
+    "bs-14",
+    "bs-15",
+    "bs-16",
+    "bs-17",
+    "bs-18",
+    "bs-19",
+    "bs-20",
+    "bs-21",
+    "bs-22",
+    "bs-23"
+   ],
+   "title": "Binary search and bisect",
+   "subtitle": "binary search \u00b7 bisect \u00b7 answer space",
+   "items": [
+    "Exact search with lo <= hi",
+    "A miss leaves lo at insert point",
+    "The lo less than hi trap",
+    "Lower bound by hand",
+    "Upper bound by hand",
+    "mid must be an integer",
+    "Lower mid versus upper mid",
+    "bisect_left",
+    "bisect_left vs bisect_right",
+    "Membership check after bisect",
+    "insort keeps a list sorted",
+    "bisect with key",
+    "insort with key maps x too",
+    "bisect on a list of tuples",
+    "Index minus one can wrap",
+    "Flat index to row and col",
+    "Skeleton: first True",
+    "Ceiling division without math",
+    "Search on the answer space",
+    "Largest feasible: upper mid",
+    "bisect over a range with key",
+    "Rotated array: find minimum",
+    "Rotated array: sorted half"
+   ],
+   "map": "This is Python Drill for DSA, episode thirteen. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section eight, Binary search. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section eight, Binary search and bisect. Twenty three drills on three ideas. First, hand written search: lo and hi bounds, lower and upper bound, and integer mid. Second, the bisect module: bisect left and right, insort, keys and tuples. Third, searching an answer space and rotated arrays, with ceiling division and the first True skeleton. Let's begin.",
+   "recap": "Let's recap the traps. One: with lo at most hi, move with mid plus one and mid minus one. Two: pair lo less than hi with hi equals the length, or the last candidate is skipped. Three: use double slash for mid, because a float index raises TypeError. Four: with lo equals mid, round mid up, or the loop never ends. Five: bisect left can return the length, so check the index before reading. Six: bisect applies the key to the list, not to the value you search. Seven: a short tuple sorts before longer ones, so bisect right of it does not skip them. Eight: bisect right minus one can become minus one and read the last item. Nine: in a rotated array, compare lo with mid using less than or equal. Next time, Heap begins section nine. Until then, practise all twenty three of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "bs-01",
+    "bs-03",
+    "bs-06",
+    "bs-07",
+    "bs-10",
+    "bs-12",
+    "bs-14",
+    "bs-15",
+    "bs-23"
+   ],
+   "summary": "Binary Search of Python Drill for DSA: 23 drills on hand written binary search with lo and hi, lower and upper bound, the bisect module with bisect left, bisect right, insort and key, tuples and index traps, then searching the answer space, ceiling division and rotated arrays. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 13 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

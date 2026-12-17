@@ -1,0 +1,583 @@
+{
+ "section": "14-intervals-sorting",
+ "drills": {
+  "intv-01": {
+   "narration": "Sort by start with a key. Here iv is a list of three intervals: three, four, then one, two, then two, five. We call iv dot sort with a key, a lambda that takes x and returns x at index zero. Then we print iv. Pause and predict the output. Trace it. The lambda runs once per interval and returns its start: three, one, two. Python orders the intervals by those starts, and sorts iv in place. The output is: one, two, then two, five, then three, four. Gotcha: key takes a function of one item, and dot sort returns None, so never assign it. Merge Intervals, Insert Interval and Meeting Rooms start here.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-02": {
+   "narration": "Sort returns None. Here nums is three, one, two. We print nums dot sort. Then we print nums. Last, we print sorted of three, one, two with reverse true. Pause and predict the output. Trace it. Dot sort reorders nums in place, and it hands back nothing, so the first print shows None. Now nums is already sorted, so the second print shows one, two, three. Sorted builds a brand new list, biggest first. The output is None, then one, two, three, then three, two, one. Gotcha: dot sort mutates and returns None, while sorted returns a new list and leaves the original alone. Merge Intervals begins with a sort.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-03": {
+   "narration": "Default order of lists and tuples. Here iv is the lists two, three, then one, nine, then one, two. We print sorted of iv. Then we sort the tuples two and b, one and z, two and a. Pause and predict the output. Trace it. With no key, Python compares the first items. The two lists starting with one tie, so the second items decide, and two comes before nine. For the tuples, one comes first, then a beats b on the tie at two. The output is: one, two, then one, nine, then two, three. Then one and z, two and a, two and b. Gotcha: lists and tuples sort by first item, then second on ties. Merge Intervals uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-04": {
+   "narration": "Two sort keys through a tuple. Here words is bb, a, cc, d. We sort words with a key: a lambda that takes w and returns a tuple of the length of w, and w itself. Then we print words. Pause and predict the output. Trace it. Each word becomes a pair. A is one and a, d is one and d, bb is two and bb, cc is two and cc. Python sorts by length first. Within equal lengths, the second item breaks the tie alphabetically. The output is a, d, bb, cc. Gotcha: return a tuple from the key, and the second item only breaks ties in the first. Top K Frequent and Reorder Log Files use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-05": {
+   "narration": "Descending on one key by negation. Here pairs is a one, b three, c three, d two. We sort pairs with a lambda that takes p and returns a tuple: minus p at index one, then p at index zero. Then we print pairs. Pause and predict the output. Trace it. The keys are minus one, minus three, minus three, minus two. Smallest first means biggest count first. The two threes tie, so the letter breaks it: b before c. The output is: b three, c three, d two, a one. Gotcha: negate a number to sort it descending while another key stays ascending. Strings cannot be negated. Top K Frequent Words depends on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-06": {
+   "narration": "Sorting is stable. Here rows is b two, a two, c one. First we sort rows by the letter at index zero. Then we sort rows again by the number at index one. We print rows. Pause and predict the output. Trace it. The first sort gives a two, b two, c one. The second sort looks only at the numbers. C one comes first. Then a and b tie at two, and stability keeps their earlier order, a before b. The output is: c one, a two, b two. Gotcha: equal keys keep their original order, so sort by the minor key first, then by the major key. Sort Characters by Frequency uses this idea.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-07": {
+   "narration": "Descending string key with two passes. Here rows is ann two, bob two, cy five. First we sort by the name at index zero, with reverse true. Then we sort by the number at index one. We print rows. Pause and predict the output. Trace it. The first pass puts names in reverse: cy, bob, ann. The second pass sorts by number. Bob and ann tie at two, and stability keeps bob ahead of ann. Cy has five, so it goes last. The output is: bob two, ann two, cy five. Gotcha: to get one string key descending and another ascending, sort twice. Stability makes the second pass safe. Top K Frequent Words does this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-08": {
+   "narration": "Reverse true keeps tie order. Here rows is x one, y one, z two. First we print rows sorted by the number, with reverse true. Then we print rows sorted by the number, and then reversed with the slice colon colon minus one. Pause and predict the output. Trace it. Reverse true puts z first, and x and y tie, so they stay as x then y. The plain sort gives x, y, z, and reversing it flips every item, so y lands before x. The output is: z two, x one, y one. Then z two, y one, x one. Gotcha: reverse true is not the same as reversing a sorted list. Equal items keep their original order.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-09": {
+   "narration": "Numeric strings sort wrongly. Here s is the strings nine, ten, two. We print sorted of s. Then sorted of s with key int. Last, sorted of the numbers nine, ten, two. Pause and predict the output. Trace it. Strings compare character by character. The text one zero starts with one, which is smaller than two or nine, so ten goes first. With key int, each string is converted before comparing, so the real number order wins. Real numbers just sort by value. The output is: ten, two, nine as strings. Then two, nine, ten as strings. Then two, nine, ten as numbers. Gotcha: convert with int when you mean numbers. Largest Number and file names need this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-10": {
+   "narration": "Mixed types cannot be sorted. Here, inside a try, we sort the list two and the string one. If a TypeError happens, we print TypeError. After that, we print sorted of the strings two and one. Pause and predict the output. Trace it. Python cannot compare an int with a string, so the first sort raises TypeError, and the except block prints it. The second list holds only strings, so it sorts fine, one before two. The output is: TypeError, then the list one, two, as strings. Gotcha: Python three refuses to compare int with str or None. Convert first, or use a key. This bites when you sort parsed input or merge mixed data.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-11": {
+   "narration": "Sort by length, then case insensitive. Here w is Bob, al, Cy. We print sorted of w with key len. Then sorted of w with key str dot lower. Then plain sorted of w. Pause and predict the output. Trace it. Lengths are three, two, two, so al and Cy come first, and they tie, keeping their order. Lowercased, the words are bob, al, cy, so al, Bob, Cy. With no key, capital letters come before small ones, so al goes last. The output is: al, Cy, Bob. Then al, Bob, Cy. Then Bob, Cy, al. Gotcha: pass a built in like len or str dot lower as the key, and do not call it. Group Anagrams uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-12": {
+   "narration": "Sort dict items by value. Here d maps a to two, b to five, c to one. We print sorted of d. Then sorted of d dot items, by value, reverse true. Last, sorted of d with key d dot get. Pause and predict the output. Trace it. Sorting d alone sorts the keys. The items version sorts the pairs by value, biggest first. Key d dot get sorts the keys by value, smallest first. The output is: a, b, c. Then b five, a two, c one. Then c, a, b. Gotcha: sorted of d sorts keys only. Use items with a key on index one to order by value. Top K Frequent Elements needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-13": {
+   "narration": "Comparator with cmp to key. Here cmp takes a and b, and returns minus one if a plus b is bigger than b plus a, else one. Nums is the strings three, thirty, thirty four, five, nine. We sort with key cmp to key of cmp, and print the joined string. Pause and predict the output. Trace it. The comparator glues two strings both ways and puts first whichever order makes the bigger number. Sorted that way: nine, five, thirty four, three, thirty. The output is nine, five, three, four, three, three, zero, joined as one string. Gotcha: a comparator returns negative, zero or positive, and cmp to key wraps it as a key. Largest Number uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-14": {
+   "narration": "A comparator returns a number, not a bool. Here we import cmp to key. Nums is three, one, two. First we print sorted of nums with a comparator that returns a greater than b. Then we print sorted of nums with a comparator that returns a minus b. Pause and predict the output. Trace it. A boolean is only True or False, which count as one or zero. It never says less than, so the order never changes. The subtraction gives negative, zero or positive, as the sorter expects. The output is: three, one, two. Then one, two, three. Gotcha: returning True or False from a compare function breaks sorting. Return minus one, zero or one, or a subtraction. Largest Number needs real comparators.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-15": {
+   "narration": "Overlap test between two intervals. Here a is one, three. B is three, five. C is four, six. We print whether the end of a is at least the start of b, and at least the start of c. Then we print whether the end of a is strictly bigger than the start of b. Pause and predict the output. Trace it. The end of a is three. Three is at least three, so True. Three is at least four, so False. Three is not bigger than three, so False. The output is: True, False. Then False. Gotcha: sorted by start, a overlaps b when its end is at least the start of b. Use a strict test if touching must not count.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-16": {
+   "narration": "Merge intervals skeleton. Here iv is the sorted intervals one four, two three, six eight, four five. Out holds the first interval. For each start s and end e after it, if s is at most the last end in out, we set that end to the max of both ends. Otherwise we append s and e. Pause and predict the output. Trace it. Sorted, the order is one four, two three, four five, six eight. Two three is inside. Four five touches, so the end becomes five. Six eight starts a new group. The output is: one, five, then six, eight. Gotcha: compare with the last output interval, and extend its end with max, not a blind assignment. Employee Free Time uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-17": {
+   "narration": "Insert interval skeleton. Here iv is one two, three five, six seven, eight ten. New is four, eight. The first loop copies intervals whose end is before the start of new. The second loop, while an interval starts at most at the end of new, merges by taking the min of the starts and the max of the ends. Then we append new and the leftover intervals. Pause and predict the output. Trace it. One two ends before four, so it is copied. Three five, six seven and eight ten all overlap, so new grows to three, ten. The output is: one, two, then three, ten. Gotcha: three phases. Copy the ones before, merge the overlaps, copy the rest. Insert Interval is exactly this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-18": {
+   "narration": "Meeting rooms with an end time heap. Here meetings are sorted: zero thirty, five ten, fifteen twenty. Ends is an empty heap. For each start and end, if the heap is not empty and its smallest end is at most the start, we pop it. Then we push this end. We print the length of ends. Pause and predict the output. Trace it. Zero thirty goes in. Five ten only pushes. Fifteen twenty finds ten on top, so we pop it and push twenty. The output is two. Gotcha: keep a min heap of end times. If the earliest end is at most the new start, reuse that room. Meeting Rooms Two uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-19": {
+   "narration": "Meeting rooms one with sorted starts. Here m is the sorted meetings seven ten, two four, four six. We set clash to any of this: for i in range from one to the length, the start of meeting i is less than the end of meeting i minus one. Then we print clash. Pause and predict the output. Trace it. Sorted, the order is two four, four six, seven ten. Four is not less than four. Seven is not less than six. Neither pair clashes, so any finds nothing. The output is False. Gotcha: after sorting by start, only neighbours can clash, so compare each start with the previous end. Strict less than means touching meetings are fine. Meeting Rooms asks exactly this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-20": {
+   "narration": "Greedy by end time. Here jobs are sorted by end: one ten, two three, three five, four six. Last starts at minus infinity, and count at zero. For each start and end, if the start is at least last, we add one to count and set last to the end. We print count. Pause and predict the output. Trace it. Sorted by end, the order is two three, three five, four six, one ten. Two three is taken, last is three. Three five starts at three, so it is taken, last is five. Four six and one ten start too early. The output is two. Gotcha: activity selection sorts by end, not start. Minimum Arrows to Burst Balloons uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-21": {
+   "narration": "Removals needed for no overlap. Here iv is sorted by end: one two, two three, one three, three four. End starts at two, and removed at zero. For each later start s and end e, if s is less than end, we add one to removed. Otherwise end becomes e. We print removed. Pause and predict the output. Trace it. Two three starts at two, which is not before two, so end becomes three. One three starts before three, so we remove it. Three four starts at three, so end becomes four. The output is one. Gotcha: sort by end, and when a start is before the kept end, drop it. Non Overlapping Intervals uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-22": {
+   "narration": "Sorting only touches the top level. Here iv is two three, and one two. S is sorted of iv. Then we set the second item of the first list in s to ninety nine. We print iv. Then we print whether s is iv, and whether the first list of s is the second list of iv. Pause and predict the output. Trace it. Sorted builds a new outer list, but the inner lists are shared. So changing the one two list changes iv as well. The output is: two three, then one ninety nine. Then False, True. Gotcha: sorted copies the outer list only, so editing inner lists edits both. Merge Intervals can mutate its inputs this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-23": {
+   "narration": "Item getter as a key. Here rows are a two nine, b one seven, c two three. We print sorted of rows with key itemgetter of one. Then with key itemgetter of one, two. Pause and predict the output. Trace it. Itemgetter of one reads the second field. That puts b first, then a and c tie at two, keeping their order. With two indexes, it returns a tuple, so the tie is settled by the third field: three before nine. The output is: b, a, c. Then b, c, a. Gotcha: itemgetter of one is a faster lambda x at one. Several indexes give a tuple key. Merge Intervals uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "intv-24": {
+   "narration": "Sort a copy, keep the original. Here pos is five, one, three. Order is the indexes of pos, sorted by a key that reads pos at i. We print order. Then we print the sorted pairs of value and index. Pause and predict the output. Trace it. The values by index are five, one, three. Sorting the indexes by value puts index one first, then two, then zero. The pairs are five and zero, one and one, three and two, and sorting puts them one, three, five. The output is: one, two, zero. Then one and one, three and two, five and zero. Gotcha: sort a copy when you still need the original indexes. Pair each value with its index first. Car Fleet uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "intv-01",
+    "intv-02",
+    "intv-03",
+    "intv-04",
+    "intv-05",
+    "intv-06",
+    "intv-07",
+    "intv-08",
+    "intv-09",
+    "intv-10",
+    "intv-11",
+    "intv-12",
+    "intv-13",
+    "intv-14",
+    "intv-15",
+    "intv-16",
+    "intv-17",
+    "intv-18",
+    "intv-19",
+    "intv-20",
+    "intv-21",
+    "intv-22",
+    "intv-23",
+    "intv-24"
+   ],
+   "title": "Sorting keys and interval patterns",
+   "subtitle": "sort keys \u00b7 stability \u00b7 comparators \u00b7 intervals",
+   "items": [
+    "Sort by start with a key",
+    "sort() returns None",
+    "Default order of lists, tuples",
+    "Two sort keys via a tuple",
+    "Descending key by negation",
+    "Sorting is stable",
+    "Descending string, two passes",
+    "reverse=True keeps tie order",
+    "Numeric strings sort wrongly",
+    "Mixed types cannot be sorted",
+    "Sort by length, then lower",
+    "Sort dict items by value",
+    "Comparator with cmp_to_key",
+    "Comparator returns a number",
+    "Overlap test of two intervals",
+    "Merge intervals skeleton",
+    "Insert interval skeleton",
+    "Meeting rooms, end time heap",
+    "Meeting rooms I, sorted starts",
+    "Greedy: sort by end time",
+    "Removals for no overlap",
+    "Sorting touches top level only",
+    "itemgetter as a key",
+    "Sort a copy, keep indexes"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section fourteen, Intervals and sorting. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section fourteen, Intervals and sorting. Twenty four drills on three ideas. First, sort keys: key functions, tuples, negation, stability, and why dot sort returns None. Second, comparators and tricky orders: numeric strings, mixed types, dict items, cmp to key and item getter. Third, the interval patterns: overlap tests, merge, insert, meeting rooms and greedy by end time. Let's begin.",
+   "recap": "Let's recap the traps. One: dot sort returns None, so never assign its result. Two: a key that returns a tuple lets the second item break ties. Three: sorting is stable, so sort by the minor key first. Four: reverse true is not the same as reversing a sorted list. Five: numeric strings compare character by character, so convert with int. Six: a comparator must return a number, not True or False. Seven: when merging, extend the last interval's end with max. Eight: insert in three phases, copy before, merge overlaps, copy after. Nine: greedy interval picking sorts by end, not start. Ten: sorted copies only the outer list, so inner lists are shared. Next time, Backtracking is section fifteen. Until then, practise all twenty four of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "intv-02",
+    "intv-04",
+    "intv-06",
+    "intv-08",
+    "intv-09",
+    "intv-14",
+    "intv-16",
+    "intv-17",
+    "intv-20",
+    "intv-22"
+   ],
+   "summary": "Intervals and Sorting of Python Drill for DSA: 24 drills on sort and sorted, key functions, tuple keys, negation, stability, reverse, cmp_to_key and itemgetter, then the interval patterns: overlap tests, merge intervals, insert interval, meeting rooms and greedy selection by end time. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 20 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

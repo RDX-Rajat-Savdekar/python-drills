@@ -1,0 +1,880 @@
+{
+ "section": "23-dataclass-enum-typing",
+ "drills": {
+  "dc-01": {
+   "narration": "Dataclass writes the boilerplate. Here the dataclass decorator sits on class Point, with fields x and y, both ints. P is Point of one, two. We print p. Then we print p equals Point of one, two, and p is Point of one, two. Pause and predict the output. Trace it. The decorator builds dunder init, dunder repr and dunder eq from the fields. So p prints with its field names. Equal values compare equal, but the two objects are different. The output is Point, x one, y two. Then True, False. Gotcha: the dataclass decorator generates init, repr and eq from the annotated fields, in order. Point, Order, Task and Edge models use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-02": {
+   "narration": "Field defaults. Here Task has name, a string, done, a bool defaulting to False, and retries, an int defaulting to three. We print Task of a. Then Task of b with True, and Task of c with retries zero. Pause and predict the output. Trace it. Task a fills in both defaults. Task b passes done by position, so retries stays three. Task c uses a keyword, so done stays False and retries is zero. The output is Task, name a, done False, retries three. Then Task, name b, done True, retries three, and Task, name c, done False, retries zero. Gotcha: fields with defaults must come after fields without. A default makes the argument optional.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-03": {
+   "narration": "Non default after default fails. Here, inside a try, we define a dataclass called Bad. Field a is an int defaulting to one. Field b is an int with no default. The except catches TypeError and prints it. Pause and predict the output. Trace it. Python builds the init when the class is defined. A required argument cannot follow an optional one. So the error fires at class definition, before any instance exists. The output is TypeError. Gotcha: a field without a default cannot follow one with a default. You get a TypeError at class definition. Knowing this helps when reading dataclass models in an LLD codebase.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-04": {
+   "narration": "Mutable default is rejected. Here, in a try, we define dataclass Cart with a field items, a list, defaulting to an empty list. The except catches ValueError as e, and prints ValueError and e. Pause and predict the output. Trace it. The dataclass decorator checks each default. A list default would be one object shared by every cart, so it refuses. The message even names the fix, default factory. The output is ValueError, mutable default, class list, for field items is not allowed, colon, use default factory. Gotcha: writing items colon list equals an empty list raises ValueError. Dataclass refuses shared mutable defaults. Graph, Inventory and Playlist models need the fix.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-05": {
+   "narration": "Field with default factory list. Here Cart has items, a list, set to field of default factory equals list. A and b are two new carts. We append pen to a dot items. Then we print a dot items and b dot items. Pause and predict the output. Trace it. Each time a cart is built, the factory runs and makes a fresh empty list. So a and b hold separate lists. Appending to a does not touch b. The output is a list with pen, then an empty list. Gotcha: default factory builds a fresh list for every instance, so instances never share state. Cart items, graph neighbors and library books all use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-06": {
+   "narration": "Plain class default is shared. Here a plain class Cart has items as an empty list, one list on the class. A and b are two carts. We append pen through a dot items. Then we print b dot items, and whether a dot items is b dot items. Pause and predict the output. Trace it. Neither instance has its own items. Both look up the class attribute, which is one list. So the append shows up through b too, and the two are the same object. The output is a list with pen, then True. Gotcha: a list default in a function signature or class attribute is one object shared by all. This is the bug dataclass blocks.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-07": {
+   "narration": "Frozen blocks assignment. Here a frozen dataclass P has one int field x. P is P of one. In a try, we set p dot x to five. The except catches FrozenInstanceError and prints its name. Then we print p. Pause and predict the output. Trace it. Frozen makes the generated setters raise. The assignment fails, so x stays one. The print after the try runs normally. The output is FrozenInstanceError, then P, x one. Gotcha: frozen equals True makes instances immutable. Assigning a field raises FrozenInstanceError. Value objects like Coordinate, Money and Position are usually frozen.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-08": {
+   "narration": "Replace copies with changes. Here a frozen dataclass Order has id and status. O is Order of one, new. O two is replace of o, with status set to paid. We print o and o two. Pause and predict the output. Trace it. Replace builds a brand new instance. It copies every field from o, then overrides status. The frozen original is untouched. The output is Order, id one, status new. Then Order, id one, status paid. Gotcha: replace makes a new instance with some fields changed, and the original stays as it was. This is how immutable state updates work in LLD.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-09": {
+   "narration": "Default dataclass is unhashable. Here a normal dataclass P has ints x and y. In a try, we build a set containing P of zero, zero. The except catches TypeError and prints TypeError, unhashable. Pause and predict the output. Trace it. A normal dataclass defines dunder eq. When a class defines eq without hash, Python sets hash to None. Putting it in a set needs a hash, so it fails. The output is TypeError, colon, unhashable. Gotcha: a normal dataclass defines eq and sets hash to None, so it cannot go in a set or be a dict key. Visited sets of position or cell objects hit this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-10": {
+   "narration": "Frozen makes it hashable. Here a frozen dataclass P has ints x and y. Seen is a set of P zero zero, P zero zero again, and P one zero. D maps P two two to the string goal. We print the length of seen, and d of P two two. Pause and predict the output. Trace it. Frozen with eq generates hash from the fields. The two equal points collapse into one. So seen has two items. The new P two two finds the same key. The output is two, goal. Gotcha: frozen with eq generates hash from the fields, so equal values collapse in sets and dict keys. Number of Islands and memo keys use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-11": {
+   "narration": "Unsafe hash. Here dataclass with unsafe hash equals True has one int field x. P is P of one, and s is a set holding p. Then we set p dot x to two. We print p in s, and P of one in s. Pause and predict the output. Trace it. Unsafe hash adds a hash without freezing. The set stored p under the hash for x equals one. After the change, p hashes differently. Looking up p goes to the wrong bucket. A fresh P one has the right hash, but it no longer equals the changed p. The output is False, False. Gotcha: mutating a field after hashing breaks set lookups.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-12": {
+   "narration": "Order equals True enables sorting. Here dataclass with order True has Job, with priority, an int, and name, a string. Jobs is Job two b, Job one z, and Job two a. We print sorted of jobs. Then we print Job one z is less than Job two a. Pause and predict the output. Trace it. Order compares instances as tuples of fields, in declared order. Priority decides first. Name breaks the tie between the two priority twos, so a comes before b. The output is the list Job one z, Job two a, Job two b. Then True. Gotcha: sorted and min work because fields compare in declared order. Interval, Version and Job models use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-13": {
+   "narration": "Without order, less than fails. Here a plain dataclass Job has one int field, priority. In a try, we sort a list of Job two and Job one. The except catches TypeError and prints TypeError and the message. Pause and predict the output. Trace it. A plain dataclass generates eq, but not the ordering methods. Sorting needs less than, so Python raises. The message names both types. The output is TypeError, less than not supported between instances of Job and Job. Gotcha: a plain dataclass gives equals but not less than. Sorting instances raises TypeError. Heaps of dataclass items and sorting objects both need order True.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-14": {
+   "narration": "Field with compare False. Here dataclass with order True has Item, with prio, an int, and name, a string, using field compare False. H is Item two b and Item one a, and we heapify it. We print the name from heappop of h, and whether Item one x equals Item one y. Pause and predict the output. Trace it. Only prio is compared. Item one has the smaller prio, so it pops first, and its name is a. Name is ignored in equality too, so Item one x equals Item one y. The output is a, True. Gotcha: compare False removes a field from equality, ordering and hash. Heap entries with unorderable payloads need it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-15": {
+   "narration": "Post init validates. Here dataclass Account has an int balance, and a dunder post init method. If balance is below zero, it raises ValueError, negative balance. In a try, we build Account of minus five. The except prints ValueError and the message. Then we print Account of ten. Pause and predict the output. Trace it. Post init runs right after the generated init. Minus five fails the check and raises. Ten passes, so the object prints normally. The output is ValueError, negative balance. Then Account, balance ten. Gotcha: raise in post init to reject bad values. Bank account, Rectangle and Money models use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-16": {
+   "narration": "Derived field with init False. Here dataclass Rect has ints w and h. Area is an int, set to field with init False. Dunder post init sets self dot area to w times h. We print Rect of three, four. Pause and predict the output. Trace it. Area is not an init argument, so Rect takes only w and h. After init stores them, post init computes the area, three times four, which is twelve. The repr includes all three fields. The output is Rect, w three, h four, area twelve. Gotcha: field with init False is not an init argument. Set it in post init from the others. Rectangle area and Order total work this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-17": {
+   "narration": "As dict and as tuple. Here dataclass Item has a name and a qty. Dataclass Order has an item and an id. O is Order of Item pen, two, with id seven. We print as dict of o. Then we print as tuple of Item cup, one. Pause and predict the output. Trace it. As dict walks the fields and converts nested dataclasses too. So the item becomes its own dict inside. As tuple does the same with tuples. The output is a dict with item mapping to name pen, qty two, and id seven. Then the tuple cup, one. Gotcha: as dict converts recursively into plain dicts. JSON output, logging and serialising LLD entities use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-18": {
+   "narration": "Fields and mutability. Here dataclass Acct has an int bal. A is Acct of ten. B is a. Then b dot bal plus equals five. We print a dot bal, and the field names from fields of a. Pause and predict the output. Trace it. B is not a copy. Both names point at one instance. So adding five through b changes a too, to fifteen. Fields of a lists one field, named bal. The output is fifteen, then a list with bal. Gotcha: dataclass instances are mutable references. Two names for one instance see each other's changes. Shared node and account objects cause aliasing bugs.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-19": {
+   "narration": "Enum basics. Here class Color is an Enum with RED equals one and GREEN equals two. C is Color dot RED. We print c, c dot name, and c dot value. Then we print repr of c. Pause and predict the output. Trace it. Printing a member shows the class and member name. Name is the string RED. Value is whatever we assigned, one. Repr adds the value in angle brackets. The output is Color dot RED, RED, one. Then angle bracket, Color dot RED, colon, one. Gotcha: each member is a singleton with name, a string, and value, whatever you assigned. Order status, direction and vehicle type use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-20": {
+   "narration": "Iterate, look up and count members. Here Color has RED one, GREEN two and BLUE three. We print the name of each c in Color, and the length of Color. Then we print Color of two, and Color of the string BLUE. Pause and predict the output. Trace it. Iterating gives members in definition order. Length counts members, three. Round brackets look up by value, so two is GREEN. Square brackets look up by name, so BLUE is Color dot BLUE. The output is the list RED, GREEN, BLUE, then three. Then Color dot GREEN, Color dot BLUE. Gotcha: Color of one looks up by value. Color of the string RED looks up by name. Parsing a status string uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-21": {
+   "narration": "Lookup failure. Here Color has only RED, equal to one. In a try, we call Color of ninety nine. The except catches ValueError and prints it. In a second try, we look up Color of the string PINK, and catch KeyError. Pause and predict the output. Trace it. Lookup by value fails with ValueError, and the message says ninety nine is not a valid Color. Lookup by name fails with KeyError, which prints the missing key in quotes. The output is ValueError, ninety nine is not a valid Color. Then KeyError, PINK. Gotcha: Color of ninety nine raises ValueError, by value. Color of PINK raises KeyError, by name. Parsing user input into a status needs both.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-22": {
+   "narration": "Compare enums with is or equals. Here State has IDLE zero and BUSY one. S is State dot IDLE. We print s is State dot IDLE, and s equals State dot IDLE. Then we print s equals zero, and s dot value equals zero. Pause and predict the output. Trace it. Members are singletons, so is and equals agree, both True. But a member is not its raw value. S equals zero is False. Only s dot value equals zero is True. The output is True, True. Then False, True. Gotcha: members are singletons, so double equals and is agree. A member is not equal to its raw value. State checks in LLD branches rely on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-23": {
+   "narration": "Enum members are not ordered. Here Level has LOW one and HIGH two. In a try, we print Level dot LOW less than Level dot HIGH. The except catches TypeError and prints it. Then we print Level dot LOW dot value less than Level dot HIGH dot value. Pause and predict the output. Trace it. A plain Enum defines no ordering. Comparing the members raises TypeError, naming Level twice. Comparing the values compares plain ints, which works. The output is TypeError, less than not supported between instances of Level and Level. Then True. Gotcha: plain Enum members do not support less than or greater than. Compare the value, or use IntEnum. Priorities and levels need this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-24": {
+   "narration": "Auto assigns values. Here State uses auto for IDLE, HAS COIN and DISPENSE. We print a list of name and value pairs, for each s in State. Pause and predict the output. Trace it. Auto numbers members from one, in definition order. So IDLE is one, HAS COIN is two, and DISPENSE is three. The comprehension pairs each name string with its value. The output is a list of three pairs: IDLE, one. HAS COIN, two. DISPENSE, three. Gotcha: auto numbers members one, two, three in definition order, so you never hand pick values. State machines and vending machine states use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-25": {
+   "narration": "Enum as dict key. Here Size has S one and L two. Price maps Size dot S to five and Size dot L to nine. We print price of Size dot L, and whether Size dot S is in price. Then we print price dot get of one. Pause and predict the output. Trace it. Members are hashable, so they work as keys. Size dot L gives nine. Size dot S is a key, so True. The last lookup uses the raw int one. That is not a member, so get finds nothing and returns None. The output is nine, True. Then None. Gotcha: members are hashable, so they make clean dict keys. Transition tables and prices per vehicle type use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-26": {
+   "narration": "Enum with methods. Here Dir is an Enum with N equal to the tuple zero, minus one, and E equal to one, zero. It has a method dx that returns self dot value at index zero. We print Dir dot E dot dx, and Dir dot N dot value. Then we print Dir of the tuple one, zero. Pause and predict the output. Trace it. An Enum is a class, so methods work. E has value one, zero, so dx is one. N dot value is the tuple. Looking up by that tuple finds E. The output is one, then zero, minus one. Then Dir dot E. Gotcha: an Enum can carry methods and tuple values. Direction turn right and Coin value use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-27": {
+   "narration": "IntEnum compares to ints. Here P is an IntEnum with LOW one and HIGH two. Q is a plain Enum with LOW one. We print P dot LOW equals one, and P dot LOW less than P dot HIGH. Then the names from sorted of P dot HIGH and P dot LOW. Last, we print Q dot LOW equals one. Pause and predict the output. Trace it. IntEnum members are real ints, so equals and less than work, and sorting puts LOW first. A plain Enum member never equals an int. The output is True, True, then the list LOW, HIGH. Then False. Gotcha: IntEnum members equal plain numbers. Plain Enum members never do. Log levels and priorities use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-28": {
+   "narration": "Type hints are not enforced. Here add takes a and b as ints and returns an int, the sum. We print add of one, two. Then add of the strings x and y. Then the length of add dot dunder annotations. Pause and predict the output. Trace it. The hints are stored but never checked. One plus two is three. The strings x and y join into xy, with no error. The annotations dict holds a, b and the return hint, so its length is three. The output is three, xy, three. Gotcha: annotations are documentation. Python happily runs a function with the wrong types. A tool like mypy is separate, and reading typed code needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-29": {
+   "narration": "Reading Optional and Union. Here find takes a list of ints xs and an int t, and returns Optional int. It returns the index of t if t is in xs, else None. R is find of the list five, six, and nine. We print r and r is None. Then we print Optional int equals int or None. Pause and predict the output. Trace it. Nine is not in the list, so find returns None. So r prints None, and r is None is True. Optional int means int or None, so the last comparison is True. The output is None, True. Then True. Gotcha: Optional X means X or None. Check for None before using it. Node next and find results use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-30": {
+   "narration": "Reading generic hints. Here f takes a, a list of ints, m, a dict from str to int, and p, a tuple of an int and a str. It returns a list of str. The body returns p at index one, repeated a at index zero times. We call f with the list two, the dict k to one, and the tuple seven, hi. Then we print f dot annotations for m. Pause and predict the output. Trace it. P at index one is hi, repeated two times. The output is the list hi, hi. Then dict of str, int. Gotcha: a tuple of int and str is a fixed pair, while list of int is any length.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-31": {
+   "narration": "Callable and type aliases. Here Grid is an alias for a list of lists of ints. Apply takes f, a Callable from int to int, and a grid g. It builds a nested comprehension, calling f on each x in each row. We call apply with a lambda that doubles x, on the rows one, two and three. Pause and predict the output. Trace it. Row one, two becomes two, four. Row three becomes six. The output is the nested list: two, four, then six. Gotcha: Callable of int to int is a function from int to int. A type alias is just a name for a type. Strategy callbacks use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-32": {
+   "narration": "Bare class annotations. Here class Node declares val as an int with no value. Next is annotated Node or None, as a string, and defaults to None. N is Node. We print n dot next. Then we print hasattr of n and val, and the list of keys in Node dot dunder annotations. Pause and predict the output. Trace it. Next has an assignment, so it is a real attribute, None. Val is only an annotation, so no attribute exists. Both names appear in the annotations. The output is None. Then False, and the list val, next. Gotcha: bare annotations in a plain class create no attribute. Only an assignment does. Node classes with next as Node or None use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-33": {
+   "narration": "NamedTuple. Here Edge is a NamedTuple with ints u, v, and w, where w defaults to one. E is Edge of zero, one. We unpack e into u, v and w. Then we print e, e dot w, e at index one, and u. Pause and predict the output. Trace it. W takes its default, one. Unpacking gives u zero, v one, w one. The repr shows field names. Index one is v, which is one. The output is Edge, u zero, v one, w one. Then one, one, zero. Gotcha: NamedTuple is an immutable tuple with named fields. Unpack it, index it, or use attributes. Edge, heap entries and row column pairs use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-34": {
+   "narration": "NamedTuple sorts and hashes. Here Cell is a NamedTuple with ints r and c. Cells is Cell one zero and Cell zero five. We print sorted of cells, and a dict keyed by Cell zero zero, looked up with the plain tuple zero, zero. Then we print cells at zero replaced with r nine, and as dict. Pause and predict the output. Trace it. Cells compare like tuples, so Cell zero five comes first. The plain tuple finds the key, giving one. The output is Cell r zero c five, Cell r one c zero, and one. Then Cell r nine c zero, and r one, c zero. Gotcha: NamedTuples compare and hash like tuples, but are immutable. Dijkstra heaps use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-35": {
+   "narration": "NamedTuple versus dataclass. Here A is a NamedTuple with x. B is a plain dataclass with x. We print A of one equals the tuple one, and B of one equals the tuple one. Then in a try, we set x to two on an A, and print AttributeError on failure. Last, b dot x becomes two, and we print b. Pause and predict the output. Trace it. A NamedTuple is a tuple, so it equals one. A dataclass is not, so False. Assigning to a NamedTuple field fails. The dataclass is mutable, so it changes. The output is True, False. Then AttributeError. Then B, x two. Gotcha: pick the record type that fits your LLD answer.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dc-36": {
+   "narration": "Collections namedtuple. Here P is namedtuple, named P, with fields x and y. P of one, two is p. We print p, then p dot x plus p dot y, then P dot fields. Pause and predict the output. Trace it. This is the older form, with no annotations. It builds a tuple with named fields. Plus gives one plus two, which is three. Fields is a tuple of the two names. The output is P, x one, y two. Then three, then the tuple of the strings x and y. Gotcha: namedtuple with the string x y is the older untyped form. It behaves the same as NamedTuple, without annotations. You see it in older code and quick row column records.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "dc-01",
+    "dc-02",
+    "dc-03",
+    "dc-04",
+    "dc-05",
+    "dc-06",
+    "dc-07",
+    "dc-08",
+    "dc-09",
+    "dc-10",
+    "dc-11",
+    "dc-12",
+    "dc-13",
+    "dc-14",
+    "dc-15",
+    "dc-16",
+    "dc-17",
+    "dc-18"
+   ],
+   "title": "Dataclasses from basics to hashing",
+   "subtitle": "dataclass \u00b7 defaults \u00b7 frozen \u00b7 order",
+   "items": [
+    "Dataclass writes the boilerplate",
+    "Field defaults",
+    "Non-default after default",
+    "Mutable default is rejected",
+    "field(default_factory=list)",
+    "Plain class default is shared",
+    "frozen=True blocks assignment",
+    "dataclasses.replace",
+    "Default dataclass is unhashable",
+    "frozen=True makes it hashable",
+    "unsafe_hash=True",
+    "order=True enables sorting",
+    "Without order=True, < fails",
+    "field(compare=False)",
+    "__post_init__ validates",
+    "Derived field, init=False",
+    "asdict and astuple",
+    "fields() and mutability"
+   ],
+   "map": "This is Python Drill for DSA, episode thirty one. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty three, Dataclass, Enum and Typing. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty three, Dataclass, Enum and Typing, part one. Eighteen drills on dataclasses, in three ideas. First, the basics: generated methods, field defaults, and why mutable defaults are rejected. Second, frozen, replace, hashing and ordering, which decide whether a dataclass fits in a set or a heap. Third, post init, derived fields, as dict, and how instances alias each other. Let's begin.",
+   "recap": "Let's recap the traps. One: the dataclass decorator builds init, repr and eq from the fields, in order. Two: a field without a default cannot follow one with a default. Three: a list default is rejected, so use default factory. Four: a plain class attribute list is shared by every instance. Five: frozen blocks assignment, and replace makes a changed copy. Six: a normal dataclass is unhashable, but frozen makes it hashable. Seven: order True compares fields in declared order. Eight: compare False hides a field from comparison. Nine: names for one instance see each other's changes. Next time, Dataclass, Enum and Typing part two covers enums, type hints and named tuples. Until then, practise all eighteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "dc-01",
+    "dc-03",
+    "dc-04",
+    "dc-06",
+    "dc-07",
+    "dc-09",
+    "dc-12",
+    "dc-14",
+    "dc-18"
+   ],
+   "summary": "Dataclass, Enum and Typing part one of Python Drill for DSA: 18 drills on dataclasses, covering generated methods, field defaults, default factory, frozen instances, replace, hashing, ordering, post init, derived fields, as dict and aliasing. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 31 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  },
+  {
+   "drills": [
+    "dc-19",
+    "dc-20",
+    "dc-21",
+    "dc-22",
+    "dc-23",
+    "dc-24",
+    "dc-25",
+    "dc-26",
+    "dc-27",
+    "dc-28",
+    "dc-29",
+    "dc-30",
+    "dc-31",
+    "dc-32",
+    "dc-33",
+    "dc-34",
+    "dc-35",
+    "dc-36"
+   ],
+   "title": "Enums, type hints, NamedTuple",
+   "subtitle": "enum \u00b7 typing \u00b7 namedtuple",
+   "items": [
+    "Enum basics: name and value",
+    "Iterate, look up, count",
+    "Lookup failure errors",
+    "Compare enums with is or ==",
+    "Enum members are not ordered",
+    "auto() assigns values",
+    "Enum as dict key",
+    "Enum with methods",
+    "IntEnum compares to ints",
+    "Type hints are not enforced",
+    "Reading Optional and Union",
+    "Reading generic hints",
+    "Callable and type aliases",
+    "Bare class annotations",
+    "NamedTuple",
+    "NamedTuple sorts and hashes",
+    "NamedTuple vs dataclass",
+    "collections.namedtuple"
+   ],
+   "map": "This is Python Drill for DSA, episode thirty two. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty three, Dataclass, Enum and Typing. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty three, Dataclass, Enum and Typing, part two. Eighteen drills on three ideas. First, enums: members, lookups, comparison, auto, dict keys, methods and IntEnum. Second, type hints: Optional, generics, Callable, aliases and bare annotations, which are only documentation. Third, NamedTuple and namedtuple, and how they differ from a dataclass. Let's begin.",
+   "recap": "Let's recap the traps. One: Color of a value raises ValueError, and Color of a name raises KeyError. Two: a member is not equal to its raw value. Three: plain Enum members cannot be ordered, so use value or IntEnum. Four: type hints are never enforced at runtime. Five: Optional means the value may be None, so check first. Six: a bare annotation in a plain class creates no attribute. Seven: a NamedTuple is an immutable tuple, so it compares and hashes like one. Eight: a NamedTuple equals a plain tuple, but a dataclass does not. Next time, Iterators, Generators and Context Managers part one begins section twenty four. Until then, practise all eighteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "dc-21",
+    "dc-22",
+    "dc-23",
+    "dc-28",
+    "dc-29",
+    "dc-32",
+    "dc-34",
+    "dc-35"
+   ],
+   "summary": "Dataclass, Enum and Typing part two of Python Drill for DSA: 18 drills on enums, member lookup and comparison, auto, IntEnum, then type hints like Optional, generics, Callable and aliases, and NamedTuple versus dataclass. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 32 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

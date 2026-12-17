@@ -1,0 +1,560 @@
+{
+ "section": "11-trees",
+ "drills": {
+  "tree-01": {
+   "narration": "A TreeNode class. Here TreeNode stores val, left and right. Val defaults to zero, the children to None. Root is a TreeNode of one, with children two and three. We print the root val, the left val, and the right val. Then the left child's left. Pause and predict the output. Trace it. The root holds one, its children hold two and three. The left child was given no children, so its left stays None. The output is: one, two, three. Then None. Gotcha: a missing child is None, not an empty node, so check before using dot left or dot right.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-02": {
+   "narration": "Build a small tree by hand. Here root is a TreeNode of four. We set root dot left to a node two, with children one and three. Then root dot right is a node six. We print root dot left dot right dot val, and root dot right dot left. Pause and predict the output. Trace it. Root left is the node two, and its right child is three. Root right is six, a leaf, so its left is None. The output is three, then None. Gotcha: build leaves first, or assign left and right afterwards. Leaves have both children None. This is test setup for any tree problem.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-03": {
+   "narration": "The None base case. Here count of a node returns zero if the node is None. Otherwise it returns one, plus count of the left child, plus count of the right child. We print count of a root one with children two and three, then count of None. Pause and predict the output. Trace it. The root adds one, and each child adds one, because their children are None and return zero. That is three. Count of None returns zero straight away. The output is three, then zero. Gotcha: every tree recursion starts with if not node. Without it you call dot left on None. Maximum Depth starts this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-04": {
+   "narration": "Preorder, visit, left, right. Here root is two, with children one and three. Out is an empty list. The function pre, if the node exists, appends its val, then calls pre on the left, then the right. We call pre on root and print out. Pause and predict the output. Trace it. Visit two first, before going anywhere. Then go left and visit one. Then go right and visit three. The output is the list two, one, three. Gotcha: preorder records the node before recursing into its children. Serialize and Deserialize Binary Tree uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-05": {
+   "narration": "Inorder, left, visit, right. Here root is four. Its left child is two, with children one and three. Its right child is five. The function ino goes left, appends the node's val, then goes right. We call it on root and print out. Pause and predict the output. Trace it. We go left to one and record it. Back up we record two, then three. Then the root, four, and finally five. The output is the list one, two, three, four, five. Gotcha: inorder of a binary search tree comes out sorted. Only a BST gives that. Kth Smallest in a BST uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-06": {
+   "narration": "Postorder, left, right, visit. Here root is two, with children one and three. The function post goes left, then goes right, then appends the node's val. We call post on root and print out. Pause and predict the output. Trace it. We finish the left subtree and record one. Then the right subtree and record three. Only then do we record the root, two. The output is the list one, three, two. Gotcha: postorder visits a node after both subtrees, so children are always finished first. Diameter of Binary Tree relies on that.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-07": {
+   "narration": "Return values up the recursion. Here height of None is zero. Otherwise it is one plus the max of the left height and the right height. The tree has root one. Its left child is two, which has a child three. Its right child is four. We print the height of the root. Pause and predict the output. Trace it. Node three returns one. Node two sees one and zero, so it returns two. Node four returns one. The root takes the max of two and one, plus one. The output is three. Gotcha: combine the children's returned values with max, then add one for the current node.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-08": {
+   "narration": "Leaf height, zero or one. Here nodes returns zero for None, otherwise one plus the max of its children. Edges is the same, but returns negative one for None. The tree is a single leaf holding five. We print nodes of the leaf, then edges of the leaf. Pause and predict the output. Trace it. For nodes, both children return zero, so the leaf gives one. For edges, both children return negative one, so the leaf gives one plus negative one, which is zero. The output is one, then zero. Gotcha: base case zero on None makes a leaf height one. Return negative one to count edges.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-09": {
+   "narration": "Nonlocal for a running best. Here diameter sets best to zero. The inner function depth declares best nonlocal. For None it returns zero. Otherwise it gets l and r, the depths of both sides, sets best to the max of best and l plus r, and returns one plus the max of l and r. The tree is one, with left child two, which has children three and four, and right child five. Pause and predict the output. Trace it. Node two has depths one and one, so best is two. The root has depths two and one, so best is three. The output is three. Gotcha: assigning to best inside needs nonlocal, or it creates a new local.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-10": {
+   "narration": "Forgetting nonlocal. Here outer sets best to zero. The inner function assigns best the max of best and x, with no nonlocal. In a try, we call inner of five, and on UnboundLocalError we print its name. Then outer returns best, and we print it. Pause and predict the output. Trace it. Assigning to best makes it local for the whole inner function. So reading best on the right side happens before it has a value, and Python raises. The outer best never changes. The output is UnboundLocalError, then zero. Gotcha: without nonlocal, best equals max of best and something raises UnboundLocalError.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-11": {
+   "narration": "Passing state down the tree. Here good takes a node and mx, the biggest value seen on the way down. For None it returns zero. Mx2 is the max of mx and the node's val. We return one if val is at least mx, plus good of both children with mx2. The tree is three, with left child one, which has a left child three, and right child four. We start from negative infinity. Pause and predict the output. Trace it. The root counts. One is below three, so no. Its child three equals the max, so it counts. Four counts. The output is three. Gotcha: state going down travels as parameters. Results going up travel as return values.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-12": {
+   "narration": "Root to leaf paths with backtracking. Here res and path are empty lists. The function walk returns on None. Otherwise it appends the node's val to path. At a leaf, it appends a copy of path to res. Then it walks left, walks right, and pops path. The tree is one, with children two and three. We print res. Pause and predict the output. Trace it. Path grows to one, two, and is copied at that leaf. Pop two, walk to three, and copy one, three. The output is the list one, two, and the list one, three. Gotcha: append a copy of path, because the same list keeps changing as you pop.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-13": {
+   "narration": "Validate a BST with lo and hi. Here valid takes a node, with lo defaulting to negative infinity and hi to infinity. For None it returns True. Otherwise val must sit strictly between lo and hi. The left child gets hi equal to val, the right child gets lo equal to val. First tree: five, with left one, and right seven, which has children four and eight. Second tree: two, with children one and three. Pause and predict the output. Trace it. In the first tree, four sits right of five, so its lo is five, and it fails. The second passes. The output is False, then True. Gotcha: pass bounds down. Checking only direct children misses deeper violations.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-14": {
+   "narration": "BFS by levels with a deque. Here root is one, with left child two, which has a child four, and right child three. Q is a deque holding the root. While q has nodes, we make an empty level, then loop for the length of q. Each time we pop left, append the val, and extend q with the existing children. Then we append level to levels, and print levels. Pause and predict the output. Trace it. Level one holds one. Level two holds two and three. Level three holds four. The output is the list one, then two, three, then four. Gotcha: freeze the length of q before the inner loop. That count is exactly one level.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-15": {
+   "narration": "Right side view from BFS. Here root is one, with left child two, which has a right child five, and right child three. Q is a deque holding the root. While q has nodes, we append the val of the last node in q. Then we rebuild q from the children of every node in q, skipping missing ones. We print view. Pause and predict the output. Trace it. Level one ends with one. Level two is two and three, so the last is three. Level three is just five. The output is the list one, three, five. Gotcha: the last node of each level is the one visible from the right. Index negative one picks it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-16": {
+   "narration": "Iterative preorder with a stack. Here stack starts with root one, with children two and three. While the stack has nodes, we pop one and append its val to out. Then for the right child and then the left child, if it exists, we push it. We print out. Pause and predict the output. Trace it. Pop one and record it. Push three, then push two. Two is on top, so it pops next, then three. The output is the list one, two, three. Gotcha: push right first, then left, so left pops first. A stack reverses the order. This avoids the recursion limit.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-17": {
+   "narration": "Iterative inorder with a stack. Here cur is root two, with children one and three. While cur or the stack has something, an inner loop pushes cur and moves cur left, until cur is None. Then we pop into cur, append its val, and move cur right. We print out. Pause and predict the output. Trace it. Go left, pushing two and one. Pop one and record it. Its right is None, so we pop two and record it. Then we move right to three, push it, pop it, record it. The output is the list one, two, three. Gotcha: go left as far as possible pushing nodes, then pop, visit, and move right.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-18": {
+   "narration": "Invert a tree with a tuple swap. Here invert, if the node exists, assigns n dot left and n dot right at once. The new left is invert of the old right, and the new right is invert of the old left. Then it returns n. The tree is one, with children two and three. We print the new left val, and the new right val. Pause and predict the output. Trace it. Both sides are evaluated first, then the children swap. Three is now on the left, two on the right. The output is three, then two. Gotcha: swap the children with one tuple assignment, and recurse on both sides, not just one.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-19": {
+   "narration": "Compare two trees together. Here same takes a and b. If both are None, it returns True. If one is None, or the vals differ, it returns False. Otherwise the left pair and the right pair must both match. First we compare one with a left child two, to another one with a left child two. Then one with a left child two, to one with a right child two. Pause and predict the output. Trace it. The first pair matches everywhere. In the second, the left sides are a node against None, so it returns False. The output is True, then False. Gotcha: handle both None, then one None, then differing values, before recursing.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-20": {
+   "narration": "Build a tree from a level order list. Here vals is an iterator over one, two, three, None, four. The root takes the first value, and q holds it. While q has nodes, we pop one and read the next two values, l and r, defaulting to None. A value that is not None becomes a child and joins the queue. We print root left val, its left, its right val, and root right val. Pause and predict the output. Trace it. Root one takes two and three. Node two takes None and four. The output is two, None, four, three. Gotcha: consume the list with an iterator, so each popped node takes the next two values.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-21": {
+   "narration": "Lowest common ancestor skeleton. Here lca takes a node, and values p and q. If the node is None or matches p or q, it returns it. Otherwise it searches both sides. If both find something, this node is the answer. Else it returns the non None side. The tree is three, with left child five, whose children are six and two, and right child one. We print lca of six and two, then six and one. Pause and predict the output. Trace it. Six and two meet at five. Six and one split at the root. The output is five, then three. Gotcha: if both sides return a node, the current node is the LCA.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-22": {
+   "narration": "Serialize a tree to a list. Here ser returns a list holding None for a missing node. Otherwise it returns the node's val, then the serialized left, then the serialized right. The tree is one, with left child two, and right child three, which has a right child four. We print ser of the root. Pause and predict the output. Trace it. One comes first, then two with two Nones for its missing children. Then three, a None for its left, then four with two Nones. The output is the list one, two, None, None, three, None, four, None, None. Gotcha: write a None marker for every missing child. Without markers the shape cannot be rebuilt.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tree-23": {
+   "narration": "Return a tuple for two facts. Here check returns zero and True for None. Otherwise it unpacks both results into heights and ok flags. It returns one plus the larger height, and True only if both sides are ok and the heights differ by at most one. The tree is one, with left child two, which has a left child three. We print check of the root. Pause and predict the output. Trace it. Three returns one and True. Two returns two and True. The root sees heights two and zero, a gap of two, so it returns three and False. The output is the tuple three, False. Gotcha: return height and ok together, so one traversal answers both.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "tree-01",
+    "tree-02",
+    "tree-03",
+    "tree-04",
+    "tree-05",
+    "tree-06",
+    "tree-07",
+    "tree-08",
+    "tree-09",
+    "tree-10",
+    "tree-11",
+    "tree-12",
+    "tree-13",
+    "tree-14",
+    "tree-15",
+    "tree-16",
+    "tree-17",
+    "tree-18",
+    "tree-19",
+    "tree-20",
+    "tree-21",
+    "tree-22",
+    "tree-23"
+   ],
+   "title": "Trees: Traversals, Recursion, BFS",
+   "subtitle": "recursion \u00b7 traversals \u00b7 BFS and DFS",
+   "items": [
+    "A TreeNode class",
+    "Build a small tree by hand",
+    "The None base case",
+    "Preorder: visit, left, right",
+    "Inorder: left, visit, right",
+    "Postorder: left, right, visit",
+    "Return values up the recursion",
+    "Leaf height: 0 or 1",
+    "nonlocal for a running best",
+    "Forgetting nonlocal",
+    "Passing state down the tree",
+    "Root-to-leaf paths, backtracking",
+    "Validate BST with lo and hi",
+    "BFS by levels with deque",
+    "Right side view from BFS",
+    "Iterative preorder with a stack",
+    "Iterative inorder with a stack",
+    "Invert a tree with tuple swap",
+    "Compare two trees together",
+    "Build a tree from a level list",
+    "Lowest common ancestor",
+    "Serialize a tree to a list",
+    "Return a tuple for two facts"
+   ],
+   "map": "This is Python Drill for DSA, episode sixteen. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section eleven, Trees. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section eleven, Trees. Twenty three drills on four ideas. First, the TreeNode class, building small trees, and the None base case. Second, the three recursive orders, plus returning values up, nonlocal, and passing state down. Third, breadth first search with a deque, and iterative depth first search with a stack. Fourth, skeletons for validating a BST, inverting, comparing, lowest common ancestor and serialization. Let's begin.",
+   "recap": "Let's recap the traps. One: a missing child is None, so check before using dot left or dot right. Two: every tree recursion starts with if not node. Three: inorder of a BST comes out sorted, and only a BST. Four: assigning to a running best inside an inner function needs nonlocal. Five: state going down travels as parameters, and results going up as return values. Six: append a copy of the path, because the same list keeps changing. Seven: validate a BST with bounds passed down, not just direct children. Eight: freeze the length of the queue before the inner loop to get one level. Nine: in iterative preorder push right first, then left. Ten: write a None marker for every missing child when serializing. Next time, Tries begin section twelve. Until then, practise all twenty three of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "tree-01",
+    "tree-03",
+    "tree-05",
+    "tree-09",
+    "tree-11",
+    "tree-12",
+    "tree-13",
+    "tree-14",
+    "tree-16",
+    "tree-22"
+   ],
+   "summary": "Trees of Python Drill for DSA: 23 drills on the TreeNode class, building trees by hand, the None base case, preorder, inorder and postorder, returning values up and passing state down, nonlocal, backtracking paths, BFS with a deque, iterative DFS with a stack, and skeletons for BST validation, invert, same tree, lowest common ancestor and serialization. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 16 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

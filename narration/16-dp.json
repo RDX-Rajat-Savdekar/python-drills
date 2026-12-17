@@ -1,0 +1,468 @@
+{
+ "section": "16-dp",
+ "drills": {
+  "dp-01": {
+   "narration": "Memo dict by hand. Here memo starts as an empty dict. Fib of n returns n when n is below two. If n is in memo, it returns memo of n. Otherwise it sets memo of n to fib of n minus one plus fib of n minus two, and returns it. We print fib of ten, and the length of memo. Pause and predict the output. Trace it. Fib of ten calls down to fib of one. Each value from two up to ten is stored once, so memo holds nine entries. The output is fifty five and nine. Gotcha: check the memo before recursing, and store the answer before returning, or nothing is saved. Climbing Stairs uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-02": {
+   "narration": "The lru cache decorator. Here we import lru cache from functools. Fib is decorated with lru cache of None. It returns n if n is below two, else fib of n minus one plus fib of n minus two. We print fib of fifty. Pause and predict the output. Trace it. Without caching, fifty would take forever. With the cache, each value is computed once and reused, so only fifty one calls do real work. The output is twelve billion, five hundred eighty six million, two hundred sixty nine thousand, and twenty five. Gotcha: lru cache with no argument keeps only one hundred twenty eight results. Pass None for unlimited. Coin Change uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-03": {
+   "narration": "The functools cache shortcut. Here we import cache from functools. Ways of n is decorated with cache. It returns one if n is at most one, else ways of n minus one plus ways of n minus two. We print ways of five, and ways of thirty. Pause and predict the output. Trace it. Ways of five builds up one, one, two, three, five, eight. Ways of thirty reuses those cached values and keeps climbing the same pattern. The output is eight and one million, three hundred forty six thousand, two hundred sixty nine. Gotcha: cache, from Python three nine, is lru cache with maxsize None. Same thing, no parentheses. Word Break uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-04": {
+   "narration": "Cached arguments must be hashable. Here total is decorated with cache, and returns the sum of xs. In a try, we call total with the list one, two, three. If that raises a TypeError, we print TypeError and the message. Then we print total of the tuple one, two, three. Pause and predict the output. Trace it. The cache needs to hash its arguments as a key. A list cannot be hashed, so the call fails before running. A tuple can be hashed, so it works. The output is TypeError, unhashable type list, then six. Gotcha: a list argument raises TypeError. Convert it to a tuple before calling. Word Break and Target Sum need this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-05": {
+   "narration": "Cache info and cache clear. Here sq is decorated with cache, and returns n times n. We call sq of two, sq of two again, then sq of three. We print sq dot cache info. Then we call cache clear, and print the current size from cache info. Pause and predict the output. Trace it. The first sq of two is a miss. The second is a hit. Sq of three is another miss. So hits is one, misses is two, and two results are stored. After clearing, nothing is stored. The output is CacheInfo, hits one, misses two, maxsize None, currsize two. Then zero. Gotcha: cached state survives between test cases, so call cache clear to reset it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-06": {
+   "narration": "A one D table sized n plus one. Here n is five. Dp is six zeros. Dp of zero and dp of one are one. For i from two to n, dp of i is dp of i minus one plus dp of i minus two. We print dp. Pause and predict the output. Trace it. Dp of two is two, then three, five, eight. The output is the list one, one, two, three, five, eight. Gotcha: size the table n plus one so index n exists. Dp of i means the answer for the first i items. Decode Ways uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-07": {
+   "narration": "A two D table: comprehension, not star. Here bad is a list of three zeros, times two. Setting bad of zero, zero to nine. Good is a comprehension of three zeros for each of two rows. Setting good of zero, zero to nine. We print bad, then good. Pause and predict the output. Trace it. Multiplying the outer list repeats one single row, twice. Writing one cell changes both rows. The comprehension builds a fresh row each time. The output is: nine, zero, zero in both rows of bad. Then nine, zero, zero, and zero, zero, zero for good. Gotcha: a list of a list times m repeats one row. Edit Distance depends on getting this right.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-08": {
+   "narration": "Float infinity initialisation with min. Here coins is just two, and amount is three. Dp is zero, then inf for each amount. For each a and coin c, if a minus c is not negative, dp of a is the min of itself and dp of a minus c, plus one. We print dp. Then we print dp of amount, or minus one if it is still inf. Pause and predict the output. Trace it. Only a equals two works, using one coin. One and three stay infinite. The output is the list zero, inf, one, inf. Then minus one. Gotcha: test for equal to inf at the end, not just greater than amount. Coin Change uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-09": {
+   "narration": "Rolling two variables. Here nums is two, seven, nine, three, one. Prev and cur both start at zero. For each x, we set prev and cur to cur, and the max of cur and prev plus x, in one line. We print cur. Pause and predict the output. Trace it. After two, cur is two. After seven, cur is seven. After nine, cur is eleven. After three, cur stays eleven. After one, cur becomes twelve. The output is twelve. Gotcha: update both variables in one tuple assignment. Two separate lines overwrite a value too early. House Robber uses this pattern.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-10": {
+   "narration": "Bottom up from the end. Here nums is two, three, one, one, four. Dp is all False, and the last cell is True. Then i runs from n minus two down to zero. Dp of i is any dp of j, over the later indices that nums of i can reach. We print dp. Pause and predict the output. Trace it. Each index looks only at later cells. Every later reachable cell is already filled, so each position finds a True. The output is the list True, True, True, True, True. Gotcha: when dp depends on later indices, loop from n minus one down to zero. Jump Game uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-11": {
+   "narration": "String DP with plus one padding. Here a is a, b, c and b is a, c. Dp is a grid of zeros, one bigger than each length. For i and j from one, if a of i minus one equals b of j minus one, dp of i, j is the diagonal plus one. Else it is the max of the cell above and the cell to the left. We print dp of minus one, minus one. Pause and predict the output. Trace it. A and C both match, so the table counts two. The output is two. Gotcha: row zero and column zero mean an empty prefix, so cell i, j uses a of i minus one. Edit Distance uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-12": {
+   "narration": "Zero one knapsack: capacity backwards. Here items are three and four, and cap is seven. Dp is zero, times cap plus one, and dp of zero is one. For each x, c runs from cap down to x. Dp of c gets plus dp of c minus x. We print dp. Pause and predict the output. Trace it. Item three marks capacity three. Item four marks four, and seven from three plus four. Going backwards means each item is used once. The output is the list one, zero, zero, one, one, zero, zero, one. Gotcha: loop capacity from high to low so each item is used at most once. Partition Equal Subset Sum uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-13": {
+   "narration": "Unbounded knapsack: forwards. Here coins are one and two, and amount is four. Dp is zero, times amount plus one, with dp of zero set to one. For each coin c, a runs upward from c to amount. Dp of a gets plus dp of a minus c. We print dp. Pause and predict the output. Trace it. Coin one makes every amount reachable one way. Then coin two adds new combinations, because the same coin can be reused. The output is the list one, one, two, two, three. Gotcha: looping capacity upward lets the same coin be reused. Downward would forbid it. Coin Change Two uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-14": {
+   "narration": "Order of loops: combinations versus sequences. Here coins are one and two, and amount is three. Combo and seq both start as one, zero, zero, zero. For combo, coins go outside and amounts inside. For seq, amounts go outside and coins inside, with a check that a is at least c. We print combo of amount, then seq of amount. Pause and predict the output. Trace it. With coins outside, one one one and one two are counted once each. With amounts outside, two one and one two count separately too. The output is two and three. Gotcha: coins outside counts combinations. Amount outside counts ordered sequences. Combination Sum Four uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-15": {
+   "narration": "Return dp of minus one. Here dp is four zeros. Dp of zero and dp of one are both one. Then i runs from two to three. Each dp of i is dp of i minus one plus dp of i minus two. We print dp of minus one, and whether dp of three equals dp of minus one. Pause and predict the output. Trace it. Dp of two is two. Dp of three is three. The last cell is index three, so both are the same. The output is three and True. Gotcha: dp of minus one is the last cell, so it is the answer only when the table is sized exactly to the target. House Robber relies on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-16": {
+   "narration": "Tuple keys for memo. Here memo is an empty dict. Paths of r and c returns one when r or c is zero. If the tuple r, c is not in memo, we store paths of r minus one, c plus paths of r, c minus one. We return memo of r, c. We print paths of two, two, and the sorted keys of memo. Pause and predict the output. Trace it. Only cells with both numbers above zero are stored. That gives four keys, from one, one to two, two. The output is six, then the list of pairs one one, one two, two one, two two. Gotcha: use a tuple as the key. A list key raises TypeError. Unique Paths uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-17": {
+   "narration": "The memo dot get trap with value zero. Here memo has the key a, with value zero. Calls starts at zero. Twice, if memo dot get of a is truthy, we pass. Else calls goes up by one. We print calls, and whether a is in memo. Pause and predict the output. Trace it. Memo dot get of a returns zero. Zero is falsy, so the else branch runs, both times. Yet a is stored. The output is two and True. Gotcha: if memo dot get of k treats a stored zero as missing and recomputes. Test k in memo instead. Unique Paths Two and Target Sum hit this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-18": {
+   "narration": "The recursion depth limit. Here we import cache and decorate f with it. F of n returns zero when n is zero, else f of n minus one plus one. In a try, we call f of one hundred thousand. On a RecursionError we print RecursionError. Pause and predict the output. Trace it. Each call waits on a deeper call before anything is cached. Python stops near one thousand nested calls, so it raises long before reaching zero. The output is RecursionError. Gotcha: deep top down memo raises RecursionError, so go bottom up for large n. Longest Increasing Subsequence on big inputs needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dp-19": {
+   "narration": "Skeleton: top down versus bottom up. Here top is decorated with cache. It returns one if i is at most one, else top of i minus one plus top of i minus two. Dp starts as one, one. For i from two to five, we append dp of minus one plus dp of minus two. We print top of five, and dp of minus one. Pause and predict the output. Trace it. Both follow the same recurrence. The cache fills on demand, and the table fills in order. Both reach eight. The output is eight and eight. Gotcha: same recurrence both ways. Top down caches by function. Bottom up fills the table in dependency order. House Robber uses either.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "dp-01",
+    "dp-02",
+    "dp-03",
+    "dp-04",
+    "dp-05",
+    "dp-06",
+    "dp-07",
+    "dp-08",
+    "dp-09",
+    "dp-10",
+    "dp-11",
+    "dp-12",
+    "dp-13",
+    "dp-14",
+    "dp-15",
+    "dp-16",
+    "dp-17",
+    "dp-18",
+    "dp-19"
+   ],
+   "title": "Memoising and building DP tables",
+   "subtitle": "memoisation · tables · knapsack loops",
+   "items": [
+    "Memo dict by hand",
+    "lru cache with None",
+    "functools cache shortcut",
+    "Cached args must be hashable",
+    "cache info and cache clear",
+    "1D table sized n plus one",
+    "2D table: comprehension",
+    "Infinity init plus min",
+    "Rolling two variables",
+    "Bottom up from the end",
+    "String DP with padding",
+    "Zero one knapsack backwards",
+    "Unbounded knapsack forwards",
+    "Loop order: combos vs sequences",
+    "Return dp of minus one",
+    "Tuple keys for memo",
+    "memo get trap with zero",
+    "Recursion depth limit",
+    "Top down vs bottom up"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty two. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section sixteen, Dynamic programming. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section sixteen, Dynamic programming. Nineteen drills on three ideas. First, memoising: a dict by hand, lru cache, cache, hashable arguments and tuple keys. Second, building tables: one D and two D tables, infinity, rolling variables, and string padding. Third, loop order: knapsack backwards and forwards, combinations versus sequences, and the recursion limit. Let's begin.",
+   "recap": "Let's recap the traps. One: check the memo before recursing, and store the answer before returning. Two: lru cache with no argument keeps only one hundred twenty eight results. Three: a list argument to a cached function raises TypeError, so use a tuple. Four: a list of a list times m repeats one row, so use a comprehension. Five: test for equal to inf at the end, not just above the amount. Six: update rolling variables in one tuple assignment. Seven: loop capacity backwards for zero one knapsack, forwards for unbounded. Eight: coins outside counts combinations, amounts outside counts sequences. Nine: memo dot get treats a stored zero as missing. Ten: deep top down memo raises RecursionError, so go bottom up. Next time, Bits and Math begins section seventeen. Until then, practise all nineteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "dp-01",
+    "dp-02",
+    "dp-04",
+    "dp-07",
+    "dp-08",
+    "dp-09",
+    "dp-12",
+    "dp-14",
+    "dp-17",
+    "dp-18"
+   ],
+   "summary": "Dynamic programming in Python, from Python Drill for DSA: 19 drills on memoising with a dict, lru cache and cache, hashable arguments, one D and two D tables without aliasing, infinity initialisation, rolling variables, knapsack loop order, string DP padding and the recursion limit. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 22 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

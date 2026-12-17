@@ -1,0 +1,446 @@
+{
+ "section": "18-itertools",
+ "drills": {
+  "itl-01": {
+   "narration": "Accumulate for prefix sums. Here we import accumulate. Nums is three, one, four, one. We print list of accumulate of nums. Then we print a list starting with zero, plus list of accumulate of nums. Pause and predict the output. Trace it. Accumulate keeps a running total: three, then three plus one is four, then eight, then nine. The second line puts a zero in front of those totals. The output is: three, four, eight, nine. Then zero, three, four, eight, nine. Gotcha: accumulate returns an iterator, so wrap it in list, and the first result equals the first input. Range Sum Query uses prefix sums.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-02": {
+   "narration": "Accumulate with max or initial. Here h is one, three, two, five. We print list of accumulate of h with max. Then list of accumulate of h with initial equals ten. Pause and predict the output. Trace it. With max, each step keeps the biggest value so far: one, three, three, five. With initial, the total starts at ten, then adds one, three, two and five. The output is: one, three, three, five. Then ten, eleven, fourteen, sixteen, twenty one. Gotcha: pass a function like max as the second argument, and initial puts a start value in front. Trapping Rain Water uses a running max.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-03": {
+   "narration": "Product flattens nested loops. Here pairs is list of product of the string a, b, and the list one, two. We print pairs, then its length. Pause and predict the output. Trace it. Product pairs every letter with every number. The last iterable changes fastest, so we get a one, a two, then b one, b two. Four pairs in all. The output is: a one, a two, b one, b two, as tuples. Then four. Gotcha: product yields tuples, with the last iterable changing fastest. Letter Combinations of a Phone Number uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-04": {
+   "narration": "Product with repeat. Here we print list of product of the string zero, one, with repeat two. Then we print the length of the list of product of range three, with repeat three. Pause and predict the output. Trace it. Repeat two means two nested loops over the same string, so we get all four pairs of zeros and ones. Repeat three over three values gives three times three times three. The output is: the pairs zero zero, zero one, one zero, one one. Then twenty seven. Gotcha: product with repeat n is n nested loops over the same iterable, with repeats allowed. Generate Parentheses uses binary choices.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-05": {
+   "narration": "Permutations. Here we print list of permutations of one, two, three, taking two at a time. Then we print the length of the set of permutations of one, one, two, and the length of the plain list. Pause and predict the output. Trace it. Order matters, so one two and two one are both listed. Positions are distinct, so the two ones count as different items. The set removes the duplicates. The output is: one two, one three, two one, two three, three one, three two. Then three, six. Gotcha: order matters and positions are distinct, so duplicates in the input give duplicate results. Permutations Two depends on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-06": {
+   "narration": "Combinations. Here we print list of combinations of one, two, three, four, taking two. Then combinations of the string a, b, c, taking three. Pause and predict the output. Trace it. Combinations keep the input order and never reuse an index. So one two appears, but two one does not. Choosing three from three leaves a single result. The output is: one two, one three, one four, two three, two four, three four. Then the single tuple a, b, c. Gotcha: combinations keep input order, so one two appears but two one does not. Subsets and Combinations use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-07": {
+   "narration": "Combinations with replacement. Here we import it as c w r. We print list of c w r of one, two, taking two. Then the length of c w r of the string a, b, c, taking two. Pause and predict the output. Trace it. Each element may repeat, but the index never goes backwards. So we get one one, one two, and two two. For three letters, the pairs number six. The output is: one one, one two, two two. Then six. Gotcha: each element may repeat, like Combination Sum, but the order is still non decreasing by index.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-08": {
+   "narration": "Groupby needs sorted input. Here s is the string a, a, b, a, a. We print each key with the length of its group, first for s, then for sorted s. Pause and predict the output. Trace it. Groupby only joins neighbours. In a a b a a, the a's split into two groups of two, with b between them. Sorting first puts all four a's together. The output is: a two, b one, a two. Then a four, b one. Gotcha: groupby only groups adjacent equal keys, so sort by the same key first. Group Anagrams and String Compression use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-09": {
+   "narration": "Groupby with a key function. Here words is bat, cat, ox, up, arc, sorted by length. A loop runs groupby over words with key length. We print each length and the list of its group. Pause and predict the output. Trace it. Sorting by length gives ox, up, bat, cat, arc. The first group has length two. The second has length three, and keeps the original order inside. The output is: two, the list ox, up. Then three, the list bat, cat, arc. Gotcha: each group is a one shot iterator tied to the loop, so consume it with list before the next step. Sort Characters By Frequency uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-10": {
+   "narration": "Pairwise. Here nums is one, three, six, ten. We print list of pairwise of nums. Then the differences, b minus a, for each a, b in pairwise of nums. Pause and predict the output. Trace it. Pairwise slides a window of two: one three, three six, six ten. Subtracting inside each pair gives two, three, four. The output is: the pairs one three, three six, six ten. Then the list two, three, four. Gotcha: pairwise yields overlapping neighbours, and an input of length one yields nothing. It needs Python three point ten. Valid Mountain Array uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-11": {
+   "narration": "Chain and chain from iterable. Here we print list of chain of the list one, two, the tuple three, and the string a, b. Then rows is the lists one two, three, and four five. We print list of chain dot from iterable of rows. Pause and predict the output. Trace it. Chain glues the pieces end to end, and a string gives its letters. From iterable takes one iterable of rows and flattens one level. The output is: one, two, three, a, b. Then one, two, three, four, five. Gotcha: chain glues iterables lazily, so flatten a list of lists with chain dot from iterable. Spiral Matrix uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-12": {
+   "narration": "Islice slices an iterator. Here it is an iterator over range ten. We print list of islice of it, three. Then list of islice of it, from two to four. Pause and predict the output. Trace it. The first call takes zero, one, two, and consumes them. The iterator now sits at three. The second call skips three and four, then takes five and six. The output is: zero, one, two. Then five, six. Gotcha: iterators cannot use square bracket slices. Islice works, but it consumes elements as it skips. Top K from a stream uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-13": {
+   "narration": "Zip longest. Here we print list of zip of the string a, b, c, and the list one, two. Then zip longest of the same two, with fill value zero. Pause and predict the output. Trace it. Zip stops at the shortest input, so c is dropped. Zip longest keeps going and fills the gap with zero. The output is: a one, b two. Then a one, b two, c zero. Gotcha: zip stops at the shortest input, while zip longest pads the shorter ones with the fill value, which defaults to None. Add Two Numbers uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-14": {
+   "narration": "Count and cycle, bounded. Here we print list of zip of the string a, b, c, and count starting at one. Then list of islice of cycle of the string x, y, taking five. Pause and predict the output. Trace it. Count never ends, but zip stops when the string runs out, so the numbers are one, two, three. Cycle repeats x, y forever, and islice stops after five items. The output is: a one, b two, c three. Then x, y, x, y, x. Gotcha: count and cycle never end, so bound them with zip, islice or a break. Round robin schedulers use cycle.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-15": {
+   "narration": "Reduce. Here we import reduce, plus xor and mul. We print reduce of xor over four, one, two, one, two. Then reduce of mul over one, two, three, four, with start one. In a try, reduce of mul over an empty list prints TypeError when it fails. Pause and predict the output. Trace it. Xor cancels equal pairs, so one and two vanish and four remains. Mul folds one times two times three times four. An empty list with no start has nothing to fold, so it raises. The output is: four, twenty four, TypeError. Gotcha: reduce folds left to a single value, so give an initial value or empty lists raise TypeError. Single Number uses xor.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-16": {
+   "narration": "Itemgetter as a key. Here pairs is a two, b one, c two. We print pairs sorted by itemgetter one. Then sorted by itemgetter one, zero, in reverse. Pause and predict the output. Trace it. Itemgetter one picks the second item, so b one comes first, and a and c tie, keeping their order. With one, zero, the key is the count, then the letter, and reverse flips it. The output is: b one, a two, c two. Then c two, a two, b one. Gotcha: itemgetter one is the same as a lambda returning item one, and itemgetter one, zero returns a tuple key. Top K Frequent Elements uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-17": {
+   "narration": "Itertools results are one shot. Here c is combinations of one, two, three, taking two. We print the length of list of c. Then we print the length of list of c again. Pause and predict the output. Trace it. The first list call walks every pair: one two, one three, two three. That makes three, and it uses the iterator up. The second call finds nothing left. The output is: three. Then zero. Gotcha: iterators from itertools empty after one pass, so wrap them in list if you need to loop twice. Subsets and Combination Sum hit this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "itl-18": {
+   "narration": "Skeleton: subsets by combinations. Here nums is one, two, three. Subs chains together the combinations of nums of size r, for every r from zero up to the length of nums. We print each subset as a list. Pause and predict the output. Trace it. Size zero gives the empty tuple. Size one gives three singles, size two gives three pairs, and size three gives the whole list. Chain glues them in that order. The output is: the empty list, then one, two, three. Then one two, one three, two three. Then one two three. Gotcha: all subsets are combinations of every size from zero to n, chained together. Subsets uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "itl-01",
+    "itl-02",
+    "itl-03",
+    "itl-04",
+    "itl-05",
+    "itl-06",
+    "itl-07",
+    "itl-08",
+    "itl-09",
+    "itl-10",
+    "itl-11",
+    "itl-12",
+    "itl-13",
+    "itl-14",
+    "itl-15",
+    "itl-16",
+    "itl-17",
+    "itl-18"
+   ],
+   "title": "Itertools and functools toolkit",
+   "subtitle": "itertools · combinatorics · functools",
+   "items": [
+    "accumulate: prefix sums",
+    "accumulate with max, initial",
+    "product: nested loops",
+    "product with repeat",
+    "permutations",
+    "combinations",
+    "combinations with replacement",
+    "groupby needs sorted input",
+    "groupby with a key",
+    "pairwise",
+    "chain and from iterable",
+    "islice on an iterator",
+    "zip longest",
+    "count and cycle, bounded",
+    "functools reduce",
+    "itemgetter as a key",
+    "One-shot iterators",
+    "Subsets by combinations"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty four. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section eighteen, Itertools. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section eighteen, Itertools. Eighteen drills on four ideas. First, running results: accumulate for prefix sums, maxima and start values. Second, combinatorics: product, permutations, combinations and subsets. Third, stream tools: groupby, pairwise, chain, islice, zip longest, count and cycle. Fourth, folding and keys: reduce and itemgetter, plus the one shot iterator trap. Let's begin.",
+   "recap": "Let's recap the traps. One: accumulate returns an iterator, so wrap it in list. Two: product changes its last iterable fastest. Three: permutations treat positions as distinct, so duplicates in give duplicates out. Four: combinations keep input order, so one two appears but two one does not. Five: groupby only groups neighbours, so sort first. Six: each groupby group is one shot, so consume it before the next step. Seven: pairwise gives overlapping neighbours, and a single item gives nothing. Eight: islice consumes elements as it skips. Nine: count and cycle never end, so bound them. Ten: reduce on an empty list raises, so give a start value. Eleven: itertools results empty after one pass. Next time, Classes begins section nineteen, and Part B, Python for LLD. Until then, practise all eighteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "itl-01",
+    "itl-03",
+    "itl-05",
+    "itl-06",
+    "itl-08",
+    "itl-09",
+    "itl-10",
+    "itl-12",
+    "itl-14",
+    "itl-15",
+    "itl-17"
+   ],
+   "summary": "Itertools of Python Drill for DSA: 18 drills on accumulate and prefix sums, product, permutations and combinations, subsets, groupby, pairwise, chain, islice, zip longest, count and cycle, functools reduce and operator itemgetter, plus the one shot iterator trap. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 24 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

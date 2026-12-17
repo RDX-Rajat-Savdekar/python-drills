@@ -6,6 +6,7 @@ the expected stdout is a trailing `# expect:` block (each line prefixed with `# 
 from __future__ import annotations
 
 import contextlib
+import inspect
 import io
 import re
 import sys
@@ -90,16 +91,106 @@ def run(d: Drill) -> tuple[str, str | None]:
     return buf.getvalue(), None
 
 
+_ADDR_OBJ = re.compile(r"<(?:[\w.]+\.)?(\w+) object at 0x[0-9a-f]+>")
+MAX_REPR = 160  # the video template abbreviates with balanced brackets; keep enough to do it well
+MAX_OBJ_REPR = 140
+
+
+def _default_repr(v) -> bool:
+    """True when v is an instance of a drill's own class printing as <__main__.Cls object at 0x...>."""
+    return type(v).__repr__ is object.__repr__ and not isinstance(v, type) and type(v).__module__ == "__main__"
+
+
+# stdlib reprs that carry addresses or thread ids: make them short and the same on every run
+_TIDY = [
+    (re.compile(r"<(locked|unlocked) _thread\.(R?[Ll]ock) object[^>]*>"), lambda m: f"<{m[2][0].upper() + m[2][1:]} {m[1]}>"),
+    (re.compile(r"<Thread\(Thread-\d+(?: \(([\w<>]+)\))?, (\w+)[^>]*>"), lambda m: f"<Thread {m[1] + ' ' if m[1] else ''}{m[2]}>"),
+    (re.compile(r"<Condition\(<[^>]*>, \d+\)>"), lambda m: "<Condition>"),
+    (re.compile(r"<threading\.(\w+) at 0x[0-9a-f]+: ([^>]*)>"), lambda m: f"<{m[1]} {m[2]}>"),
+    (_ADDR_OBJ, lambda m: f"<{m[1]}>"),
+    (re.compile(r" at 0x[0-9a-f]+"), lambda m: ""),
+]
+
+
+def _tidy(r: str) -> str:
+    for rx, f in _TIDY:
+        r = rx.sub(f, r)
+    return r
+
+
+def _short(v) -> str:
+    """repr for a value inside an object: nested custom objects become <Cls>, never addresses."""
+    if _default_repr(v):
+        return f"<{type(v).__name__}>"
+    try:
+        r = repr(v)
+    except Exception:  # noqa: BLE001
+        return f"<{type(v).__name__}>"
+    return _tidy(r)
+
+
+def _fields(pairs, head: str) -> str:
+    """Cls(a=1, b='x'), cut at whole fields with ', ...' so the text stays balanced."""
+    parts = [f"{k}={_short(x)}" for k, x in pairs]
+    out = f"{head}({', '.join(parts)})"
+    while len(out) > MAX_OBJ_REPR and parts:
+        parts.pop()
+        out = f"{head}({', '.join(parts + ['...'])})"
+    return out
+
+
+def _obj_repr(v) -> str | None:
+    """Readable, deterministic form of an instance with the default repr: Dog(name='Rex', age=3), shallow."""
+    d = getattr(v, "__dict__", None)
+    if d is None:
+        slots = [s for c in type(v).__mro__ for s in getattr(c, "__slots__", ()) if isinstance(s, str)]
+        d = {s: getattr(v, s) for s in slots if hasattr(v, s)}
+    return _fields([(k, x) for k, x in d.items() if not k.startswith("__")], type(v).__name__)
+
+
+def _class_repr(c: type) -> str | None:
+    """class Dog(species='canis'): a user class's data attributes (class-vs-instance drills). None if it has none."""
+    import dataclasses
+    import enum
+    if c.__module__ != "__main__" or issubclass(c, (enum.Enum, tuple, dict)) or dataclasses.is_dataclass(c):
+        return None
+    if getattr(c, "_is_protocol", False):
+        return None
+    data = [(k, x) for k, x in vars(c).items()
+            if not k.startswith("_") and not callable(x)
+            and not isinstance(x, (staticmethod, classmethod, property, types.MemberDescriptorType, types.GetSetDescriptorType))]
+    return _fields(data, f"class {c.__name__}") if data else None
+
+
+def _ids(frame, reg: dict) -> dict:
+    """Stable object numbers (1, 2, ... in first-seen order) for instance variables, so a viewer can tell one object
+    from another without memory addresses. `reg` holds id -> (n, obj); keeping obj alive stops id reuse."""
+    out = {}
+    for k, v in frame.f_locals.items():
+        if k.startswith("__") or not _default_repr(v):
+            continue
+        if id(v) not in reg:
+            reg[id(v)] = (len(reg) + 1, v)
+        out[k] = reg[id(v)][0]
+    return out
+
+
 def _snap(frame) -> dict:
     out = {}
     for k, v in frame.f_locals.items():
-        if k.startswith("__") or isinstance(v, (types.ModuleType, types.FunctionType, type, types.BuiltinFunctionType)):
+        if k.startswith("__") or isinstance(v, (types.ModuleType, types.FunctionType, types.BuiltinFunctionType)):
+            continue
+        if isinstance(v, type):
+            r = _class_repr(v)
+            if r is not None:
+                out[k] = r
             continue
         try:
-            r = repr(v)
+            r = _obj_repr(v) if _default_repr(v) else _tidy(repr(v))
         except Exception:  # noqa: BLE001
             r = f"<{type(v).__name__}>"
-        out[k] = r if len(r) <= 80 else r[:77] + "..."
+        limit = MAX_OBJ_REPR if _default_repr(v) else MAX_REPR
+        out[k] = r if len(r) <= limit else r[:limit - 3] + "..."
     return out
 
 
@@ -109,13 +200,21 @@ def trace(d: Drill) -> list[dict]:
     fname = f"<{d.meta.get('id', d.path.stem)}>"
     steps: list[dict] = []
     buf = io.StringIO()
+    reg: dict = {}
 
     def tracer(frame, event, arg):
         if frame.f_code.co_filename != fname:
             return None
         if event in ("line", "return") and len(steps) < MAX_STEPS:
-            steps.append({"line": frame.f_lineno, "fn": frame.f_code.co_name, "event": event,
-                          "vars": _snap(frame), "out": buf.getvalue()})
+            step = {"line": frame.f_lineno, "fn": frame.f_code.co_name, "event": event,
+                    "vars": _snap(frame), "out": buf.getvalue()}
+            ids = _ids(frame, reg)
+            if ids:
+                step["ids"] = ids
+            # a generator frame "returns" at every yield, with the yielded value (None when it finishes)
+            if event == "return" and frame.f_code.co_flags & inspect.CO_GENERATOR and arg is not None:
+                step["yield"] = _short(arg)
+            steps.append(step)
         return tracer
 
     g = {"__name__": "__main__"}

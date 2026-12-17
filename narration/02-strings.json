@@ -1,0 +1,767 @@
+{
+ "section": "02-strings",
+ "drills": {
+  "str-01": {
+   "narration": "Strings are immutable. Here s is the string cat. In a try, we set s at index zero to b. On failure we print TypeError and the message. Then t is b plus s from index one on, and we print s and t. Pause and predict the output. Trace it. Assigning into a string raises a TypeError at once, so the except line runs. The string s never changes. Then t glues b onto a slice of s, which builds a brand new string. The output is: TypeError, str object does not support item assignment. Then cat, bat. Gotcha: you cannot assign to a string index. Every change builds a new string. Reverse String and Valid Palindrome work around this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-02": {
+   "narration": "Build with list and join. Here parts starts as an empty list. For each c in the string a, b, c, we append c uppercased, then append a dash. We print parts, then print the empty string joined with parts. Pause and predict the output. Trace it. Each pass adds a capital letter and a dash, so the list ends with six items. Join glues them together with nothing between. The output is: the list A, dash, B, dash, C, dash. Then A dash B dash C dash as one string. Gotcha: plus equals in a loop copies the string every time, which gets quadratic. Append to a list and join once. Reverse Words uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-03": {
+   "narration": "Slicing strings. Here s is a, b, c, d, e, f. We print s from one to four, s up to two, s from four on, and the last two. Then every second character, and the reverse. Last, s from two to one hundred, and the repr of s from ten. Pause and predict the output. Trace it. The stop index is excluded, so one to four is b, c, d. Out of range ends are clamped, so ten on is empty. The output is: bcd, ab, ef, ef. Then ace, fedcba. Then cdef, and an empty string. Gotcha: slices never raise IndexError. The end is excluded and big ends are clamped.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-04": {
+   "narration": "Split with and without arguments. Here s is two spaces, hi, three spaces, there, two spaces. We print s split with no argument, then s split on one space. Then a, b, double comma, c, split on comma. Last, a, b, c split on comma with a limit of one. Pause and predict the output. Trace it. No argument collapses whitespace and drops empties. A single space splits at every space, so empties appear. A limit of one stops after the first split. The output is: hi, there. Then empty, empty, hi, empty, empty, there, empty, empty. Then a, b, empty, c. Then a, and b comma c. Gotcha: split with no argument collapses whitespace, but split on a space keeps empties.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-05": {
+   "narration": "Strip, lstrip and rstrip. Here s is two spaces, hello, a space, a newline. We print the repr of s stripped, left stripped and right stripped. Then xxhixx stripped of x. Last, abcba stripped of a and b. Pause and predict the output. Trace it. Strip removes whitespace from both ends. Left strip trims the front only, right strip the back only. With an argument, it removes any of those characters from the ends, so only c stays. The output is: hello. Then hello with its trailing space and newline, then two spaces and hello. Then hi. Then c. Gotcha: with an argument, strip removes a set of characters, not a prefix. Simplify Path uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-06": {
+   "narration": "Join needs strings. Here we print a, b, c joined by dashes. Then we split a b c, reverse it, and join with spaces. In a try, we join one, two, three with commas, and print TypeError on failure. Last, we join map str over one, two, three. Pause and predict the output. Trace it. Join puts the separator between items only. A list of integers fails, so the except prints TypeError. Mapping str first turns each number into text. The output is: a dash b dash c. Then c, b, a. Then TypeError. Then one comma two comma three. Gotcha: join accepts only strings, so map str first for numbers. The separator goes between items. Encode and Decode Strings uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-07": {
+   "narration": "Ord and chr. Here we print ord of a, ord of capital A, and ord of the digit zero. Then chr of ninety seven, sixty five and forty eight. Last, chr of ord of a, plus two. Pause and predict the output. Trace it. Ord turns a character into its code. Chr turns a code back into a character. Lowercase a is ninety seven, so adding two gives ninety nine, which is c. The output is: ninety seven, sixty five, forty eight. Then a, A, zero. Then c. Gotcha: ord of a is ninety seven and chr of ninety seven is a. They are exact inverses on single characters. Add Strings and Caesar shifts use them.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-08": {
+   "narration": "Letter index with ord minus ord of a. Here a loop walks the string a, d, z. We print c and ord of c minus ord of a. Then chr of ord of a plus twenty five. Last, capital B and ord of capital B minus ord of a. Pause and predict the output. Trace it. A is zero, d is three, z is twenty five. Capital B is sixty six and a is ninety seven, so the difference is negative thirty one. The output is: a zero, d three, z twenty five. Then z. Then B, negative thirty one. Gotcha: this maps a to z onto zero to twenty five, but breaks for uppercase and digits.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-09": {
+   "narration": "Character class tests. Here a loop walks a, seven, a space, an underscore and an exclamation mark. For each, we print its repr, then isalpha, isdigit, isalnum and isspace. Then we print isalpha and isalnum of the empty string. Pause and predict the output. Trace it. The letter a is alpha and alnum. Seven is digit and alnum. The space is only space. Underscore and exclamation are false everywhere. The empty string fails every test. The output is: a, True, False, True, False. Seven, False, True, True, False. Space, False, False, False, True. Underscore, then four False. Exclamation, then four False. Last, False, False. Gotcha: isalnum is False for spaces and punctuation, and these methods return False on empty. Valid Palindrome needs it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-10": {
+   "narration": "Lower, upper and case checks. Here s is a, capital B, three, a space, c. We print s lowered and uppered, then s itself. Then islower of abc, islower of a, capital B, c, and isupper of ABC. Last, title of hello world and capitalize of hello. Pause and predict the output. Trace it. Lower and upper build new strings, so s stays the same. Digits and spaces pass through. Islower needs every letter lowercase. The output is: a b three space c, then A B three space C. Then the original. Then True, False, True. Then Hello World and Hello. Gotcha: these return new strings and leave the original alone.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-11": {
+   "narration": "Find versus index. Here s is banana. We print find of na, find of na starting at three, and rfind of na. Then find of x. In a try, we call index of x, and print ValueError and its message on failure. Pause and predict the output. Trace it. Find returns the first position, two. Starting at three, the next match is at four. Rfind searches from the right, so it is also four. Find of x is not present, so it returns negative one. Index raises instead. The output is: two, four, four. Then negative one. Then ValueError, substring not found. Gotcha: find returns negative one when absent, but index raises ValueError. Negative one also looks like a valid index. Implement strStr uses find.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-12": {
+   "narration": "Count is non overlapping. Here we print banana counted for a. Then aaaa counted for aa. Then abc counted for the empty string. Last, a, dash, b, dash, c counted for dash, starting from index two. Pause and predict the output. Trace it. Banana has three a letters. Aaaa holds two non overlapping pairs, not three. The empty string matches between every character and at both ends, so abc gives four. Starting at index two skips the first dash, so one remains. The output is: three, two, four, one. Gotcha: count finds non overlapping matches from the left, so aaa counted for aa is one. Count and Say uses counting like this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-13": {
+   "narration": "Startswith and endswith. Here w is interview. We print startswith inter, endswith view, and startswith view. Then startswith with a tuple of x and int. Last, startswith ter from index two. Pause and predict the output. Trace it. Interview starts with inter and ends with view, but does not start with view. The tuple is checked option by option, and int matches. From index two, the text is t, e, r and so on, so ter matches. The output is: True, True, False. Then True. Then True. Gotcha: startswith and endswith accept a tuple of options, which replaces a chain of ors. Longest Common Prefix leans on startswith.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-14": {
+   "narration": "Replace returns a new string. Here s is a dot b dot c. We print s with dot replaced by bracket dot bracket. Then dot replaced by nothing, count one. Then s itself. Last, aaa with aa replaced by b. Pause and predict the output. Trace it. Replace builds a new string and swaps every match. A count of one stops after the first. The original never changes. In aaa, the first two letters match and one a is left over. The output is: a, bracket dot bracket, b, bracket dot bracket, c. Then a b dot c. Then a dot b dot c. Then ba. Gotcha: replace never edits in place and replaces every match unless you pass a count.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-15": {
+   "narration": "Repeat a string with star n. Here we print ab times three. Then the repr of ab times zero and ab times negative one. Then a dash times five. In a try, we multiply a by b, and print TypeError on failure. Pause and predict the output. Trace it. Times three repeats ab three times. Zero or a negative count gives the empty string. Dash times five is five dashes. Two strings cannot be multiplied. The output is: ababab. Then two empty strings. Then five dashes. Then TypeError. Gotcha: s times n repeats s. When n is zero or less you get the empty string, and you cannot multiply two strings. Zigzag Conversion and padding rows use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-16": {
+   "narration": "Sorted of a string returns a list. Here s is c, a, b. We set r to sorted of s and print r. Then we print whether r equals abc, and whether r joined equals abc. Last, sorted of bca, reversed. Pause and predict the output. Trace it. Sorted gives a list of characters. A list never equals a string, so the first test is False. Join builds abc, so the second is True. The output is: the list a, b, c. Then False, True. Then the list c, b, a. Gotcha: sorted on a string gives a list of characters, not a string. Join it to get a string back. Valid Anagram uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-17": {
+   "narration": "Anagram key with sorted and join. Here a is listen and b is silent. We print the sorted letters of a joined. Then whether that equals the joined sorted letters of b. Last, the tuple of sorted abc. Pause and predict the output. Trace it. Sorting listen gives e, i, l, n, s, t. Silent sorts to the same letters, so the comparison is True. Tuple keeps the sorted letters as a tuple instead of a string. The output is: eilnst. Then True. Then the tuple a, b, c. Gotcha: anagrams share the same sorted letters. The key must be hashable, so join it or make it a tuple. Group Anagrams uses this as a dictionary key.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-18": {
+   "narration": "Reverse a string. Here s is abc. We print s sliced with step negative one. Then the empty string joined with reversed s. Then r is reversed s, and we print whether r equals cba, and its type name. Last, list of r. Pause and predict the output. Trace it. The slice walks backward to cba. Join consumes the reversed iterator to give cba. The iterator r is not a string, so the comparison is False, and its type is reversed. The output is: cba. Then cba. Then False, reversed. Then the list c, b, a. Gotcha: reversed of a string is an iterator, not a string. Use the slice or join.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-19": {
+   "narration": "Palindrome check. Here s is A man, a plan. Clean joins the lowercase of each c in s, keeping only alphanumeric characters. We print clean, then whether clean equals clean reversed. Last, whether racecar equals racecar reversed. Pause and predict the output. Trace it. Lowercasing and dropping spaces and commas gives amanaplan. Reversed, that is nalpanama, so it is not equal. Racecar reads the same both ways. The output is: amanaplan. Then False. Then True. Gotcha: compare s with its reverse only after cleaning. Lowercase it and keep just the alphanumerics. Valid Palindrome and Valid Palindrome Two use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-20": {
+   "narration": "Comparing strings. Here we print apple less than banana, apple less than app, and app less than apple. Then capital Z less than a, and ten less than nine as text. Then sorted of b, capital B, a, capital A. Last, max of abc and abd. Pause and predict the output. Trace it. Comparison goes character by character by code point. A shorter prefix is smaller. Capitals come before lowercase. The text ten starts with one, below nine. The output is: True, False, True. Then True, True. Then capital A, capital B, a, b. Then abd. Gotcha: strings compare by code point, so uppercase sorts before lowercase.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-21": {
+   "narration": "F string alignment and widths. Here n is seven and name is ab. We print name right aligned, left aligned and centered in width five, in brackets. Then n zero padded to three, pi with two decimals, and n in width four. Last, n with an equals sign. Pause and predict the output. Trace it. Width five leaves three spaces around ab. Zero three d gives zero zero seven. Point two f gives three point one four. The output is: three spaces then ab, ab then three spaces, one space ab two spaces. Then zero zero seven, three point one four, three spaces seven. Then n equals seven. Gotcha: greater than right aligns, less than left aligns, caret centers.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-22": {
+   "narration": "Int to str and back. Here we print int of twelve plus one, and str of twelve plus the text one. Then int of negative seven and int of forty two with spaces around it. Then one zero one in base two, and ff in base sixteen. In a try, int of one point five prints ValueError and its message. Pause and predict the output. Trace it. Int plus one is thirteen, but text joins to one two one. The output is: thirteen, one two one. Then negative seven, forty two. Then five, two fifty five. Then ValueError, invalid literal for int with base ten: one point five. Gotcha: int of text parses it, but bad text raises ValueError.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-23": {
+   "narration": "Digits of a number via str. Here n is four thousand ninety six. Digits is int of c for each c in str of n. We print digits and their sum. Then we join the digits, make an int, and add one. Last, the length of str of n. Pause and predict the output. Trace it. The string is four, zero, nine, six, and each character becomes an int. The sum is nineteen. Joining and adding one gives four thousand ninety seven. The output is: the list four, zero, nine, six, and nineteen. Then four thousand ninety seven. Then four. Gotcha: use int of c for each c in str of n to get digits. The string route is simple and fast enough.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-24": {
+   "narration": "Character frequency with zero times twenty six. Here count is twenty six zeros. For each c in banana, we add one at ord of c minus ord of a. We print the first three entries and the entry at thirteen. Then the sum, and whether count equals twenty six zeros. Pause and predict the output. Trace it. Banana has three a letters, one b and two n letters. Index thirteen is n. The sum is six, the word length. So the table is not all zeros. The output is: the list three, one, zero, then two. Then six. Then False. Gotcha: index with ord of c minus ord of a. The table has twenty six fixed slots, so lookups are constant time.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-25": {
+   "narration": "Anagram test with two count arrays. Here a and b are each twenty six zeros. We count the letters of rat into a, and tar into b, using ord of c minus ord of a. We print whether a equals b. Then we add one to b at index zero, and print the comparison again. Pause and predict the output. Trace it. Rat and tar have the same letters, so the arrays match. Adding one to b makes them differ. The output is: True. Then False. Gotcha: lists compare by value with double equals, so two count arrays can be compared directly. Find All Anagrams in a String uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-26": {
+   "narration": "In and substring tests. Here s is hello. We print ell in s, el in s, and le in s. Then the empty string in s, and hello with an exclamation mark in s. Last, a not in s. Pause and predict the output. Trace it. In on a string tests for a contiguous substring. Ell and el appear in order. Le does not. The empty string is always inside. A longer string can never fit. A is absent, so not in is True. The output is: True, True, False. Then True, False. Then True. Gotcha: x in s on a string tests for a substring, not one character, and the empty string is always in.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-27": {
+   "narration": "Looping over characters and indices. Here s is abc. Enumerate gives i and c, and we print each pair. Then list of zip of abc and xy. Last, a list of a equals b for each pair in zip of cat and car. Pause and predict the output. Trace it. Enumerate counts from zero. Zip stops at the shortest string, so c is dropped. For cat and car, the first two pairs match and the last does not. The output is: zero a, one b, two c. Then the pairs a x and b y. Then True, True, False. Gotcha: enumerate gives index and character, and zip stops at the shortest string.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-28": {
+   "narration": "Splitting into characters and lines. Here we print list of abc. Then text is a, newline, b, newline. We print text split on newline, and text splitlines. Last, list of map int over the string one, two, three. Pause and predict the output. Trace it. List breaks a string into characters. Split on newline keeps an empty string after the trailing newline. Splitlines does not. Mapping int over the digits gives numbers. The output is: the list a, b, c. Then a, b, empty string. Then just a, b. Then one, two, three. Gotcha: list of s gives characters. Splitlines avoids the trailing empty string that splitting on newline leaves. Rotate String and Encode and Decode Strings use these.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-29": {
+   "narration": "Isdigit and signed numbers. Here we print isdigit of five, of negative five, and of five point zero. Then s is negative one two three. Sign is negative one if the first character is a minus, else one. Body is s from index one if it starts with a plus or minus. We print sign times int of body. Pause and predict the output. Trace it. Five is all digits. The minus sign and the dot are not digits. Sign is negative one and body is one twenty three. The output is: True, False, False. Then negative one hundred twenty three. Gotcha: isdigit is False for negative five because of the minus sign. Check the first character separately.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-30": {
+   "narration": "Zfill, ljust and rjust padding. Here we print seven zfill three, and negative seven zfill four. Then ab ljust four with dots plus a bar, and ab rjust four with dots plus a bar. Last, bin of five from index two, zfill eight. Pause and predict the output. Trace it. Zfill pads zeros on the left and keeps the sign in front. Ljust pads right, rjust pads left. Slicing from two drops the zero b prefix of bin. The output is: zero zero seven, negative zero zero seven. Then ab dot dot bar, and dot dot ab bar. Then zero zero zero zero zero one zero one. Gotcha: zfill respects a leading sign. Ljust and rjust pad with spaces by default.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "str-31": {
+   "narration": "Char arithmetic: Caesar shift with modulo. Here shift is three and out is empty. For each c in x, y, z, we add one character. It is chr of ord of c minus ord of a, plus shift, mod twenty six, plus ord of a. Then we print out. Pause and predict the output. Trace it. X is twenty three, plus three is twenty six, and mod twenty six wraps to zero, which is a. Y wraps to b. Z wraps to c. The output is: abc. Gotcha: subtract ord of a, add the shift, wrap with mod twenty six, then add ord of a back. Otherwise the shift runs past z. Shifting Letters uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "str-01",
+    "str-02",
+    "str-03",
+    "str-04",
+    "str-05",
+    "str-06",
+    "str-07",
+    "str-08",
+    "str-09",
+    "str-10",
+    "str-11",
+    "str-12",
+    "str-13",
+    "str-14",
+    "str-15",
+    "str-16"
+   ],
+   "title": "Immutability, slicing, splitting, codes",
+   "subtitle": "immutability \u00b7 slicing \u00b7 split and join \u00b7 ord and chr",
+   "items": [
+    "Strings are immutable",
+    "Build with list and join",
+    "Slicing strings",
+    "split with and without args",
+    "strip, lstrip, rstrip",
+    "join needs strings",
+    "ord and chr",
+    "Letter index with ord",
+    "Character class tests",
+    "lower, upper, case checks",
+    "find vs index",
+    "count is non-overlapping",
+    "startswith and endswith",
+    "replace returns a new string",
+    "Repeat a string with * n",
+    "sorted(s) returns a list"
+   ],
+   "map": "This is Python Drill for DSA, episode four. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section two, Strings. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section two, Strings part one. Sixteen drills on four ideas. First, immutability and building strings with lists and join. Second, slicing, split and strip. Third, character codes with ord and chr, and class tests like isalpha. Fourth, searching and editing with find, count, startswith and replace. Let's begin.",
+   "recap": "Let's recap the traps. One: you cannot assign to a string index, every change builds a new string. Two: plus equals in a loop is quadratic, so append to a list and join once. Three: slices never raise IndexError, and the end is excluded. Four: split with no argument collapses whitespace, but split on a space keeps empties. Five: strip with an argument removes a set of characters, not a prefix. Six: join accepts only strings. Seven: ord of c minus ord of a breaks for uppercase and digits. Eight: find returns negative one, while index raises. Nine: sorted on a string gives a list, not a string. Next time, Strings part two begins with anagram keys and palindromes. Until then, practise all sixteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "str-01",
+    "str-02",
+    "str-03",
+    "str-04",
+    "str-05",
+    "str-06",
+    "str-08",
+    "str-11",
+    "str-16"
+   ],
+   "summary": "Strings I of Python Drill for DSA: 16 drills on string immutability, building with list and join, slicing, split and strip, join with numbers, ord and chr, letter indexes, character class tests, case methods, find versus index, count, startswith, replace, repetition and sorted. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 4 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  },
+  {
+   "drills": [
+    "str-17",
+    "str-18",
+    "str-19",
+    "str-20",
+    "str-21",
+    "str-22",
+    "str-23",
+    "str-24",
+    "str-25",
+    "str-26",
+    "str-27",
+    "str-28",
+    "str-29",
+    "str-30",
+    "str-31"
+   ],
+   "title": "Anagrams, palindromes, formatting, counts",
+   "subtitle": "anagrams \u00b7 palindromes \u00b7 f-strings \u00b7 counting",
+   "items": [
+    "Anagram key: sorted + join",
+    "Reverse a string",
+    "Palindrome check",
+    "Comparing strings",
+    "f-string alignment",
+    "int to str and back",
+    "Digits of a number via str",
+    "Frequency with [0] * 26",
+    "Anagram with count arrays",
+    "in as a substring test",
+    "Loop over chars and indices",
+    "Split into chars and lines",
+    "isdigit and signed numbers",
+    "zfill, ljust, rjust",
+    "Caesar shift with modulo"
+   ],
+   "map": "This is Python Drill for DSA, episode five. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section two, Strings. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section two, Strings part two. Fifteen drills on four ideas. First, anagram keys and palindrome checks. Second, comparing strings and converting between text and numbers. Third, counting letters with a twenty six slot list. Fourth, formatting and padding with f strings, zfill and Caesar shifts. Let's begin.",
+   "recap": "Let's recap the traps. One: anagram keys must be hashable, so join the sorted letters or use a tuple. Two: reversed of a string is an iterator, so use the slice or join. Three: clean a string before comparing it with its reverse. Four: strings compare by code point, so uppercase sorts before lowercase. Five: int of one point five raises ValueError. Six: a twenty six slot count table indexes with ord of c minus ord of a, and lists compare by value. Seven: in on a string tests for a substring. Eight: zip stops at the shortest, and splitlines avoids the trailing empty string. Nine: isdigit is False for a minus sign, so check the sign separately. Ten: wrap a Caesar shift with mod twenty six. Next time, Lists and Grids part one begins section three. Until then, practise all fifteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "str-17",
+    "str-18",
+    "str-19",
+    "str-20",
+    "str-22",
+    "str-24",
+    "str-26",
+    "str-28",
+    "str-29",
+    "str-31"
+   ],
+   "summary": "Strings II of Python Drill for DSA: 15 drills on anagram keys, reversing strings, palindrome checks, comparing strings, f-string alignment, converting between int and str, digits of a number, character frequency with a 26-slot list, substring tests, looping over characters, splitlines, isdigit with signs, zfill and padding, and Caesar shifts with modulo. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 5 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

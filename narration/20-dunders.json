@@ -1,0 +1,697 @@
+{
+ "section": "20-dunders",
+ "drills": {
+  "dun-01": {
+   "narration": "Repr versus str. Here class P defines dunder repr, which returns the text P repr, and dunder str, which returns the text P str. P is one instance, called p. First we print p. Then we print repr of p, and str of p. Pause and predict the output. Trace it. Print asks for the str version, so the first line says P str. Repr and str each call their own method, one after the other. The output is: P str. Then P repr, P str. Gotcha: print uses dunder str, and falls back to dunder repr when there is none. Repr is the developer view. Reading expected output in LLD questions depends on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-02": {
+   "narration": "A list shows repr. Here class P has dunder repr returning P repr, and dunder str returning P str. First we print a list holding two P objects. Then we print one P, and str of a list holding one P. Pause and predict the output. Trace it. A list builds its text by calling repr on every item. So the list never uses str. A lone P printed on its own does use str. The output is: the list P repr, P repr. Then P str, and the list P repr. Gotcha: printing a list calls repr on each item, so dunder str is ignored there. Debugging a list of nodes depends on a good repr.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-03": {
+   "narration": "A useful repr. Here Point stores x and y. Its dunder repr returns an f string that looks like the constructor call: Point, then x and y in brackets. First we print Point of one, two. Then we print a list holding that same point. Pause and predict the output. Trace it. There is no dunder str, so print falls back to repr. The list also calls repr on its item. Both show the same constructor style text. The output is: Point one, two. Then the list Point one, two. Gotcha: write repr so it looks like the constructor call. If you only write one dunder, make it repr. Debugging nodes and tests become easy.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-04": {
+   "narration": "Default equals is identity. Here class P stores x. A is P of one, and b is another P of one. First we print a equals b, a equals a, and a is b. Then we print a in a list holding b, and a in a list holding a. Pause and predict the output. Trace it. Without dunder eq, equals compares identity. A and b are different objects, even with the same x. The in test uses equals too. The output is: False, True, False. Then False, True. Gotcha: without dunder eq, equals compares identity, so two equal looking objects are not equal. This matters for points in lists and sets.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-05": {
+   "narration": "Eq compares by value. Here P stores x. Dunder eq returns NotImplemented if other is not a P. Otherwise it compares the two x values. We print P one equals P one, P one equals P two, and P one equals the number one. Then we check P one in a list holding P one. Pause and predict the output. Trace it. Same x gives True, different x gives False. The number one is not a P, so Python gives up and answers False. The in test uses dunder eq. The output is: True, False, False. Then True. Gotcha: return NotImplemented, not False, for other types. Python then tries the other side. Value objects like Money use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-06": {
+   "narration": "Defining eq removes hash. Here P stores x, and defines dunder eq comparing the x values. We print P dot dunder hash. Then, in a try, we build a set holding P of one. If that raises TypeError, we print TypeError. Pause and predict the output. Trace it. The moment a class defines eq without hash, Python sets its hash to None. So the first print shows None. A set needs hashing, so building it fails. The output is: None. Then TypeError. Gotcha: a class that defines dunder eq without dunder hash gets hash set to None, and cannot go in a set or dict. A visited set of points hits this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-07": {
+   "narration": "Hash must agree with eq. Here P stores x and y. Dunder eq compares the pair of x and y. Dunder hash hashes that same pair. The set s holds P of one, two, again P of one, two, and P of three, four. We print its length, and whether P one, two is in it. Then d maps P zero, zero to origin, and we print d at a fresh P zero, zero. Pause and predict the output. Trace it. The two equal points collapse into one. The lookups find them by value. The output is: two, True. Then origin. Gotcha: equal objects must have equal hashes, so hash the same fields that eq compares. Visited sets of states depend on it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-08": {
+   "narration": "Mutating a hashed field. Here P stores x. Dunder eq compares x, and dunder hash hashes x. P is P of one, and the set s holds p. Then we set p dot x to two. We print p in s, and the length of s. Pause and predict the output. Trace it. The set filed p under the hash of one. After the change, p hashes as two, so the lookup goes to the wrong place and misses. But the set still holds the object, so its length stays one. The output is: False, one. Gotcha: if a field used in hash changes after insertion, the object is lost inside its set or dict. That is why keys should be immutable.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-09": {
+   "narration": "Lt makes sorted work. Here Task stores a priority p. Dunder lt compares the two priorities, and dunder repr shows the letter T and the priority. First we print sorted of Task three, Task one, Task two. Then min of Task three and Task one. Pause and predict the output. Trace it. Sorted only ever uses the less than operator. So the tasks come out in priority order, one, two, three. Min uses the same comparison. The output is: the list T one, T two, T three. Then T one. Gotcha: sorted and list sort only use less than. Define dunder lt and you can sort objects with no key. Custom ordering in LLD uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-10": {
+   "narration": "Lt makes heapq work. Here class N stores a value v, and defines dunder lt comparing the values. We push N of five, N of two, and N of eight onto the heap h. Then we pop twice, and print the v of each. Pause and predict the output. Trace it. Heapq compares items with less than. So the smallest value always rises to the top. The first pop gives two, and the second pop gives five. The output is: two, five. Gotcha: heapq compares items with less than, so objects need dunder lt. Otherwise push tuples of priority, a counter, and the object. Merge K Lists with list nodes needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-11": {
+   "narration": "Objects without lt cannot be ordered. Here class N is empty. In a try, we call sorted on a list of two N objects. If it raises TypeError, we print TypeError and the error message. Pause and predict the output. Trace it. To order two items, sorted must use less than. Class N never defined it, so Python raises. The message names the operator and both types. The output is: TypeError, then the message: less than is not supported between instances of N and N. Gotcha: sorting or heapq on objects with no dunder lt raises TypeError, often only when a tie hits the object. Heaps of distance and node pairs fail this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-12": {
+   "narration": "Total ordering fills in the rest. Here we import total ordering from functools, and decorate class V. V stores n. It defines dunder eq on n, and dunder lt on n. We print V one less than V two. Then V two at least V two. Then V three greater than V two. Pause and predict the output. Trace it. Only equals and less than are written. The decorator builds the others from them. So at least and greater than work too. The output is: True, True, True. Gotcha: give total ordering dunder eq and one of the four order methods. It derives the other ones. Version and Card classes in LLD use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-13": {
+   "narration": "Len gives len and truthiness. Here class Bag stores items, and dunder len returns the length of the items. We print len of a Bag holding one, two. Then bool of a Bag holding one, and bool of an empty Bag. Then if not an empty Bag, we print empty. Pause and predict the output. Trace it. Len gives two. With no dunder bool, Python uses len for truth. One item is truthy, zero items is falsy. So the if branch runs. The output is: two, True, False. Then empty. Gotcha: with dunder len and no dunder bool, an object is falsy exactly when its length is zero. If not stack checks rely on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-14": {
+   "narration": "Bool beats len. Here class A is empty. Class B has dunder bool returning False. Class C has dunder len returning zero, and dunder bool returning True. We print bool of A, bool of B, and bool of C. Pause and predict the output. Trace it. A has neither method, so it is truthy. B says False, and so it is falsy. C has both, and bool wins over len, so it is truthy even though its length is zero. The output is: True, False, True. Gotcha: without dunder bool or dunder len, every object is truthy. Dunder bool wins over dunder len. An if node check relies on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-15": {
+   "narration": "Getitem gives indexing. Here class Grid holds a list a of ten, twenty, thirty. Dunder getitem returns a at index i. G is a Grid. We print g at zero, g at minus one, and g from zero to two. Pause and predict the output. Trace it. Square brackets call dunder getitem with the index. Zero gives ten. Minus one is the last item, so thirty. A slice arrives as a slice object, and the list handles it, giving ten, twenty. The output is: ten, thirty, and the list ten, twenty. Gotcha: obj of k calls dunder getitem of k, and slices arrive as slice objects, so passing them on just works. Matrix and grid classes use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-16": {
+   "narration": "Getitem makes a class iterable. Here class Row has only dunder getitem. It raises IndexError when i is three or more. Otherwise it returns i times ten. First we print the list of a Row. Then we print thirty in Row, and twenty in Row. Pause and predict the output. Trace it. With no dunder iter, Python calls getitem with zero, one, two, and so on. Zero, ten, twenty come back. At three it raises IndexError, which ends the loop. Thirty is never produced. The output is: the list zero, ten, twenty. Then False, True. Gotcha: without dunder iter, for loops fall back to calling getitem with zero, one, and so on until IndexError.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-17": {
+   "narration": "Setitem and delitem. Here class Bag wraps a dict d. Dunder setitem stores a value, dunder getitem reads one, and dunder delitem deletes one. B is a Bag. We set b at the string a to one. We print b at a. Then we delete b at a, and print b dot d. Pause and predict the output. Trace it. Assigning with brackets calls setitem. Reading calls getitem. The del statement calls delitem, so the dict is empty again. The output is: one. Then an empty dict. Gotcha: assigning with brackets calls dunder setitem, and del calls dunder delitem. Wrap a dict to build a dict like class. An LRU cache with cache of key uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-18": {
+   "narration": "Contains powers the in operator. Here class Evens defines dunder contains. It prints asked and x, then returns whether x mod two is zero. First we print four in Evens. Then we print three not in Evens. Pause and predict the output. Trace it. The in operator calls dunder contains, so asked four appears first, and it returns True. Then not in asks about three, which returns False, and not flips it to True. The output is: asked four, True. Then asked three, True. Gotcha: x in obj calls dunder contains. If it is missing, Python tries dunder iter, then dunder getitem. Membership checks in Trie or set wrappers use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-19": {
+   "narration": "Iter makes a class iterable. Here class LinkedBag stores items. Dunder iter loops over the items and yields each x. B holds one, two, three. We print the list of b, the sum of b, and the max of b. Then we print the list of b again. Pause and predict the output. Trace it. Because iter uses yield, it is a generator function. Every call to iter starts a fresh pass. So list gives one, two, three, sum gives six, and max gives three. A second list works as well. The output is: the list one, two, three, then six, three. Then the same list again. Gotcha: dunder iter must return an iterator, and writing it with yield is the easiest way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-20": {
+   "narration": "Iter and next together. Here class Count stores i as zero and n. Dunder iter returns self. Dunder next raises StopIteration when i reaches n. Otherwise it adds one to i and returns i. C is Count of three. We print list of c twice. Pause and predict the output. Trace it. The first list calls next until the stop. It collects one, two, three. Now i equals n. The second list starts, and next raises at once, so it is empty. The output is: the list one, two, three, and an empty list. Gotcha: an iterator returns self from dunder iter and raises StopIteration from dunder next. It is used up after one pass. BST Iterator builds on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-21": {
+   "narration": "Call makes an object callable. Here class Adder stores n. Dunder call takes x and returns x plus n. Add five is an Adder of five. We print add five of ten, callable of add five, and callable of three. Then we print the list of map add five over one, two. Pause and predict the output. Trace it. Calling the object runs dunder call, so ten plus five is fifteen. Callable is True for the object and False for the number. Map calls it on each item, giving six and seven. The output is: fifteen, True, False. Then the list six, seven. Gotcha: obj of x calls dunder call. That is how decorators and strategies can hold state.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-22": {
+   "narration": "Add overloads plus. Here class V stores x and y. Dunder add returns a new V, adding the x values and the y values. Dunder repr shows V with x and y. We print V of one, two plus V of three, four. Pause and predict the output. Trace it. Plus calls dunder add on the left object. It adds one and three to get four, and two and four to get six. A new V comes back, and print uses its repr. The output is: V four, six. Gotcha: a plus b calls a dot dunder add of b. The method should return a new object, not mutate self. Vector and Money classes in LLD follow this rule.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-23": {
+   "narration": "Radd lets sum work. Here class M stores n. Dunder add builds a new M, and radd is set equal to add. In a try, we sum a list holding M one, and print ok, or TypeError if it fails. Then we print the n of the sum of M one and M two. Pause and predict the output. Trace it. Sum starts at zero, so it first computes zero plus M one. That calls radd on the M, which works. Then one plus two is three. The output is: ok. Then three. Gotcha: sum starts at zero, so zero plus obj needs dunder radd, or you get TypeError. Passing start is an alternative.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-24": {
+   "narration": "More operators. Here class V stores n. Dunder mul multiplies by k. Dunder neg negates. Dunder sub subtracts the other n. We print the n of V three times two. Then the n of minus V three. Then the n of V five minus V two. Pause and predict the output. Trace it. Each operator calls its own method and builds a new V. Three times two is six. Negating three gives minus three. Five minus two is three. The output is: six, minus three, three. Gotcha: each operator has its own dunder. Define only the ones the class needs, and return NotImplemented for bad types. Fraction and Vector classes use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-25": {
+   "narration": "Context manager methods. Here class Res defines dunder enter, which prints enter and returns self. Dunder exit takes three arguments and prints exit. We use with Res, and the body prints body. Pause and predict the output. Trace it. The with statement calls enter first, so enter prints. Then the body runs. Last, exit is called as the block ends. The three arguments hold error details, which are empty here. The output is: enter, body, exit. Gotcha: with calls dunder enter, runs the body, then always calls dunder exit, even after an exception. Locks and files work this way. The full story is in section twenty four.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-26": {
+   "narration": "Hash from a tuple of fields. Here class S stores r and c. A helper called key returns the pair r and c. Dunder eq compares the keys. Dunder hash hashes the key. The set seen holds S of zero, zero. We print S zero, zero in seen, and S zero, one in seen. Pause and predict the output. Trace it. The new S zero, zero has the same key, so it hashes to the same bucket and equals the stored one. S zero, one has a different key, so it is not found. The output is: True, False. Gotcha: hash a tuple of the fields that define equality. Equal objects then always land in the same bucket. Grid states in BFS use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-27": {
+   "narration": "Key instead of lt. Here class P stores a name n and an age a. The list ps holds P x with age thirty, and P y with age twenty. We print the names from sorted of ps, with a key lambda taking p and returning p dot a. Pause and predict the output. Trace it. P has no dunder lt, but the key gives sorted plain numbers to compare. Twenty comes before thirty, so y comes first, then x. The output is: the list y, x. Gotcha: for one off ordering, sort with a key lambda instead of adding dunder lt to the class. Sorting people by age, or intervals by start, works this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "dun-28": {
+   "narration": "Dunders are looked up on the class. Here class A defines dunder len returning three. A is one instance. We print len of a, and a dot dunder len. Then we assign a lambda returning ninety nine to a dot dunder len. Last, we print len of a again. Pause and predict the output. Trace it. Both first calls reach the class method, so both give three. The assignment only puts an attribute on this one instance. But len looks dunders up on the class, never on the instance, so it still answers three. The output is: three, three. Then three. Gotcha: call len of x, not x dot dunder len. Attaching a dunder to one instance does nothing.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "dun-01",
+    "dun-02",
+    "dun-03",
+    "dun-04",
+    "dun-05",
+    "dun-06",
+    "dun-07",
+    "dun-08",
+    "dun-09",
+    "dun-10",
+    "dun-11",
+    "dun-12",
+    "dun-13",
+    "dun-14"
+   ],
+   "title": "Dunders: repr, eq, ordering",
+   "subtitle": "repr · equality and hash · ordering · truthiness",
+   "items": [
+    "repr versus str",
+    "A list shows repr",
+    "A useful repr",
+    "Default == is identity",
+    "eq compares by value",
+    "Defining eq removes hash",
+    "hash must agree with eq",
+    "Mutating a hashed field",
+    "lt makes sorted work",
+    "lt makes heapq work",
+    "No lt, no ordering",
+    "total_ordering",
+    "len and truthiness",
+    "bool beats len"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty six. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty, Dunders. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty, Dunders, part one. Fourteen drills on four ideas. First, repr and str, and what a list shows. Second, equality and hashing, so objects work in sets and dicts. Third, ordering with dunder lt, for sorted and heapq. Fourth, len and bool, and how they decide truthiness. Let's begin.",
+   "recap": "Let's recap the traps. One: print uses dunder str, but a list shows repr for each item. Two: without dunder eq, equals compares identity. Three: return NotImplemented, not False, for other types. Four: defining dunder eq alone removes hash, so the object cannot go in a set. Five: hash the same fields that eq compares. Six: changing a hashed field loses the object inside its set. Seven: heapq and sorted need dunder lt, or a key. Eight: with dunder len and no dunder bool, length zero means falsy. Nine: dunder bool wins over dunder len. Next time, Dunders part two continues section twenty. Until then, practise all fourteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "dun-02",
+    "dun-04",
+    "dun-05",
+    "dun-06",
+    "dun-07",
+    "dun-08",
+    "dun-10",
+    "dun-13",
+    "dun-14"
+   ],
+   "summary": "Dunders I of Python Drill for DSA: 14 drills on dunder repr and str, why a list shows repr, equality by value, how defining eq removes hash, keeping hash in step with eq, the mutated hash field trap, ordering with lt for sorted and heapq, total ordering, and truthiness from len and bool. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 26 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  },
+  {
+   "drills": [
+    "dun-15",
+    "dun-16",
+    "dun-17",
+    "dun-18",
+    "dun-19",
+    "dun-20",
+    "dun-21",
+    "dun-22",
+    "dun-23",
+    "dun-24",
+    "dun-25",
+    "dun-26",
+    "dun-27",
+    "dun-28"
+   ],
+   "title": "Dunders: indexing, iteration, operators",
+   "subtitle": "indexing · iteration · operators · hashing",
+   "items": [
+    "getitem gives indexing",
+    "getitem makes it iterable",
+    "setitem and delitem",
+    "contains powers in",
+    "iter makes it iterable",
+    "iter and next together",
+    "call makes it callable",
+    "add overloads plus",
+    "radd lets sum work",
+    "mul, neg and sub",
+    "enter and exit",
+    "hash from a tuple",
+    "key instead of lt",
+    "Dunders live on the class"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty seven. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty, Dunders. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty, Dunders, part two. Fourteen drills on four ideas. First, indexing with getitem, setitem, delitem and contains. Second, iteration with dunder iter and next. Third, call and the operators, plus, radd, times, negate and minus. Fourth, context managers, hashing from fields, key versus lt, and where dunders are looked up. Let's begin.",
+   "recap": "Let's recap the traps. One: without dunder iter, a for loop falls back to getitem until IndexError. Two: if dunder contains is missing, Python tries iter, then getitem. Three: an iterator is used up after one pass. Four: dunder add should return a new object, not mutate self. Five: sum starts at zero, so it needs dunder radd. Six: with always calls dunder exit, even after an exception. Seven: hash a tuple of the fields that define equality. Eight: for one off ordering, use a key instead of dunder lt. Nine: dunders are looked up on the class, never on the instance. Next time, section twenty one begins, Decorators. Until then, practise all fourteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "dun-16",
+    "dun-18",
+    "dun-20",
+    "dun-22",
+    "dun-23",
+    "dun-25",
+    "dun-26",
+    "dun-27",
+    "dun-28"
+   ],
+   "summary": "Dunders II of Python Drill for DSA: 14 drills on getitem, setitem, delitem and contains, iteration with iter and next, callable objects, operator overloading with add, radd, mul, neg and sub, context managers, hashing from a tuple of fields, key versus lt, and why dunders are looked up on the class. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 27 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

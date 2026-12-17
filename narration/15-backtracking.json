@@ -1,0 +1,512 @@
+{
+ "section": "15-backtracking",
+ "drills": {
+  "bt-01": {
+   "narration": "Choose, explore, unchoose. Here path starts as an empty list. Go of i prints path and returns when i is two. Otherwise, for x in the string a, b, we append x, call go of i plus one, then pop. We start with go of zero. Pause and predict the output. Trace it. The first call appends a, the second appends a, and at depth two we print a, a. Then pop, and b gives a, b. Back at the top we pop and repeat with b first. The output is: a, a. Then a, b. Then b, a. Then b, b. Gotcha: every append before recursing needs a matching pop after it. Subsets, combinations and permutations all use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-02": {
+   "narration": "Appending path stores a reference. Here path, bad and good are empty lists. For x in one, two, we append x to path. Then we append path itself to bad, and a slice copy of path, path colon, to good. We print bad, then good. Pause and predict the output. Trace it. Bad holds the same list twice, so both entries change as path grows. Good holds a snapshot each time, so the first entry stays at one. The output is: bad is one, two and one, two. Then good is one, and one, two. Gotcha: appending path stores the same list that later changes. Append a copy, with path slice or list of path. Subsets and permutations hit this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-03": {
+   "narration": "Subsets by include or skip. Here nums is one, two, with an empty path and result. Go of i checks whether i equals the length of nums. If so, it appends a copy of path to result and returns. Otherwise it appends nums of i, recurses, pops, then recurses again without it. We call go of zero and print result. Pause and predict the output. Trace it. Including comes before skipping. So we reach one, two first, then one alone, then two alone, then the empty list. The output is: one, two. Then one. Then two. Then empty. Gotcha: at each index branch twice, include then skip, and copy path at the leaves. This is the Subsets problem.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-04": {
+   "narration": "Subsets with a start index. Here nums is one, two, three. Go of start first appends a copy of path to result. Then for i from start up to the length of nums, we append nums of i, call go of i plus one, and pop. We call go of zero and print result. Pause and predict the output. Trace it. Every call records the current path, so each subset is saved when we enter it. Choices only move forward, so nothing repeats. The output is: empty, one, one two, one two three, one three, two, two three, three. Gotcha: loop from start and recurse with i plus one, so choices only move forward. Record path at every call. Subsets and Combinations use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-05": {
+   "narration": "Permutations with a used set. Here nums is one, two, three, and used is an empty set. Go checks whether path has the length of nums, then saves a copy. Otherwise, for each index i, it skips i if used. It adds i to used, appends nums of i, recurses, then removes i from used and pops. We print the length of result, the first entry, and the last. Pause and predict the output. Trace it. Three choices, then two, then one gives six permutations. The first is built in order. The last starts with the largest. The output is six, one two three, three two one. Gotcha: permutations may use any unused element. Remove from used after the call, like pop. Permutations uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-06": {
+   "narration": "Permutations by swapping. Here nums is one, two, three. Go of i saves a copy of nums when i reaches the length. Otherwise, for j from i up, we swap nums of i with nums of j, recurse on i plus one, then swap back. We print result. Pause and predict the output. Trace it. At position zero we try one, two, then three in front. Each time the rest is permuted. Swapping back restores the order before the next j. The output is: one two three, one three two, two one three, two three one, three two one, three one two. Gotcha: swap i with j, recurse, then swap back. No used set is needed. Copy at the leaf. Permutations uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-07": {
+   "narration": "Combinations with a start index. Here n is four and k is two. Go of start saves a copy of path once it has k items. Otherwise, for i from start up to n, we append i, recurse with i plus one, and pop. We call go of one and print result. Pause and predict the output. Trace it. We pick one, then pair it with two, three and four. Then two pairs with three and four. Then three pairs with four. The output is: one two, one three, one four, two three, two four, three four. Gotcha: recurse with i plus one, so each combination is built in increasing order and never repeats. Combinations and Combination Sum two use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-08": {
+   "narration": "Reuse allowed: recurse with i. Here cand is two, three, the target is five. Go of start and left saves path when left is zero. Otherwise, for i from start, if cand of i fits in left, we append it, recurse with i, then pop. We call go of zero and the target. Pause and predict the output. Trace it. Two, two leaves one, and nothing fits. Two, three leaves zero, so we save it. Starting with three, three leaves two, which is too small for three. The output is: the list two, three. Gotcha: if an item may be reused, recurse with i, not i plus one. Using i plus one forbids reuse. ",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-09": {
+   "narration": "Pruning stops dead branches early. Here cand is one, two, eight, nine, and the target is three. Go of start and left counts a call, saves path when left is zero, and otherwise loops. If cand of i is bigger than left, we break. Otherwise append, recurse with i plus one, and pop. Pause and predict the output. Trace it. The top call tries one, then a call with left two tries two and finds the answer. After that, two at the top leaves one, and eight breaks. That is four calls. The output is: one two, then four. Gotcha: sort first, then break, not continue, once a candidate is too big. All later ones are bigger.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-10": {
+   "narration": "Skip duplicates after sorting. Here nums is two, one, two, sorted to one, two, two. Go of start saves a copy of path, then loops i from start. It continues when i is above start and nums of i equals nums of i minus one. Otherwise append, recurse with i plus one, and pop. Pause and predict the output. Trace it. The second two is skipped at the same level. Deeper, it is allowed, because i equals start. The output is: empty, one, one two, one two two, two, two two. Gotcha: skip when i is above start and the value repeats. That means same level, not same path.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-11": {
+   "narration": "Wrong dedupe check, i above zero. Here nums is two, two. Go saves path, then loops. It skips i when i is above zero and nums of i equals nums of i minus one. Otherwise append, recurse, and pop. We print result and the words missing two two. Pause and predict the output. Trace it. The first two is taken. Inside, i is one, which is above zero, and the values match, so that two is skipped too. The path two, two is never saved. The output is: empty, two, missing two two. Gotcha: using i above zero also skips a repeated value deeper in the path, and loses two two. Use i above start.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-12": {
+   "narration": "Dedupe permutations with sorted used. Here nums is one, one, two, and used is three Falses. Go saves a copy when path has three items. For each i, we skip it if used, or if i is nonzero, equals its left neighbour, and that neighbour is not used. Otherwise mark used, append, recurse, then unmark and pop. Pause and predict the output. Trace it. The second one can only be taken after the first one. That fixes the order of equal values, so each pattern appears once. The output is: one one two, one two one, two one one. Gotcha: skip a duplicate value if its twin is unused. That forces equal values to be taken in order. Permutations two uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-13": {
+   "narration": "Strings: pass a new string. Here n is two. Go of s, open and close saves s at length two n. If open is below n, we add an open bracket. If close is below open, we add a close bracket. We start with an empty string and print result. Pause and predict the output. Trace it. We always try opening first. That gives open open close close, and then open close open close. The output is: the list with open open close close, and open close open close. Gotcha: strings are immutable. Adding creates a new string, so there is nothing to undo after the call. Generate Parentheses uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-14": {
+   "narration": "Strings: mutable list then join. Here digits is the string two, three. The map sends two to a, b, and three to d, e. Go of i joins path when i reaches the length of digits. Otherwise, for each character of m of digits of i, we append it, recurse, and pop. We print result. Pause and predict the output. Trace it. The first digit picks a, then the second picks d, then e. After that b picks d, then e. The output is: a d, a e, b d, b e. Gotcha: with a list of characters you must pop after the call. Join only at the leaf. Letter Combinations and Palindrome Partitioning use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-15": {
+   "narration": "Return lists instead of collecting. Here subsets of nums returns a list holding an empty list when nums is empty. Otherwise rest is subsets of nums from one onward. We return rest plus a list built from nums of zero in front of each r in rest. We print subsets of one, two. Pause and predict the output. Trace it. The inner call on two gives empty, and two. Then one is put in front of each of those, giving one, and one two. The old ones come first. The output is: empty, two, one, one two. Gotcha: a recursive function can return its result lists and build on them, instead of filling an outer list. Subsets and Letter Combinations can work this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-16": {
+   "narration": "Collecting into a result list. Here solve makes res an empty list, and total zero. The inner go of x appends x to res and adds one to total. It declares total nonlocal. We call go of five, and solve returns res and total. We print that. Pause and predict the output. Trace it. Go appends five to res, which mutates the list in place. Total is rebound, so nonlocal lets the inner function change it. Then solve returns both. The output is: the list five, and one. Gotcha: a nested function can append to an outer list freely. Rebinding an outer number needs nonlocal. Subsets, Combination Sum and N Queens use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-17": {
+   "narration": "Palindrome partitioning with slices. Here s is the string a, a, b. Go saves path when start reaches the end. Otherwise, for each end, piece is s from start to end. If piece equals its reverse, we append it, go to end, and pop. We print result. Pause and predict the output. Trace it. The first cut a is a palindrome, then the second a, then b. Back up, aa is one too, then b. The output is: a, a, b. Then aa, b. Gotcha: cut the string at each i, check the left slice, and recurse on the right slice. Palindrome Partitioning and Word Break use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-18": {
+   "narration": "Grid backtracking marks and unmarks. Here board is two rows: a, b and c, d. Go returns when out of bounds or the cell is marked. Otherwise it marks the cell and adds its letter to word. At length three it records word, else it visits four neighbours. Finally it restores the cell. We start at the top left. Pause and predict the output. Trace it. Down from a gives a c d. Right gives a b d. The output is: a c d, a b d, then the original board a, b and c, d. Gotcha: mark the cell before exploring and restore it after, or other paths see it as used.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-19": {
+   "narration": "N Queens with three sets. Here n is four. Sets cols, d one and d two start empty. Go of r counts one when r reaches n. Otherwise, for each column c, we skip if c is in cols, or r plus c is in d one, or r minus c is in d two. Else we add all three, recurse, and remove them. Pause and predict the output. Trace it. Only two full placements survive on a four by four board. The output is two. Gotcha: one diagonal direction shares r plus c, the other shares r minus c. Keep a set for each, plus columns. N Queens and N Queens two use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-20": {
+   "narration": "Build N Queens board rows. Here n is four, and queens is one, three, zero, two. Each entry is a queen column. For each c in queens, the row is c dots, then Q, then the remaining dots. We print board. Pause and predict the output. Trace it. Column one gives one dot, Q, two dots. Column three puts Q last. Column zero puts Q first. The output is: dot Q dot dot, dot dot dot Q, Q dot dot dot, dot dot Q dot. Gotcha: track queen columns in a list indexed by row, then build each row string with dots times c, plus Q.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bt-21": {
+   "narration": "Backtracking cost grows fast. Here we import permutations from itertools. N is four. We print two to the power n, and the length of the list of permutations of range n. Pause and predict the output. Trace it. Two to the fourth is sixteen, since each of four items is in or out. Permutations of four items count four times three times two times one, which is twenty four. The output is sixteen, twenty four. Gotcha: subsets are two to the n, and permutations are n factorial. Use the length of result to sanity check your recursion on a tiny n. Interviewers ask about this cost after any Subsets or Permutations solution.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "bt-01",
+    "bt-02",
+    "bt-03",
+    "bt-04",
+    "bt-05",
+    "bt-06",
+    "bt-07",
+    "bt-08",
+    "bt-09",
+    "bt-10",
+    "bt-11",
+    "bt-12",
+    "bt-13",
+    "bt-14",
+    "bt-15",
+    "bt-16",
+    "bt-17",
+    "bt-18",
+    "bt-19",
+    "bt-20",
+    "bt-21"
+   ],
+   "title": "Backtracking: choose, explore, undo",
+   "subtitle": "subsets · permutations · pruning · N-Queens",
+   "items": [
+    "Choose, explore, unchoose",
+    "Appending path stores a reference",
+    "Subsets by include or skip",
+    "Subsets with a start index",
+    "Permutations with a used set",
+    "Permutations by swapping",
+    "Combinations with a start index",
+    "Reuse allowed: recurse with i",
+    "Pruning stops dead branches",
+    "Skip duplicates after sorting",
+    "Wrong dedupe check i above 0",
+    "Dedupe permutations, sorted used",
+    "Strings: pass a new string",
+    "Strings: mutable list, then join",
+    "Return lists, don't collect",
+    "Collecting into a result list",
+    "Palindrome partitioning",
+    "Grid: mark and unmark",
+    "N-Queens with three sets",
+    "Build N-Queens board rows",
+    "Backtracking cost grows fast"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty one. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section fifteen, Backtracking. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section fifteen, Backtracking. Twenty one drills on four ideas. First, the skeleton: choose, explore, unchoose, and the copy trap. Second, subsets, permutations and combinations, with reuse and pruning. Third, duplicates, and building strings and returning lists. Fourth, palindrome cuts, grid search and N Queens, plus the cost. Let's begin.",
+   "recap": "Let's recap the traps. One: every append before recursing needs a matching pop after it. Two: appending path stores the same list, so append a copy. Three: with a start index, recurse with i plus one so choices only move forward. Four: if an item may be reused, recurse with i, not i plus one. Five: sort first, then break, not continue, once a candidate is too big. Six: skip duplicates only when i is above start, which means same level, not same path. Seven: skip a duplicate permutation if its twin is unused. Eight: mark a grid cell before exploring and restore it after. Next time, DP begins section sixteen. Until then, practise all twenty one of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "bt-01",
+    "bt-02",
+    "bt-04",
+    "bt-08",
+    "bt-09",
+    "bt-10",
+    "bt-12",
+    "bt-18"
+   ],
+   "summary": "Backtracking in Python for DSA: 21 drills on choose, explore, unchoose, the copy trap when saving a path, subsets, permutations and combinations, reuse and pruning, skipping duplicates, strings and returned lists, palindrome partitioning, grid search and N-Queens, and the cost of it all. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 21 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

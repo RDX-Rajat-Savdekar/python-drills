@@ -1,0 +1,375 @@
+{
+ "section": "06-stack",
+ "drills": {
+  "stack-01": {
+   "narration": "List as a stack. Here stack starts empty. We append one, two, then three. We print stack dot pop, stack at minus one, and stack. Then we print the length of stack, and bool of stack. Pause and predict the output. Trace it. The stack grows to one, two, three. Pop removes the last item, three. Then stack at minus one peeks at two without removing it. The stack is now one, two. The output is three, two, and the list one, two. Then two, True. Gotcha: append pushes, pop removes the last item, and stack at minus one only peeks. Valid Parentheses and Min Stack start here.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-02": {
+   "narration": "Pop from an empty list. Here stack is an empty list. In a try, we call stack dot pop. On IndexError as e, we print IndexError and e. Then if stack, we print stack at minus one, else we print empty. Pause and predict the output. Trace it. Pop on an empty list raises at once, and the except block prints the message. The if sees an empty list as false, so the else runs. The output is: IndexError, pop from empty list. Then empty. Gotcha: pop and stack at minus one both raise IndexError on an empty list, so check truthiness first. Evaluate RPN and Simplify Path need this guard.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-03": {
+   "narration": "Guard the peek. Here stack is empty and ch is a. We print stack and stack at minus one equals ch. Then we print bool of that same expression. Then we append a, and print the expression again. Pause and predict the output. Trace it. An empty list is falsy, so and stops at once and returns the empty list itself, not False. Wrapping it in bool gives False. After the append, the top equals a, so the whole expression is True. The output is: an empty list. Then False. Then True. Gotcha: the and guard returns the empty list, not False, when the stack is empty. Daily Temperatures and Asteroid Collision use this guard.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-04": {
+   "narration": "Match brackets with a dict. Here s is the string open paren, open brace, open bracket, close bracket, close brace, close paren. Pairs maps each closer to its opener. For each ch, if ch is a closer, we fail when the stack is empty or the popped item is not the matching opener. Otherwise we push ch. The for else prints not stack. Pause and predict the output. Trace it. Three openers are pushed. Then each closer pops its exact opener, so every match succeeds. The stack ends empty. The output is True. Gotcha: key the dict by the closing bracket, so a closer looks up the opener it must match. Valid Parentheses is this loop.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-05": {
+   "narration": "Leftover openers mean invalid. Here s is open paren, open paren, close paren. For each ch, an open paren is pushed. Otherwise, if the stack is not empty, we pop. We print the stack, and whether its length is zero. Pause and predict the output. Trace it. The first two openers are pushed. The closer pops one. The loop ends, but one open paren is still left in the stack. The output is: a list holding one open paren, then False. Gotcha: surviving the loop is not enough. Unclosed openers stay in the stack, so test that it is empty. Minimum Add to Make Parentheses Valid builds on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-06": {
+   "narration": "Simplify path with a stack. Here parts is the path a, dot, b, dot dot, dot dot, c, split on slash. For each p, dot dot pops only if the stack is not empty. Otherwise we skip empty strings and single dots, and push the rest. We print parts, then slash joined with the stack. Pause and predict the output. Trace it. Split leaves empty strings at both ends. A and b are pushed, the two dot dots pop them, and c is pushed. The output is: the list empty, a, dot, b, dot dot, dot dot, c, empty. Then slash c. Gotcha: split yields empty strings and dots to ignore, and dot dot at the root must not pop an empty list.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-07": {
+   "narration": "Stack of tuples. Here s is a, b, b, b, a, a, c, and k is three. For each ch, if the top tuple has the same letter, we replace it with a tuple whose count is one higher. Otherwise we push ch with count one. When the top count reaches k, we pop it. Pause and predict the output. Trace it. B reaches three and pops. Then the two a letters merge with the first a, reach three, and pop. Only c is left. The output is c. Gotcha: tuples are immutable, so bump a count by assigning a new tuple to stack at minus one. Remove All Adjacent Duplicates II uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-08": {
+   "narration": "Min stack with pairs. Here stack is empty. For each x in five, three, seven, two, m is the smaller of x and the minimum stored on top, or x itself when the stack is empty. We push x with m. Then we print the top. We pop, and print the minimum stored on the new top. Pause and predict the output. Trace it. The stored minimums run five, three, three, two. The top pair is two and two. After the pop, the top is seven with minimum three. The output is: two, two. Then three. Gotcha: push the value with the minimum so far, and popping the pair restores the previous minimum for free. Min Stack is exactly this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-09": {
+   "narration": "RPN, pop b first, then a. Here tokens are ten, two, eight, star, plus, three, minus. For each token that is an operator, we pop b, then pop a. Then we push a plus b, or a minus b, or a times b. Any other token is pushed as an integer. We print the stack. Pause and predict the output. Trace it. Ten, two, eight are pushed. Star makes two times eight, sixteen. Plus makes ten plus sixteen, twenty six. Three is pushed. Minus makes twenty six minus three, twenty three. The output is a list holding twenty three. Gotcha: the first pop is the right operand, so for a minus b you pop b first, then a. Evaluate Reverse Polish Notation uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-10": {
+   "narration": "RPN division. Here a is minus seven and b is two. We print a floor divided by b, and int of a divided by b. Then the same for seven and two. Then minus seven mod two, and seven mod minus two. Pause and predict the output. Trace it. Floor division rounds toward minus infinity, so minus seven over two is minus four. Int truncates toward zero, giving minus three. For positives they agree on three. Mod takes the divisor's sign, so one, then minus one. The output is: minus four, minus three. Then three, three. Then one, minus one. Gotcha: floor division rounds down, but RPN wants truncation toward zero, so use int of a divided by b.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-11": {
+   "narration": "Next greater element. Here nums is four, five, two, ten, eight. Res is minus one for each item. Stack holds indices. For each index i and value x, while the item at the stack top is less than x, we pop it and set its answer to x. Then we push i. We print res and stack. Pause and predict the output. Trace it. Five beats four. Ten beats two and five. Eight is smaller than ten, so nothing pops. The output is: the list five, ten, ten, minus one, minus one. Then the list three, four. Gotcha: an index left on the stack never found a greater value, so pre-fill answers with minus one.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-12": {
+   "narration": "Monotonic stack stores indices. Here temps is seventy three, seventy four, seventy five, seventy one, sixty nine, seventy two, seventy six, seventy three. Ans is zero for each day. For each index i and temperature t, while the temperature at the stack top is less than t, we pop j and set ans at j to i minus j. Then we push i. Pause and predict the output. Trace it. Each pop measures the wait to the first warmer day. Day six clears back to day two. The last two days never find a warmer one. The output is the list one, one, four, two, one, one, zero, zero. Gotcha: push indices, not values. The distance is i minus j. Daily Temperatures is this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-13": {
+   "narration": "Increasing stack and sentinel. Here heights is two, one, five, six, two, three. Best is zero. We loop over heights plus a final zero. While the height at the stack top is greater than h, we pop it. Width is i, minus the new top or minus one if empty, minus one. Best keeps the largest height times width. Then we push i. Pause and predict the output. Trace it. When two arrives, six pops with width one, then five pops with width two, giving area ten. Nothing later beats it. The output is ten. Gotcha: pop first, then read stack at minus one for the left edge, and append a zero height to flush the stack.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-14": {
+   "narration": "While else in asteroid collision. Here stack is empty. For each a in five, ten, minus fifteen, a while loop runs while a is negative and the top is positive. If the top is smaller than minus a, we pop and continue. If equal, we pop and break. Otherwise we break. The else block appends a. Pause and predict the output. Trace it. Five and ten are pushed. Minus fifteen destroys ten, then five. The stack is empty, the loop ends with no break, and the else pushes it. The output is a list holding minus fifteen. Gotcha: the else block runs only when the loop ended without break, so it decides whether to push.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "stack-15": {
+   "narration": "Skeleton, stack as undo. Here s is a, b, b, a, c, a. For each ch, if the stack top equals ch we pop, otherwise we push ch. Then we print the stack joined into a string. Pause and predict the output. Trace it. A and b are pushed. The second b cancels the first b. Then the next a cancels the first a. Then c and a are pushed. The stack holds c and a. The output is c a, the two letters together. Gotcha: push each character unless it cancels the top, and whatever remains in the stack is the answer. Remove All Adjacent Duplicates and Backspace String Compare use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "stack-01",
+    "stack-02",
+    "stack-03",
+    "stack-04",
+    "stack-05",
+    "stack-06",
+    "stack-07",
+    "stack-08",
+    "stack-09",
+    "stack-10",
+    "stack-11",
+    "stack-12",
+    "stack-13",
+    "stack-14",
+    "stack-15"
+   ],
+   "title": "Stacks and monotonic stacks",
+   "subtitle": "stack basics \u00b7 bracket matching \u00b7 RPN \u00b7 monotonic stacks",
+   "items": [
+    "List as a stack",
+    "pop from an empty list",
+    "Guard the peek",
+    "Match brackets with a dict",
+    "Leftover openers mean invalid",
+    "Simplify path with a stack",
+    "Stack of tuples",
+    "Min stack with pairs",
+    "RPN: pop b first, then a",
+    "RPN division: int(a / b)",
+    "Next greater element",
+    "Monotonic stack of indices",
+    "Increasing stack and sentinel",
+    "while-else in asteroid collision",
+    "Skeleton: stack as undo"
+   ],
+   "map": "This is Python Drill for DSA, episode eleven. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section six, Stack. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section six, Stack. Fifteen drills on three ideas. First, the list as a stack: push, pop, peek, and guarding an empty stack. Second, matching and evaluating: brackets, simplified paths, tuples, min stacks and reverse Polish notation. Third, monotonic stacks that store indices, with sentinels, while else, and stacks that undo. Let's begin.",
+   "recap": "Let's recap the traps. One: pop and stack at minus one raise on an empty list, so check truthiness first. Two: the and guard returns the empty list, not False, when the stack is empty. Three: unclosed openers stay in the stack, so test that it is empty. Four: split on slash gives empty strings and dots, and dot dot at the root must not pop. Five: push the value with the minimum so far, and pop restores the old minimum. Six: in reverse Polish notation the first pop is the right operand. Seven: floor division rounds down, so use int of a divided by b for truncation. Eight: push indices, not values, on a monotonic stack. Nine: pop first, then read the top for the left edge, and append a zero to flush. Next time, Queue begins section seven. Until then, practise all fifteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "stack-02",
+    "stack-03",
+    "stack-05",
+    "stack-06",
+    "stack-08",
+    "stack-09",
+    "stack-10",
+    "stack-12",
+    "stack-13"
+   ],
+   "summary": "Stack of Python Drill for DSA: 15 drills on the list as a stack, empty-stack guards, bracket matching with a dict, simplify path, stacks of tuples, min stack pairs, reverse Polish notation and its division trap, next greater element, monotonic stacks of indices, the sentinel trick, while else and the stack as undo. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 11 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

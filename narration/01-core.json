@@ -1,0 +1,559 @@
+{
+ "section": "01-core",
+ "drills": {
+  "core-50": {
+   "narration": "Sorted versus sort. Here a is three, one, two. B is sorted of a. Then r is a dot sort. We print a and b, then a and r. Last, we sort the string c, a, b, and sort three, one, two in reverse. Pause and predict the output. Trace it. Sorted builds a new list and leaves a alone. Dot sort reorders a in place and returns nothing, so r is None. The output is: three, one, two, and one, two, three. Then one, two, three, and None. Then a, b, c, and three, two, one. Gotcha: dot sort returns None, so a equals a dot sort wipes your list. Merge Intervals relies on sorting.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-51": {
+   "narration": "Min and max with a key. Here words is pear, fig, banana. We print max of words by length, min of words by length, then plain max of words. Last, max of one, seven, three. Pause and predict the output. Trace it. By length, banana is longest and fig is shortest. Without a key, words compare alphabetically, so pear is largest. The output is banana, fig, pear, seven. Gotcha: the key changes what is compared, but you still get back the original item, not the key. Top K Frequent uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-52": {
+   "narration": "Min and max with a default. Here we print max of an empty list with default zero, then min of an empty list with default None. Next, in a try, max of an empty list prints ValueError when it fails. Last, max of two, nine, four, with default zero. Pause and predict the output. Trace it. An empty input falls back to the default. With no default, an empty max raises. A non empty list ignores the default. The output is zero, None, ValueError, nine. Gotcha: max of an empty list raises ValueError, so pass default for a fallback. Maximum Subarray needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-53": {
+   "narration": "Any and all. Here we print any of zero, three, and all of one, zero. Then all of an empty list, and any of an empty list. Then all positive in one, two, three. Last, any digit in the string a, b, three. Pause and predict the output. Trace it. Any needs one truthy item. All needs every item truthy. Empty lists have nothing to disprove or prove. The output is: True, False. Then True, False. Then True. Then True. Gotcha: all of empty is True, and any of empty is False. Valid Sudoku checks use these.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-54": {
+   "narration": "Sum with a start value. Here we print sum of one, two, three, and sum of one, two with start ten. Then sum of the lists one, and two, three, with start an empty list. Then sum of the booleans, x over one, for one, two, three. Last, sum of an empty list. Pause and predict the output. Trace it. Ten plus one plus two is thirteen. Lists join, and True counts as one. The output is: six, thirteen. Then one, two, three. Then two. Then zero. Gotcha: sum of lists is slow concatenation, and True counts as one, so sums can count.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-55": {
+   "narration": "List comprehension. Here nums is one, two, three, four. We print each x squared. Then the x values that are even. Then each letter of the string a, b, c, uppercased. Pause and predict the output. Trace it. The first builds squares. The second keeps only even numbers. The third uppercases each letter. The output is: the list one, four, nine, sixteen. Then the list two, four. Then the list A, B, C. Gotcha: a trailing if only filters items out. It cannot choose between two values. Subsets and Group Anagrams use comprehensions everywhere.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-56": {
+   "narration": "If else inside a comprehension. Here nums is one, two, three, four. First, keep x if x is over two. Then x if x is over two, else zero. Then odd if x is odd, else even. Pause and predict the output. Trace it. A trailing if drops items, so only three and four survive. An if else before the for keeps every item and picks a value. The output is: three, four. Then zero, zero, three, four. Then odd, even, odd, even. Gotcha: a trailing if filters, but an if else that picks a value goes before the for. Sort Colors needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-57": {
+   "narration": "Set, dict and generator expressions. Here words is a, bb, cc. We print a set of the lengths, then a dict from each word to its length. Then g is a generator of the lengths. We print sum of g twice, then the type name of g. Pause and predict the output. Trace it. The set keeps unique lengths. The generator is lazy, so the first sum uses it up and the second finds it empty. The output is: the set one, two. Then the dict a one, bb two, cc two. Then five, zero. Then generator. Gotcha: curly braces make a set or dict, and parentheses make a lazy generator, not a tuple.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-58": {
+   "narration": "Nested comprehension order. Here grid is one, two, and three, four. First, flatten it with x for row in grid, for x in row. Then double each x, keeping the rows. Then pairs of a, b for a in the string a, b, and b in one, two. Pause and predict the output. Trace it. For clauses read like nested loops, outer first. The output is: one, two, three, four. Then the rows two, four and six, eight. Then a one, a two, b one, b two, as pairs. Gotcha: multiple for clauses read in the same order as nested for statements. Rotate Image uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-59": {
+   "narration": "A two D grid. Here rows is two and cols is three. Bad is a row of zeros times cols, all times rows. We set the first cell to one and print bad. Good is a comprehension that builds a new row each time. We do the same and print good. Pause and predict the output. Trace it. Bad repeats one row object, so both rows are the same list. Good has separate rows. The output is: one, zero, zero, twice. Then one, zero, zero, and zero, zero, zero. Gotcha: build grids with a comprehension, because the star form repeats one row. Number of Islands needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-60": {
+   "narration": "Functions are values. Here add returns a plus b. The dict ops maps plus to add and star to a lambda that multiplies. We print ops plus of two, three, and ops star of two, three. Then f is add, and we print f of one, one, and its name. Last, sort three, one, two with key minus x. Pause and predict the output. Trace it. F is just another name for add. A negative key sorts largest first. The output is: five, six. Then two, add. Then three, two, one. Gotcha: a function name is just a variable holding a function, so you can store and pass it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-61": {
+   "narration": "Implicit return is None. Here hello prints hi and has no return. X is hello called, and we print x. Then lst is the list one. Y is lst dot append two. We print y and lst. Pause and predict the output. Trace it. Calling hello prints hi, and gives back None. Append changes the list in place and also returns None. The output is: hi. Then None. Then None, and the list one, two. Gotcha: a function with no return gives back None, so x equals lst dot append sets x to None. Merge Sorted Array depends on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-62": {
+   "narration": "Returning several values. Here lo hi returns min of nums, and max of nums. R is lo hi of four, one, nine. We print r and its type name. Then lo and hi are unpacked from the same call, and we print them. Pause and predict the output. Trace it. A return with a comma builds one tuple. Min is one, max is nine. The second call unpacks that tuple into two names. The output is: the tuple one, nine, and tuple. Then one, nine. Gotcha: return a, b returns one tuple, and the caller unpacks it into names. Best Time to Buy and Sell Stock uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-63": {
+   "narration": "Star args in calls. Here nums is one, two, three. We print star nums. Then max of star nums, and min of nums. Then area returns w times h. We print area of star the list two, three, and area of double star the dict, w four, h five. Pause and predict the output. Trace it. Star spreads a list into separate arguments. Double star spreads a dict into keywords. The output is: one, two, three. Then three, one. Then six, twenty. Gotcha: star spreads a list into positional arguments, and double star spreads a dict into keywords. Rotate Image uses zip star.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-64": {
+   "narration": "The mutable default argument trap. Here bad takes x and acc, defaulting to an empty list. It appends x and returns acc. Good defaults acc to None, and builds a fresh list when it is None. We print bad of one and bad of two, then good of one and good of two. Pause and predict the output. Trace it. Bad's default list is built once, so both calls share it. Good starts fresh each call. The output is: the list one, two, twice. Then the list one, and the list two. Gotcha: a default value is built once, so a default empty list is shared by every call.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-65": {
+   "narration": "Assigning makes a local variable. Here count is zero. The function bump does count plus equals one. In a try, we call bump, and print UnboundLocalError if it fails. Then we print count. Pause and predict the output. Trace it. Because bump assigns to count, Python treats count as local for the whole function. Plus equals reads it before it has a value, so it raises. The global count never changed. The output is: UnboundLocalError. Then zero. Gotcha: assigning to a name anywhere in a function makes it local for the whole function, so reading it first fails. DFS counters trip on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-66": {
+   "narration": "Global declares a module variable. Here total is zero and seen is an empty list. Bump declares global total, adds one to total, and appends total to seen. We call bump twice, then print total and seen. Pause and predict the output. Trace it. The global line lets bump rebind the module level total. So it becomes one, then two, and seen collects both. Seen needed no declaration, since append only mutates it. The output is: two, and the list one, two. Gotcha: global lets a function rebind a module variable, while mutating a global list needs no declaration.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-67": {
+   "narration": "Nonlocal for nested functions. Here outer sets best to zero. Inside, visit takes v, declares nonlocal best, and sets best to the max of best and v. A loop calls visit on three, nine, four. Outer returns best, and we print it. Pause and predict the output. Trace it. Nonlocal lets visit rebind best in the enclosing function. Three beats zero, nine beats three, and four loses to nine. The output is: nine. Gotcha: nonlocal lets an inner function rebind a variable of the enclosing function. It is the usual trick for DFS counters. Diameter of Binary Tree uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-68": {
+   "narration": "Closures keep variables, not values. Here fs is a list of lambdas that return i, one for each i in range three. We call each one and print the results. Then gs is the same, but each lambda takes i equals i as a default. We print those too. Pause and predict the output. Trace it. A closure looks up i when it runs. By then the loop is done and i is two. The default captures the value at creation. The output is: two, two, two. Then zero, one, two. Gotcha: a closure looks the variable up when it runs, so loop lambdas all see the final value.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-69": {
+   "narration": "Lambda and sort keys. Here pts is the pairs two one, one five, one two. First, sort by the second item. Then sort by the first item, then the negated second item. Last, sort the strings bb, a, cc by length. Pause and predict the output. Trace it. The first key orders by second item. The second key sorts by first item, then second item descending. The words sort by length. The output is: two one, one two, one five. Then one five, one two, two one. Then a, bb, cc. Gotcha: a lambda is a one expression function, and a tuple key breaks ties. Merge Intervals uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-70": {
+   "narration": "Print with sep and end. Here we print a, b, c. Then a, b, c with sep equals a dash. Then x with end empty, and y. Last, star one, two, three, with sep equals comma and a space. Pause and predict the output. Trace it. By default sep is a space and end is a newline. An empty end removes the newline, so x and y share a line. The output is: a b c. Then a dash b dash c. Then x y, joined as xy. Then one, two, three, with commas. Gotcha: print adds a space between items and a newline at the end, and you can override both.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-71": {
+   "narration": "F string basics. Here x is three point one four one five nine, and name is ann. First, print name and x with point two f. Then name right aligned in five, left aligned in five, and seven padded to three digits. Then x with equals and point one f. Last, one plus two, and name with the r conversion. Pause and predict the output. Trace it. The format after the colon controls rounding and padding. The output is: ann has three point one four. Then ann padded right, ann padded left, zero zero seven. Then x equals three point one. Then three, and quoted ann. Gotcha: a colon adds formats, and equals prints the name too.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "core-72": {
+   "narration": "The recursion depth limit. Here we set the recursion limit to two hundred and print it. Then down returns down of n plus one, with no stopping case. In a try, we call down of zero, and print RecursionError if it fails. Pause and predict the output. Trace it. The limit prints first. Down keeps calling itself, adding a frame each time. At about two hundred frames, Python raises RecursionError. The output is: two hundred. Then RecursionError. Gotcha: recursion depth is capped near one thousand, then RecursionError, so very deep DFS needs a loop. Flood Fill hits this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "core-50",
+    "core-51",
+    "core-52",
+    "core-53",
+    "core-54",
+    "core-55",
+    "core-56",
+    "core-57",
+    "core-58",
+    "core-59",
+    "core-60",
+    "core-61",
+    "core-62",
+    "core-63",
+    "core-64",
+    "core-65",
+    "core-66",
+    "core-67",
+    "core-68",
+    "core-69",
+    "core-70",
+    "core-71",
+    "core-72"
+   ],
+   "title": "Builtins, comprehensions, closures",
+   "subtitle": "builtins · comprehensions · functions",
+   "items": [
+    "sorted vs .sort",
+    "min and max with key",
+    "min and max default",
+    "any and all",
+    "sum with start and booleans",
+    "List comprehension",
+    "if/else in a comprehension",
+    "Set, dict, generator expressions",
+    "Nested comprehension order",
+    "2D grid with a comprehension",
+    "Functions are values",
+    "Implicit return is None",
+    "Returning several values",
+    "Star args in calls",
+    "Mutable default argument trap",
+    "Assigning makes a local",
+    "global declares a module variable",
+    "nonlocal in nested functions",
+    "Closures keep variables",
+    "lambda and sort keys",
+    "print: sep and end",
+    "f-string basics",
+    "Recursion depth limit"
+   ],
+   "map": "This is Python Drill for DSA, episode three. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section one, Core. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section one, Core three. Twenty three drills on three ideas. First, builtins: sorted and sort, min and max, any, all and sum. Second, comprehensions: filters, if else, sets, dicts, generators, nested loops and grids. Third, functions: default arguments, scope with global and nonlocal, closures, lambdas, print, f strings and recursion limits. Let's begin.",
+   "recap": "Let's recap the traps. One: dot sort returns None, so never assign its result. Two: max of an empty list raises, so pass default. Three: sum with a list start concatenates, and True counts as one. Four: a trailing if filters, but an if else that picks a value goes before the for. Five: multiplying a list of rows repeats one row, so build grids with a comprehension. Six: a default empty list is built once and shared by every call. Seven: assigning to a name makes it local for the whole function. Eight: a closure looks up its variable when it runs, so use a default argument to capture it. Nine: recursion stops near one thousand frames, so deep DFS needs a loop. Next time, Strings part one begins section two. Until then, practise all twenty three of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "core-50",
+    "core-52",
+    "core-54",
+    "core-56",
+    "core-59",
+    "core-64",
+    "core-65",
+    "core-68",
+    "core-72"
+   ],
+   "summary": "Core III of Python Drill for DSA: 23 drills on builtins like sorted, min, max, any, all and sum, list, set, dict and generator comprehensions, nested comprehensions and 2D grids, then functions, default argument traps, global and nonlocal, closures, lambdas, print, f-strings and the recursion limit. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 3 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

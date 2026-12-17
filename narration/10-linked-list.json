@@ -1,0 +1,422 @@
+{
+ "section": "10-linked-list",
+ "drills": {
+  "ll-01": {
+   "narration": "A ListNode class. Here a ListNode stores val, default zero, and next, default None. We make a with value one, and b with value two. Then a dot next is set to b. We print a dot val, a dot next dot val, and b dot next. Pause and predict the output. Trace it. Node a points to b, so a dot next dot val is two. Node b was never linked, so its next is still None. The output is one, two, None. Gotcha: next is just an attribute holding another node or None. The last node's next is None. Every linked list problem starts here.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-02": {
+   "narration": "Build a list backwards. Here head starts as None. We loop over reversed of one, two, three. Each time, head becomes a new ListNode of v, with head as its next. Then we print head dot val, head dot next dot val, and head dot next dot next dot val. Pause and predict the output. Trace it. The loop sees three first, then two, then one. Each new node points at the old head, so one ends up in front. The output is one, two, three. Gotcha: building from the back needs no tail pointer, but you must loop over reversed values. Reverse Linked List tests start like this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-03": {
+   "narration": "Walk and print a list. Here head is one, two, three. Cur starts at head, and vals is empty. While cur holds a node, we append cur dot val, then set cur to cur dot next. Finally we join the values with an arrow and print. Pause and predict the output. Trace it. Cur visits one, two, three, then becomes None, and the loop stops. The output is one arrow two arrow three. Gotcha: loop with while cur, and always advance cur to cur dot next, or the loop never ends. Palindrome Linked List uses this walk.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-04": {
+   "narration": "Dummy node to build forward. Here dummy and tail are one empty ListNode. For v in one, two, three, tail dot next becomes a new node, and tail moves onto it. Head is dummy dot next. We print head dot val and dummy dot val. Pause and predict the output. Trace it. The dummy never changes, so its value stays zero. Tail walks forward linking nodes. Dummy dot next points at node one. The output is one, zero. Gotcha: append at tail, and return dummy dot next, not dummy. Merge Two Sorted Lists uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-05": {
+   "narration": "Why a dummy node helps. Here head is one, two, three. Dummy is a new node of zero, pointing at head. Prev is dummy. Then prev dot next becomes prev dot next dot next. We print dummy dot next dot val. Pause and predict the output. Trace it. Prev is the dummy, so its next was node one. We skip it by pointing to node two. We just deleted the head, with the same line as for any middle node. The output is two. Gotcha: a dummy before the head lets you delete the head with the same code as any other node. Remove Linked List Elements relies on it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-06": {
+   "narration": "None checks. Here last is a single node, value one. We print last dot next. In a try, we print last dot next dot val, and on AttributeError we print the word and the message. Last, we print bool of last and last dot next. Pause and predict the output. Trace it. Last dot next is None. Asking None for val raises. Last is truthy, but its next is None, so the and gives None, and bool is False. The output is None. Then AttributeError, NoneType object has no attribute val. Then False. Gotcha: check cur before cur dot next, or you hit AttributeError on None. Middle of the Linked List needs it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-07": {
+   "narration": "Reverse a list iteratively. Here head is one, two, three. Prev is None, and cur is head. While cur, one line does it all: cur dot next, prev, and cur become prev, cur, and cur dot next. Then we print three values from prev. Pause and predict the output. Trace it. Each step points cur back at prev, then moves prev up to cur, and cur on to the saved next. After three steps, prev is the old tail, three. The output is three, two, one. Gotcha: three names move together. Save next, point cur back at prev, then step both forward. Reverse Linked List uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-08": {
+   "narration": "Assignment order, the right way. Here the list is one, two, three. Prev is None, cur is a. One line: cur dot next, prev, cur become prev, cur, cur dot next. We print prev dot val, cur dot val, prev dot next, and cur dot next dot val. Pause and predict the output. Trace it. The right side is evaluated first: None, node one, node two. Then targets are assigned left to right. Node one's next becomes None, prev becomes one, cur becomes two. The output is one, two, None, three. Gotcha: the right side is fully evaluated first. Reverse Nodes in K Group depends on it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-09": {
+   "narration": "Assignment order, the wrong way. Same list, one, two, three. Prev is None, cur is a. Here is the new line: prev, cur, cur dot next become cur, cur dot next, prev. We print prev dot val, cur dot val, prev dot next dot val, and cur dot next. Pause and predict the output. Trace it. The right side holds node one, node two, None. Prev becomes one, cur becomes two. Then cur dot next uses the new cur, so node two's next becomes None. Node one still points at two. The output is one, two, two, None. Gotcha: assigning cur before cur dot next cuts the wrong link. A classic bug.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-10": {
+   "narration": "Fast and slow pointers, middle. Here we build a list backwards from four, three, two, one, so it reads one, two, three, four. Slow and fast both start at head. While fast and fast dot next, slow moves one step and fast moves two. We print slow dot val. Pause and predict the output. Trace it. After one round, slow is two and fast is three. After the second, slow is three and fast is None, so the loop stops. The output is three. Gotcha: fast moves two steps, and on an even length slow stops at the second middle node. Sort List uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-11": {
+   "narration": "Cycle detection. Here c is node three. Head is one, two, then c, and c dot next points back to head. Slow and fast start at head. While fast and fast dot next, slow takes one step and fast takes two. If slow is fast, we break. We print slow is fast. Pause and predict the output. Trace it. Slow goes to two, fast to three. Then slow goes to three, fast to two. Then both land on one. They meet. The output is True. Gotcha: a cycle means fast catches slow. With no cycle, fast reaches None.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-12": {
+   "narration": "Is versus double equals for nodes. Here a and b are two separate nodes, both with value one. We print a double equals b, a is b, and a dot val double equals b dot val. Then c is a. We print c is a, and a dot next is None. Pause and predict the output. Trace it. With no dunder eq, double equals falls back to identity. A and b are different objects, so both are False. Their values match, so that is True. C is a, and a has no next. The output is False, False, True. Then True, True. Gotcha: two nodes with the same value are not equal.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-13": {
+   "narration": "Remove nth from the end. Here the list is one, two, three, four, five. A dummy points at head. Slow and fast start at dummy. Fast moves two steps. Then while fast dot next, both move one step. Then slow dot next skips its next node. We collect and print the values. Pause and predict the output. Trace it. Fast starts at node two. It reaches node five when slow is at node three. Slow dot next is four, which is skipped. The output is the list one, two, three, five. Gotcha: move fast n steps ahead, then move both. Slow ends just before the target.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-14": {
+   "narration": "Merge two sorted lists. Here a is one then four, and b is two then three. Dummy and tail start as one empty node. While both exist, we attach the smaller node to tail and step that list, then move tail. After the loop, tail dot next is a or b. We print the values. Pause and predict the output. Trace it. One beats two, two beats four, three beats four. Now b is empty, so node four is attached. The output is the list one, two, three, four. Gotcha: attach the smaller node, then attach the leftover with tail dot next equals a or b.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-15": {
+   "narration": "Add two numbers with carry. Here a is nine then nine, and b is just one. We loop while a or b or carry remains. Total is each digit, or zero if that list ended, plus carry. Divmod of total and ten gives carry and digit. We append the digit and step both lists. We print the values. Pause and predict the output. Trace it. Nine plus one is ten, so digit zero, carry one. Then nine plus carry is ten again. Then only carry remains, so a last node holds one. The output is the list zero, zero, one. Gotcha: use divmod, and loop while a list or carry remains.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-16": {
+   "narration": "Copy with a dict. Here a and b are Nodes with values one and two. A's next and random both point to b. B's random points to a. The dict old to new maps each node to a fresh copy. For each node, the copy's next comes from get, and its random from the dict. We print copy dot val, copy dot next dot val, whether copy dot random is copy dot next, and copy is a. Pause and predict the output. Trace it. The copy has value one, its next is the copy of b, and its random is that same copy. The output is one, two, True, False. Gotcha: nodes hash by identity, so a dict maps old to new.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "ll-17": {
+   "narration": "Doubly linked list with sentinels. Here head and tail are two empty Nodes, linked to each other. We insert a node with key seven just before tail, wiring both directions. We print head dot next dot key, and tail dot prev dot key. Then we unlink n by joining its prev and next. We print whether head dot next is tail. Pause and predict the output. Trace it. After insert, both sentinels touch node seven, so both print seven. After removal, head and tail point at each other. The output is seven, seven. Then True. Gotcha: sentinel head and tail mean insert and remove never need None checks. LRU Cache uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "ll-01",
+    "ll-02",
+    "ll-03",
+    "ll-04",
+    "ll-05",
+    "ll-06",
+    "ll-07",
+    "ll-08",
+    "ll-09",
+    "ll-10",
+    "ll-11",
+    "ll-12",
+    "ll-13",
+    "ll-14",
+    "ll-15",
+    "ll-16",
+    "ll-17"
+   ],
+   "title": "Linked lists, pointers and sentinels",
+   "subtitle": "pointers \u00b7 dummy nodes \u00b7 fast and slow",
+   "items": [
+    "A ListNode class",
+    "Build a list backwards",
+    "Walk and print a list",
+    "Dummy node to build forward",
+    "Why a dummy node helps",
+    "None checks on cur and next",
+    "Reverse a list iteratively",
+    "Assignment order, right way",
+    "Assignment order, wrong way",
+    "Fast and slow, the middle",
+    "Cycle detection",
+    "is versus double equals",
+    "Remove nth from end",
+    "Merge two sorted lists",
+    "Add two numbers with carry",
+    "Copy with a node dict",
+    "Doubly linked list, sentinels"
+   ],
+   "map": "This is Python Drill for DSA, episode fifteen. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section ten, Linked List. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section ten, Linked List. Seventeen drills on three ideas. First, the basics: the ListNode class, building and walking a list, and the dummy node. Second, pointer moves: None checks, reversing, assignment order, fast and slow pointers, cycles and node identity. Third, classic patterns: remove nth from the end, merging, adding with carry, copying with a dict, and doubly linked lists with sentinels. Let's begin.",
+   "recap": "Let's recap the traps. One: always advance cur, or the walk never ends. Two: return dummy dot next, not dummy. Three: check cur before cur dot next, or None raises. Four: reversing moves three names together, so save next first. Five: assigning cur before cur dot next cuts the wrong link. Six: on an even length, slow stops at the second middle. Seven: double equals on nodes is identity, so equal values are not equal nodes. Eight: move fast n steps ahead, then move both. Nine: loop while a list or a carry remains. Ten: sentinels remove the None checks. Next time, Trees begins section eleven. Until then, practise all seventeen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "ll-03",
+    "ll-04",
+    "ll-06",
+    "ll-07",
+    "ll-09",
+    "ll-10",
+    "ll-12",
+    "ll-13",
+    "ll-15",
+    "ll-17"
+   ],
+   "summary": "Linked List of Python Drill for DSA: 17 drills on the ListNode class, building and walking lists, dummy nodes, None checks, reversing with multiple assignment, fast and slow pointers, cycle detection, node identity, removing the nth node from the end, merging, adding with carry, copying with a dict and doubly linked lists with sentinels. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 15 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "section": "07-queue",
+ "drills": {
+  "queue-01": {
+   "narration": "Deque as a first in, first out queue. Here we import deque and make an empty q. We append one, two, then three. Then we print q dot popleft, and q. Pause and predict the output. Trace it. Append adds on the right, so q holds one, two, three. Popleft removes from the left and returns one. What remains is two, three. The output is one, then deque of the list two, three. Gotcha: append adds at the right end, popleft removes from the left end. First in, first out. BFS and Number of Recent Calls use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-02": {
+   "narration": "Both ends of a deque. Here q is a deque of two, three. We append left one, then append four. We print q. Then we print q dot pop, q dot popleft, and q. Pause and predict the output. Trace it. Append left puts one in front, and append puts four at the back, so q is one, two, three, four. Pop takes four from the right. Popleft takes one from the left. Two, three remain. The output is deque of one, two, three, four. Then four, one, and deque of two, three. Gotcha: append left and popleft work on the left, append and pop on the right, and all four are constant time.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-03": {
+   "narration": "List pop zero is slow. Here lst is the list one, two, three, and dq is a deque of one, two, three. We print lst dot pop of zero, and dq dot popleft. Then we print lst, and dq as a list. Pause and predict the output. Trace it. Both remove the front item, one. The list must shift every remaining item left to close the gap. The deque just moves its left end. Both now hold two, three. The output is one, one. Then the list two, three, and the list two, three. Gotcha: pop of zero works but shifts every item, so n pops cost n squared. Use popleft. Rotting Oranges needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-04": {
+   "narration": "Peek, length and truthiness. Here q is a deque of five, six, seven. We print q at zero, q at minus one, and the length of q. Then we clear q, and print bool of q, and its length. Pause and predict the output. Trace it. Index zero peeks at the front, which is five. Minus one peeks at the back, which is seven. The length is three. After clear, the deque is empty, so bool is False and the length is zero. The output is five, seven, three. Then False, zero. Gotcha: q at zero peeks at the front, and q at minus one at the back. An empty deque is falsy, so while q works.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-05": {
+   "narration": "Popleft on an empty deque. Here q is an empty deque. In a try, we call q dot popleft. Except an IndexError as e, we print IndexError and e. Pause and predict the output. Trace it. Nothing is in the deque, so popleft has nothing to remove. It raises IndexError, and the message says pop from an empty deque. The except block prints both. The output is: IndexError, pop from an empty deque. Gotcha: popleft on an empty deque raises IndexError. Guard it with if q, or while q. Number of Islands and Design Hit Counter both need that guard.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-06": {
+   "narration": "The maxlen keeps the last n. Here d is a deque with maxlen three. A loop appends each x in range of one, six. We print d, then list of d, and d dot maxlen. Pause and predict the output. Trace it. The deque fills with one, two, three. Appending four drops one from the left. Appending five drops two. So three, four, five remain. The output is deque of three, four, five, with maxlen three. Then the list three, four, five, and three. Gotcha: with maxlen set, appending to a full deque silently drops the item at the opposite end. Moving Average from Data Stream uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-07": {
+   "narration": "Rotate moves items around. Here d is a deque of one through five. We rotate by two and print the list. Then we rotate by minus one and print the list again. Pause and predict the output. Trace it. Rotating right by two wraps the last two items, four and five, to the front. That gives four, five, one, two, three. Then rotating by minus one moves the front item, four, to the back. The output is: four, five, one, two, three. Then five, one, two, three, four. Gotcha: rotate n shifts right by n, so the last items wrap to the front. A negative n shifts left. Rotate Array and the Josephus problem use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-08": {
+   "narration": "Extend left reverses the input. Here d is a deque holding four. We extend with five, six. Then we extend left with one, two, three. We print the list. Pause and predict the output. Trace it. Extend adds five and six on the right, giving four, five, six. Extend left adds one first, then two in front of it, then three in front of that. So the new items end up reversed. The output is three, two, one, four, five, six. Gotcha: extend left adds items one by one to the left, so the new items end up reversed. Design Browser History is one place it shows up.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-09": {
+   "narration": "Deques cannot be sliced. Here q is a deque of one, two, three, four. In a try, we print q sliced from one to three. Except TypeError as e, we print TypeError and e. Then we print list of q sliced one to three, and list of islice of q, one, three. Pause and predict the output. Trace it. Slicing a deque is not supported, so it raises TypeError, with the message sequence index must be integer, not slice. The list copy slices fine. So does islice. Both give two, three. The output is: TypeError, sequence index must be integer, not slice. Then two, three, and two, three. Gotcha: slicing a deque raises TypeError. Convert with list first, or use islice.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-10": {
+   "narration": "Pop both ends: palindrome. Here q is a deque of the string racecar. Ok starts True. While the length of q is over one, if q dot popleft is not equal to q dot pop, ok becomes False. Finally we print ok and the list of q. Pause and predict the output. Trace it. Each round removes the first and last letters. R with r, a with a, c with c, all match. After three rounds only the middle letter e remains, and the loop stops. The output is True, and the list holding e. Gotcha: compare popleft with pop while at least two items remain, so the middle is never compared. Valid Palindrome is the classic.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-11": {
+   "narration": "BFS level by level. Here children maps one to two, three. Two to four, five. Three, four and five have none. The deque q holds one, and levels is empty. While q has items, we make an empty level. For each of len of q rounds, we popleft a node, add it to level, and extend q with its children. Then we add level to levels, and print levels. Pause and predict the output. Trace it. Level one is just one. Its children, two and three, form level two. Their children, four and five, form level three. The output is: one. Then two, three. Then four, five. Gotcha: freeze the level size with range of len q before popping. The loop range is evaluated once.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-12": {
+   "narration": "No appending while iterating. Here q is a deque of one, two. In a try, we loop x in q and append x plus ten. Except RuntimeError as e, we print RuntimeError and e. Then we print list of q. Pause and predict the output. Trace it. The first pass appends eleven while the loop is still walking the deque. On the next step Python notices the deque changed and raises RuntimeError. By then q is one, two, eleven. The output is: RuntimeError, deque mutated during iteration. Then one, two, eleven. Gotcha: adding to a deque inside a for loop raises RuntimeError. Use while q with popleft. Word Ladder is built this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-13": {
+   "narration": "Queue of node and depth tuples. Here graph maps one to two, three, and two and three both to four. The queue starts with the pair one, zero. Each pop unpacks node and d, and records dist of node as d. Each unseen neighbour is marked seen and queued with d plus one. We print dist. Pause and predict the output. Trace it. One is depth zero. Two and three are depth one. Four is reached first from two, at depth two. The output is the dict: one zero, two one, three one, four two. Gotcha: carry the depth inside the queue item and unpack it on pop. Open the Lock uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-14": {
+   "narration": "Mark visited when enqueuing. Here is the same graph. The queue holds one, seen holds one, and pushes starts at one. We pop a node, and for each neighbour not in seen, we add it to seen, append it, and add one to pushes. We print pushes and the sorted seen. Pause and predict the output. Trace it. One pushes two and three. Two pushes four. Three finds four already seen, so it skips it. In total there are four pushes, one per node. The output is four, then the list one, two, three, four. Gotcha: add to seen at the moment you append. Each node then enters the queue at most once. Clone Graph relies on it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-15": {
+   "narration": "Marking at dequeue duplicates work. Here is the same graph again. Seen starts empty, and pushes starts at one. We pop a node, skip it if seen, then add it to seen and append every neighbour, counting each push. We print pushes. Pause and predict the output. Trace it. One pushes two and three. Two pushes four. Three also pushes four, because four is not seen yet. So four sits in the queue twice. The first copy is processed, and the second is skipped. That makes five pushes. The output is five. Gotcha: marking when popped lets a node be queued many times first, which is wasteful on dense graphs.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-16": {
+   "narration": "Seed the queue with many starts. Here row is two, one, one, one, two. The queue starts with every index holding a two, so zero and four, at time zero. We pop i and t, then mark and queue each unseen in range neighbour j with t plus one. We print t. Pause and predict the output. Trace it. Both ends spread inward together. Indexes one and three get time one. Index two gets time two. The output is two. Gotcha: put every source in the queue at distance zero first. They then spread outward in lockstep. Walls and Gates uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "queue-17": {
+   "narration": "Monotonic deque: sliding max. Here nums is one, three, minus one, minus three, five, three, six, seven, and k is three. The deque q holds indexes. For each x, while the back value is at most x, we pop it. Then we append the current index. If the front index has expired, we pop it from the left. Once i reaches k minus one, we add the front value to out. We print out. Pause and predict the output. Trace it. Values stay decreasing from front to back, so the front is always the window maximum. The output is three, three, five, five, six, seven. Gotcha: keep indices with decreasing values. Pop smaller ones from the back, and expire the front by index.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "queue-01",
+    "queue-02",
+    "queue-03",
+    "queue-04",
+    "queue-05",
+    "queue-06",
+    "queue-07",
+    "queue-08",
+    "queue-09",
+    "queue-10",
+    "queue-11",
+    "queue-12",
+    "queue-13",
+    "queue-14",
+    "queue-15",
+    "queue-16",
+    "queue-17"
+   ],
+   "title": "Deque, BFS and monotonic deque",
+   "subtitle": "deque · BFS · monotonic deque",
+   "items": [
+    "deque as a FIFO queue",
+    "Both ends of a deque",
+    "list pop zero is slow",
+    "Peek, len and truthiness",
+    "popleft on an empty deque",
+    "maxlen keeps the last n",
+    "rotate moves items around",
+    "extendleft reverses the input",
+    "Deques cannot be sliced",
+    "Pop both ends: palindrome",
+    "BFS level by level",
+    "No appending while iterating",
+    "Queue of node and depth",
+    "Mark visited when enqueuing",
+    "Marking at dequeue duplicates",
+    "Seed the queue with many starts",
+    "Monotonic deque: sliding max"
+   ],
+   "map": "This is Python Drill for DSA, episode twelve. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section seven, Queue and BFS. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section seven, Queue and BFS. Seventeen drills on three ideas. First, deque mechanics: both ends, peeking, maxlen, rotate and extend left. Second, the traps: slow list pops, empty pops, slicing, and changing a deque while looping. Third, BFS patterns built on a queue: levels, depth tuples, when to mark visited, many starting points, and the monotonic deque. Let's begin.",
+   "recap": "Let's recap the traps. One: list pop of zero shifts every item, so use a deque and popleft. Two: popleft on an empty deque raises IndexError, so loop while q. Three: with maxlen, a full deque silently drops the item at the opposite end. Four: extend left adds one by one, so the new items end up reversed. Five: a deque cannot be sliced, so use list or islice. Six: freeze the level size before popping, because the loop range is evaluated once. Seven: never append to a deque inside a for loop over it. Eight: mark visited when you enqueue, not when you pop. Nine: in a monotonic deque, keep decreasing values and expire the front by index. Next time, Binary Search covers section eight, with the loop shapes and the off by one traps. Until then, practise all seventeen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "queue-03",
+    "queue-05",
+    "queue-06",
+    "queue-08",
+    "queue-09",
+    "queue-11",
+    "queue-12",
+    "queue-14",
+    "queue-17"
+   ],
+   "summary": "Queue and BFS of Python Drill for DSA: 17 drills on collections.deque, including both ends, maxlen, rotate and extendleft, the traps with list pop, empty popleft, slicing and mutation during iteration, then BFS patterns: level order, node and depth tuples, marking visited on enqueue, multi-source BFS and the monotonic deque for sliding window maximum. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 12 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

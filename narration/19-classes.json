@@ -1,0 +1,606 @@
+{
+ "section": "19-classes",
+ "drills": {
+  "cls-01": {
+   "narration": "A class and its instances. Here we define a class Dog with nothing inside, just pass. Then a is Dog called, and b is Dog called. We print a is b, then the type of a, dot dunder name. Pause and predict the output. Trace it. Each call to Dog builds a brand new object, so a and b are two different objects. The type of a is Dog, and its name is the string Dog. The output is False, then Dog. Gotcha: a class is a blueprint, and every call like Dog builds a separate new object from it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-02": {
+   "narration": "Self is the object. Here the class Counter has dunder init, which sets self dot n to zero. The method bump adds one to self dot n. We make c, call c dot bump, then call Counter dot bump with c passed in by hand. Finally we print c dot n. Pause and predict the output. Trace it. The constructor sets n to zero. The first bump makes it one. The second call is the same method, with c passed as self, so n becomes two. The output is two. Gotcha: object dot m is just Class dot m with the object passed in. Self is the object you called the method on.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-03": {
+   "narration": "Dunder init runs on construction. Here the class Box has dunder init with self and w. It prints the word init and w, then stores self dot w. We build b as Box of five, then print b dot w. Pause and predict the output. Trace it. Calling Box of five creates an empty object first. Then Python runs dunder init on it with w equal to five. That prints init five. Afterwards b dot w is five. The output is init five, then five. Gotcha: calling the class creates the object, then runs dunder init on it with your arguments. Dunder init returns nothing.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-04": {
+   "narration": "Instance attributes belong to one object. Here the class Node has dunder init, which stores val, and sets self dot next to None. We make a as Node one, and b as Node two. Then a dot next is set to b. We print a dot val, a dot next dot val, and b dot next. Pause and predict the output. Trace it. A holds one and points to b. B holds two and still points to nothing. So a dot next dot val follows the link to two. The output is one, two, None. Gotcha: attributes set on self belong to that object only. Two objects never share them.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-05": {
+   "narration": "Default arguments make nodes easy. Here the class List Node takes val with default zero, and next with default None. Both are stored on self. Then n is List Node of three, with a second List Node of four as its next. We print n dot val, n dot next dot val, and n dot next dot next. Pause and predict the output. Trace it. The inner node is built first, with val four and next left at None. The outer node stores three and that inner node. Following next twice reaches None. The output is three, four, None. Gotcha: defaults let callers skip arguments, but keep mutable defaults out of dunder init.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-06": {
+   "narration": "A class attribute is shared by all instances. Here the class Car sets wheels to four in its body. We make a and b, then print a dot wheels, b dot wheels, and Car dot wheels. Next we set Car dot wheels to six, and print a dot wheels and b dot wheels again. Pause and predict the output. Trace it. Neither object has its own wheels, so each lookup falls through to the class, and finds four. Changing the class value to six changes what every instance sees. The output is four, four, four. Then six, six. Gotcha: an attribute defined in the class body is shared by every instance and the class itself.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-07": {
+   "narration": "The shared mutable class attribute trap. Here the class Bad sets items to an empty list in its body. Its add method appends x to self dot items. We make a and b, then call a dot add of one. Then we print b dot items and Bad dot items. Pause and predict the output. Trace it. Only one list exists, owned by the class. Append mutates it, so b and the class both see it. The output is the list one, then the list one. Gotcha: a list defined in the class body is one list shared by every instance. Create it in dunder init.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-08": {
+   "narration": "Fix: build lists in dunder init. Here the class Good creates self dot items as an empty list inside dunder init. We make a and b. Then a dot items gets an append of one. We print a dot items, then b dot items. Pause and predict the output. Trace it. Each call to dunder init builds a fresh list on that object. So a owns one list and b owns another. Appending to a changes only a. The output is the list one, then an empty list. Gotcha: anything mutable that each object needs for itself must be created inside dunder init, on self.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-09": {
+   "narration": "Lookup order: instance first, then class. Here the class A sets x to one. We make a and print a dot x. Then we assign a dot x equal to ninety nine, and print a dot x and A dot x. Then we delete a dot x and print a dot x again. Pause and predict the output. Trace it. At first a has no x, so Python finds the class value, one. Assigning creates an instance attribute, which wins, while the class stays one. Deleting it uncovers the class value again. The output is one. Then ninety nine, one. Then one. Gotcha: reading looks in the instance first, then the class. Assigning to the object never changes the class attribute.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-10": {
+   "narration": "Plus equals on a class attribute shadows it. Here class C has count zero, and its dunder init does C dot count plus equals one. Class D also has count zero, but does self dot count plus equals one. We build two C objects and two D objects, then print C dot count and D dot count. Pause and predict the output. Trace it. C bumps the one shared counter, so it reaches two. In D, the sum is stored as a new instance attribute, so the class count never moves. The output is two, zero. Gotcha: self dot count plus equals one reads the class value, then creates an instance attribute. Use the class name instead.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-11": {
+   "narration": "Class method as an alternate constructor. Here Point has dunder init, which sets self dot x and self dot y. It also has a class method from str, taking cls and s. It splits s on a comma and returns cls of the two ints. We call it with three comma four, and print p dot x and p dot y. Pause and predict the output. Trace it. Cls is Point, so it builds a normal Point from three and four. The output is three, four. Gotcha: a class method receives the class as cls, so cls with arguments builds an instance, and subclasses get their own type.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-12": {
+   "narration": "Static method takes no self. Here the class Math has a static method add with a and b, which returns a plus b. We print Math dot add of two, three. Then we print Math called with nothing, dot add of two, three. Pause and predict the output. Trace it. The first call goes through the class. The second builds an instance and calls through it. Either way no object is passed in, so add simply sums two and three. The output is five, then five. Gotcha: a static method gets neither self nor cls. It is just a plain function that lives in the class namespace.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-13": {
+   "narration": "Instance, class and static methods. Here the class T has three methods. Inst returns the text self is a T. Cm is a class method, returning cls dot dunder name. Sm is a static method, returning the text no self. We make t, then print t dot inst, t dot cm, and t dot sm, each called. Pause and predict the output. Trace it. Inst receives the object. Cm receives the class T, so its name is T. Sm receives nothing. The output is self is a T, then T, then no self. Gotcha: self is the object, cls is the class, and a static method gets neither. Pick by what the method needs.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-14": {
+   "narration": "Methods are functions bound to objects. Here the class A has a method hi returning the text hi. We make a, and set m to a dot hi, without calling it. We print m called, then A dot hi called with a. Last, we check m dot dunder self is a, and m dot dunder func is A dot hi. Pause and predict the output. Trace it. M is a bound method with a filled in as self. Both calls give hi, and both checks are true. The output is hi, hi, then True, True. Gotcha: a method read through an instance is a bound method, with the instance pre filled as self.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-15": {
+   "narration": "Forgetting self in a method. Here A defines m with no parameters, returning one. We make a. Inside a try, we call a dot m, and print TypeError and the message on failure. Pause and predict the output. Trace it. Calling a dot m passes a as the first argument automatically. But m takes zero arguments, so Python complains. The output is TypeError, A dot m takes zero positional arguments but one was given. Gotcha: object dot m passes the object automatically, so a method defined without self raises a TypeError. It is the most common interview slip.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-16": {
+   "narration": "Forgetting self dot on an attribute. Here the class A sets self dot n to five in dunder init. Its get method returns n, with no self. Inside a try, we call A of nothing, dot get. If a NameError happens, we print the word NameError and the message. Pause and predict the output. Trace it. Dunder init does store n on the object. But inside get, the bare name n is not a local, and not a global, so Python cannot find it. The output is NameError, name n is not defined. Gotcha: inside a method, a bare name is a local or a global. Reach attributes with self dot name.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-17": {
+   "narration": "Private by convention: underscore name. Here the class Account sets self dot underscore balance to ten. We make a and print a dot underscore balance. Then we assign zero to a dot underscore balance, and print it again. Pause and predict the output. Trace it. The first read finds ten. The assignment works with no complaint, because Python enforces nothing here. So the second read finds zero. The output is ten, then zero. Gotcha: a leading underscore only signals internal use. Python does not stop anyone from reading or writing it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-18": {
+   "narration": "Name mangling with double underscore. Here the class A sets self dot double underscore secret to seven. We make a. Inside a try, we print a dot double underscore secret. On an AttributeError, we print the word AttributeError. After that we print a dot underscore A double underscore secret. Pause and predict the output. Trace it. Python renames the attribute to underscore A double underscore secret. So the plain name is not found, and the error branch runs. The mangled name still works, and gives seven. The output is AttributeError, then seven. Gotcha: self dot double underscore x is renamed with the class name in front. It avoids subclass clashes, it is not real privacy.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-19": {
+   "narration": "Has attribute, get attribute, set attribute. Here the class A is empty. We make a, then call set attribute on a, with the name x and the value five. We print has attribute and get attribute for x. Then get attribute for y with default none, and has attribute for y. Pause and predict the output. Trace it. X exists, so True and five. Y was never set, so the default none comes back, and has attribute is False. The output is True, five. Then none, False. Gotcha: get attribute with a default never raises, and the name is a string.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-20": {
+   "narration": "A missing attribute raises AttributeError. Here the class Node sets self dot val to one. We make n. Inside a try, we print n dot next, and on AttributeError print the word and the message. Then we set n to None, and try printing n dot val the same way. Pause and predict the output. Trace it. Node never set next, so the first read fails, and the message names Node. The second fails because None has no val, and the message names NoneType. The output is AttributeError, Node object has no attribute next. Then AttributeError, NoneType object has no attribute val. Gotcha: reading an attribute that was never set raises AttributeError.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-21": {
+   "narration": "Is instance and type. Here class A is empty, and class B inherits from A. We make b as B. We print is instance b A, type b equals A, and type b equals B. Then is instance of three with int or str, and of True with int. Pause and predict the output. Trace it. B is a kind of A, but its exact type is B. Three is an int, and True is a bool, a subclass of int. The output is True, False, True. Then True, True. Gotcha: prefer is instance, because it also accepts subclasses. Type equals matches the exact type only.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-22": {
+   "narration": "An instance's dunder dict. Here the class P has a class attribute k equal to one. Its dunder init sets self dot x to one, and self dot y to two. We make p and print p dot dunder dict. Then we check vars of p against it, and whether k is in it. Pause and predict the output. Trace it. The dict holds only what was set on the object, x and y. Vars of p returns that same dict. K lives on the class, so it is missing. The output is the dict x one, y two. Then True, False. Gotcha: dunder dict holds the instance attributes as a plain dict. Methods and class attributes live on the class.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-23": {
+   "narration": "Everything is an object. Here we define a function f that returns one. We set f dot calls to five, then print f dot calls and the type name of f. Next we print the type name of an empty class A, and of three. A dict ops maps make to A, and we print the type name of ops make, called. Pause and predict the output. Trace it. F takes the attribute, and is a function. A class is a type, and three is an int. The dict call builds an A. The output is five, function. Then type, int. Then A. Gotcha: functions and classes are objects too. You can pass them around, store them, and give them attributes.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-24": {
+   "narration": "A class holding a dict. Here the class Wishlist starts with self dot items as an empty dict. Add stores the price under the name. Total returns the sum of the dict values. We make w, add pen for three, and add book for ten. Then we print w dot total, and w dot add of cup, one. Pause and predict the output. Trace it. Total sums three and ten, giving thirteen. Add changes the dict, but has no return statement, so the call gives None. The output is thirteen, None. Gotcha: methods should change the state on self, then return something useful. Forgetting return gives None.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "cls-25": {
+   "narration": "Methods calling other methods. Here the class Stack keeps a list in self dot a. Push appends x and returns self. Top returns the last item. Push top calls self dot push, then returns self dot top. We print s dot push top of three, then s dot push of one, dot push of two, dot a. Pause and predict the output. Trace it. Push top stores three and returns it. Push returns self, so the chain adds one, then two, to the same list. The output is three, then the list three, one, two. Gotcha: call a sibling method with self dot other. A bare name is not looked up on the object.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "cls-01",
+    "cls-02",
+    "cls-03",
+    "cls-04",
+    "cls-05",
+    "cls-06",
+    "cls-07",
+    "cls-08",
+    "cls-09",
+    "cls-10",
+    "cls-11",
+    "cls-12",
+    "cls-13",
+    "cls-14",
+    "cls-15",
+    "cls-16",
+    "cls-17",
+    "cls-18",
+    "cls-19",
+    "cls-20",
+    "cls-21",
+    "cls-22",
+    "cls-23",
+    "cls-24",
+    "cls-25"
+   ],
+   "title": "Classes, attributes and methods",
+   "subtitle": "classes · attributes · methods",
+   "items": [
+    "A class and its instances",
+    "self is the object",
+    "dunder init runs on construction",
+    "Instance attributes are per object",
+    "Default arguments for nodes",
+    "Class attribute is shared",
+    "Shared mutable class attribute",
+    "Fix: build lists in dunder init",
+    "Lookup: instance, then class",
+    "Plus equals shadows a class attr",
+    "Class method as constructor",
+    "Static method takes no self",
+    "Instance, class, static methods",
+    "Methods are bound functions",
+    "Forgetting self in a method",
+    "Forgetting self dot on a name",
+    "Private by convention",
+    "Name mangling",
+    "hasattr, getattr, setattr",
+    "Missing attribute: AttributeError",
+    "isinstance and type",
+    "An instance's dunder dict",
+    "Everything is an object",
+    "A class holding a dict",
+    "Methods calling methods"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty five. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section nineteen, Classes and Objects. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section nineteen, Classes and Objects. Twenty five drills on three ideas. First, objects: classes, self, dunder init, and instance versus class attributes, including the shared list trap. Second, methods: class methods, static methods, bound methods, and the common slips with self. Third, introspection: private names, get attribute, is instance, dunder dict, and classes that hold state. Let's begin.",
+   "recap": "Let's recap the traps. One: every call to a class builds a separate new object. Two: calling the class runs dunder init, and dunder init returns nothing. Three: a list in the class body is shared by every instance. Four: build per object lists inside dunder init, on self. Five: reading looks at the instance first, then the class, and assigning never changes the class. Six: self dot count plus equals one creates an instance attribute, so use the class name. Seven: a method without self raises a TypeError. Eight: double underscore names are renamed, not private. Nine: prefer is instance over type equals, since it accepts subclasses. Ten: a method with no return gives None. Next time, Dunder methods part one begins section twenty. Until then, practise all twenty five of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "cls-01",
+    "cls-03",
+    "cls-07",
+    "cls-08",
+    "cls-09",
+    "cls-10",
+    "cls-15",
+    "cls-18",
+    "cls-21",
+    "cls-24"
+   ],
+   "summary": "Classes and Objects in Python Drill for DSA, Part B: 25 drills on self, dunder init, instance versus class attributes and the shared mutable trap, class, static and bound methods, forgetting self, private and mangled names, getattr and setattr, isinstance, dunder dict, and classes that hold state like a Wishlist or Stack. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 25 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

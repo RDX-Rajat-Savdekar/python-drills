@@ -1,0 +1,490 @@
+{
+ "section": "05-two-pointers",
+ "drills": {
+  "tp-01": {
+   "narration": "Opposite ends. Here s is a, b, c, b, a. L is zero and r is the last index, four. While l is less than r and s at l equals s at r, l moves up and r moves down. Then we print l, r, and whether l is at least r. Pause and predict the output. Trace it. A matches a, so l is one and r is three. B matches b, so both are two. Now l is not less than r, so the loop stops. The output is two, two, True. Gotcha: start l at zero and r at the last index, move both inward, and stop when they meet or cross. Valid Palindrome uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-02": {
+   "narration": "Less than or equal. Here nums is one, three, four, and target is six. L is zero and r is two. While l is at most r, s is nums at l plus nums at r. A match prints found with l and r, then breaks. Too small moves l right, otherwise r moves left. Pause and predict the output. Trace it. One plus four is five, too small, so l is one. Now l and r are both one, and three plus three is six. The output is found, one, one. Gotcha: with less than or equal, both pointers can land on one index and pair an element with itself.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-03": {
+   "narration": "Sorted two sum. Here nums is one, two, four, seven, eleven, and target is nine. L is zero and r is four. While l is less than r, s is the sum of both ends. Below the target, l moves right. Above it, r moves left. Otherwise we break. Then we print l and r. Pause and predict the output. Trace it. One plus eleven is twelve, so r becomes three. One plus seven is eight, so l becomes one. Two plus seven is nine, so we break. The output is one, three. Gotcha: too small moves l right, too big moves r left, and only one pointer moves per step. Three Sum builds on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-04": {
+   "narration": "Skipping duplicates. Here nums is one, one, two, three, three, four, five, and pairs is empty. Two pointers start at the ends, looking for sum six. On a match we append the pair, move both pointers, then skip left values equal to the one before. Finally we print pairs. Pause and predict the output. Trace it. One and five match. The second one is skipped. Then two and four match. Then three and three match. The output is the pairs one five, two four, three three. Gotcha: after recording a pair, move both pointers, then skip repeats of the new left value. Three Sum uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-05": {
+   "narration": "Skipping duplicate anchors. Here nums is minus one, minus one, zero, one, two. For each index i, if i is above zero and nums at i equals nums at i minus one, we continue. Otherwise we print i and nums at i. Pause and predict the output. Trace it. Index zero prints. Index one repeats minus one, so it is skipped. Indexes two, three and four are new values, so they print. The output is zero, minus one. Then two, zero. Then three, one. Then four, two. Gotcha: compare with the previous item, not the next. Skipping the first of a run would lose answers. Four Sum uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-06": {
+   "narration": "Swapping both ends. Here nums is one, two, three, four, five. L is zero and r is four. While l is less than r, nums at l and nums at r swap in one tuple assignment, then l moves up and r moves down. We print nums. Pause and predict the output. Trace it. The first pass swaps one and five. The second swaps two and four. Then l and r meet at index two, so three stays. The output is the list five, four, three, two, one. Gotcha: tuple assignment swaps without a temp variable, because both sides are evaluated before assigning. Reverse String uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-07": {
+   "narration": "Moving the shorter side. Here h is one, eight, six, two, five, four, eight, three, seven. L is zero, r is eight, and best is zero. While l is less than r, best takes the larger of itself and the smaller height times r minus l. Then the pointer at the shorter height moves. We print best. Pause and predict the output. Trace it. The first area is one times eight, so eight. Then l moves, and eight with seven gives seven times seven, forty nine. Nothing later beats it. The output is forty nine. Gotcha: always move the shorter side, because moving the taller one can never improve the area. Container With Most Water uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-08": {
+   "narration": "Deduplicating with a write pointer. Here nums is one, one, two, two, three, and w is one. For r from one up, if nums at r differs from nums at w minus one, we copy it to nums at w and w goes up. We print w and nums up to w. Pause and predict the output. Trace it. R one repeats one, so skip. R two is a new two, written at index one. R three repeats. R four is a new three, written at index two. The output is three, then the list one, two, three. Gotcha: read with r, write at w, and the answer is the prefix up to w. The tail is stale.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-09": {
+   "narration": "Moving zeroes. Here nums is zero, one, zero, three, twelve, and w is zero. For each x, if x is not zero, we store it at nums at w and w goes up. Then nums from w onward is set to zeros, with length of nums minus w. We print nums. Pause and predict the output. Trace it. One, three and twelve are copied to the front, so w ends at three. The slice assignment fills the last two slots with zeros. The output is the list one, three, twelve, zero, zero. Gotcha: copy non zeros forward with w, then fill the rest with zeros using slice assignment. Sort Colors uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-10": {
+   "narration": "Stale tail. Here nums is three, two, two, three, val is three, and w is zero. For each x, if x is not val, we store it at nums at w and w goes up. We print w, all of nums, and nums up to w. Pause and predict the output. Trace it. The first three is skipped. Each two is copied forward, to index zero and one. The last three is skipped. Indexes two and three are never overwritten. The output is two, then the list two, two, two, three, then the list two, two. Gotcha: slots at index w and beyond keep old values, so print only nums up to w.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-11": {
+   "narration": "Merging two sorted lists. Here a is one, four, and b is two, three, five. I and j are zero, and out is empty. While both have items, we append the smaller front item and move that index. After the loop, out gets a from i onward plus b from j onward. We print out. Pause and predict the output. Trace it. The loop takes one, two, three, four. Then a runs out while b still holds five. The leftover slices add five. The output is the list one, two, three, four, five. Gotcha: one list runs out first, so append both leftovers after the loop. Merge Sorted Array uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-12": {
+   "narration": "Checking a subsequence. Here s is a, c, e, and t is a, b, c, d, e. I is zero. For each ch in t, if i is below the length of s and ch equals s at i, i moves up. We print whether i equals the length of s. Pause and predict the output. Trace it. A matches, so i is one. B and d do not match. C matches, so i is two. E matches, so i is three. The output is True. Gotcha: the scan over t moves every step, but i moves only on a match. Success means i reached the length of s. Is Subsequence uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-13": {
+   "narration": "Fast and slow on an array. Here nums is one, three, four, two, two. Slow and fast start at zero, and each value is a next index. Slow steps once, fast steps twice, until they meet. Then slow restarts at zero and both step once until they meet again. We print slow. Pause and predict the output. Trace it. Phase one meets at index four. Then slow goes zero, one, three, two, and fast goes four, two, four, two. They meet at two. The output is two. Gotcha: slow steps once, fast steps twice, then restart one from zero. Find the Duplicate Number uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-14": {
+   "narration": "Window length. Here nums is five, six, seven, eight, nine. L is one and r is three. We print r minus l plus one, and r minus l. Then we print nums from l to r plus one, and nums from l to r. Pause and predict the output. Trace it. Both ends are included, so the window holds indexes one, two and three. That is three items, but r minus l is only two. The shorter slice stops before index three. The output is three, two. Then the list six, seven, eight, and the list six, seven. Gotcha: both ends are inclusive, so the length is r minus l plus one.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-15": {
+   "narration": "Fixed window running sum. Here nums is one, two, three, four, five, and k is three. Cur is the sum of the first k items, six, and best starts there. For i from k up, cur gains nums at i and loses nums at i minus k. Best keeps the larger. We print best. Pause and predict the output. Trace it. At i three, we add four and drop one, so cur is nine. At i four, we add five and drop two, so cur is twelve. The output is twelve. Gotcha: slide by adding the entering item and subtracting the leaving one at index i minus k. Maximum Average Subarray uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-16": {
+   "narration": "Variable window. Here nums is two, three, one, two, four, three. L and cur are zero, and best is infinity. For each r and x, cur gains x. While cur is at least seven, best takes the smaller of itself and r minus l plus one, then cur loses nums at l and l moves right. We print best. Pause and predict the output. Trace it. At r three the sum is eight, so best is four. At the last item the window shrinks twice, down to four plus three, length two. The output is two. Gotcha: shrink with while, not if, because one new item may force several items out.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-17": {
+   "narration": "Window with a set. Here s is a, b, c, a, b, c, b, b. Seen is an empty set, l is zero, and best is zero. For each r and ch, while ch is in seen, we remove s at l from seen and move l right. Then we add ch, and best keeps the larger of itself and r minus l plus one. Pause and predict the output. Trace it. The first three letters fit, so best is three. Each repeat pushes l forward just enough to drop the old copy. No window grows past three. The output is three. Gotcha: remove from the left until the new character is no longer in the set, then add it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-18": {
+   "narration": "Window with a Counter. Here s is e, c, e, b, a, and k is two. Each r adds one to count of ch. While the number of keys in count is above k, we subtract one from count of s at l. If that hits zero, we delete the key. Then l moves right. Best tracks r minus l plus one. Pause and predict the output. Trace it. The window e, c, e has two distinct letters, so best is three. Adding b makes three, so we shrink until c is gone. The output is three. Gotcha: a Counter keeps keys with count zero, so its length never shrinks. Delete the key when it hits zero.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-19": {
+   "narration": "Comparing a window Counter. Here s is a, b, c, d, and p is b, c. Need is a Counter of p, and k is two. Win is a Counter of the first k letters. Each step adds the entering letter, subtracts the leaving one, and if win equals need, appends i minus k plus one. We print hits. Pause and predict the output. Trace it. The first window a, b does not match. The next window b, c matches, so one is added. The last window c, d does not. The output is the list one. Gotcha: Counter equality ignores keys with count zero on Python three point ten and later. Find All Anagrams uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "tp-20": {
+   "narration": "The window skeleton. Here nums is one, one, zero, zero, one, one, one, zero, and k is two. For each r and x, a zero adds one to zeros. While zeros is above k, if nums at l is zero we subtract one, and l moves right. Best keeps the larger of itself and r minus l plus one. We print best. Pause and predict the output. Trace it. The window grows to the first seven items, holding two zeros. The final zero forces l forward until it is valid again. Nothing beats seven. The output is seven. Gotcha: expand r every step, shrink l only while invalid, then take the max of r minus l plus one.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "tp-01",
+    "tp-02",
+    "tp-03",
+    "tp-04",
+    "tp-05",
+    "tp-06",
+    "tp-07",
+    "tp-08",
+    "tp-09",
+    "tp-10",
+    "tp-11",
+    "tp-12",
+    "tp-13",
+    "tp-14",
+    "tp-15",
+    "tp-16",
+    "tp-17",
+    "tp-18",
+    "tp-19",
+    "tp-20"
+   ],
+   "title": "Two pointers and sliding windows",
+   "subtitle": "two pointers · write pointers · sliding windows",
+   "items": [
+    "Opposite ends",
+    "Less than or equal reuses one",
+    "Sorted two sum move rules",
+    "Skip duplicates after a match",
+    "Skip duplicate anchors",
+    "Swap both ends in place",
+    "Move the shorter side",
+    "Write pointer: dedupe sorted",
+    "Write pointer: move zeroes",
+    "Stale tail after remove element",
+    "Merge two sorted lists",
+    "Is subsequence with two indices",
+    "Fast and slow on an array",
+    "Window length",
+    "Fixed window running sum",
+    "Variable window: shrink with while",
+    "Window with a set",
+    "Window Counter: del at zero",
+    "Window Counter equals need",
+    "Skeleton: at most k bad"
+   ],
+   "map": "This is Python Drill for DSA, episode ten. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section five, Two pointers and sliding window. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section five, Two pointers and sliding window. Twenty drills on three ideas. First, pointers at opposite ends: sorted two sum, skipping duplicates, swaps, and the container with the most water. Second, write pointers and merging: dedupe, move zeroes, merge two sorted lists, subsequences, and fast and slow pointers. Third, windows: fixed sums, variable windows that shrink, sets, Counters, and a reusable skeleton. Let's begin.",
+   "recap": "Let's recap the traps. One: with l less than or equal to r, a pointer can pair an element with itself. Two: after a match, move both pointers and skip repeats of the new left value. Three: compare an anchor with the one before it, not after. Four: move the pointer at the shorter height. Five: with a write pointer, the tail past w is stale, so use only the prefix. Six: one list runs out first, so add both leftovers after the loop. Seven: window length is r minus l plus one. Eight: shrink a variable window with while, not if. Nine: delete a Counter key when it hits zero. Next time, Stack begins section six. Until then, practise all twenty of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "tp-02",
+    "tp-04",
+    "tp-05",
+    "tp-07",
+    "tp-10",
+    "tp-11",
+    "tp-14",
+    "tp-16",
+    "tp-18"
+   ],
+   "summary": "Two pointers and sliding window in Python Drill for DSA: 20 drills on opposite end pointers, sorted two sum, skipping duplicates, in place swaps, write pointers for dedupe and move zeroes, merging sorted lists, subsequences, fast and slow pointers, then fixed and variable windows with sets and Counters. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 10 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

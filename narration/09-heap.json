@@ -1,0 +1,490 @@
+{
+ "section": "09-heap",
+ "drills": {
+  "heap-01": {
+   "narration": "Heappush and heappop. Here we import heapq and start with h as an empty list. A loop goes over five, two, eight, and heappushes each x onto h. Then we print a heappop of h, twice. Pause and predict the output. Trace it. After the pushes, the smallest value, two, sits at the front. The first pop removes two. The second pop removes five, the smallest of what is left. The output is two, then five. Gotcha: heappop always returns the smallest item, not the first or last one pushed. Kth Largest Element and Task Scheduler lean on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-02": {
+   "narration": "Peek with index zero. Here h is four, one, seven. We call heapify on h. Then we print h at zero, the length of h, and h at minus one. Pause and predict the output. Trace it. Heapify rearranges the list so the smallest value, one, is at index zero. Reading index zero does not remove it. The length stays three. The last slot just holds whatever landed there, which is seven. The output is one, three, seven. Gotcha: h at zero is the smallest item and does not remove it, but h at minus one is not the largest. Sliding Window Maximum style checks peek like this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-03": {
+   "narration": "Heapify works in place. Here nums is five, three, eight, one. We set result equal to heapify of nums. Then we print result, and nums at zero. Pause and predict the output. Trace it. Heapify rearranges nums in place, in linear time, and returns nothing. So result is None. The list itself is now a heap, so the smallest value, one, is at index zero. The output is None, then one. Gotcha: heapify returns None, so never assign its result. Last Stone Weight and K Closest Points start with a heapify call.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-04": {
+   "narration": "Max heap by negating. Here nums is three, one, four. The list h holds minus x for each x in nums, so minus three, minus one, minus four. We heapify h. Then top is minus heappop of h. We print top. Pause and predict the output. Trace it. Heapq is a min heap, so the smallest negative value, minus four, comes out first. Negating it again gives four. The output is four. Gotcha: heapq is a min heap only, so negate on push and negate again on pop. Kth Largest and Top K Frequent both use this trick.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-05": {
+   "narration": "A heap list is not sorted. Here h starts empty. A loop pushes five, three, eight, one, nine, two, one at a time. Then we print h, and we print sorted of h. Pause and predict the output. Trace it. Each push sifts the new value up just far enough to keep every parent smaller than its children. That gives a valid heap, not a sorted list. Sorted builds a real ordered copy. The output is the list one, three, two, five, nine, eight. Then the list one, two, three, five, eight, nine. Gotcha: a heap only guarantees that index zero is smallest. Never print or index a heap expecting sorted order.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-06": {
+   "narration": "Pop everything gives sorted order. Here h is five, three, eight, one, nine, two. We heapify it. Then out is a list comprehension that calls heappop of h, once for each position in range of the length of h. We print out, then h. Pause and predict the output. Trace it. Each pop hands back the current smallest value, so the results arrive in ascending order. By the end, the heap is empty. The output is the list one, two, three, five, eight, nine. Then an empty list. Gotcha: sorted output needs repeated heappop, and each pop costs log n. Reading the list is not enough. Merge K Sorted Lists builds on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-07": {
+   "narration": "Tuples as priorities. Here h is empty. We push three and the string write, then one and plan, then two and code, each as a tuple. We print heappop of h, then print h at zero. Pause and predict the output. Trace it. Tuples compare element by element, so the number decides the order. One is smallest, so plan pops first. Code, with priority two, is now at the front. The output is the tuple one, plan. Then the tuple two, code. Gotcha: put the priority first and the payload after it. Task Scheduler and K Closest Points to Origin use tuples exactly like this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-08": {
+   "narration": "Tie breaks fall to the next element. Here h is a list of three tuples: two and pear, two and apple, one and zebra. We heapify it, then print heappop of h three times. Pause and predict the output. Trace it. The smallest priority is one, so zebra comes first. The next two tuples tie on two. Comparison then moves to the strings, and apple is smaller than pear. So apple pops before pear. The output is one, zebra. Then two, apple. Then two, pear. Gotcha: when priorities tie, tuple comparison moves to the next element, and that one decides the order. Top K Frequent Words depends on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-09": {
+   "narration": "Type error on an object tie break. Here class Job stores a name. The heap h holds one tuple, one and Job a. Inside a try, we heappush one and Job b. If a TypeError happens, we print TypeError and the message. Pause and predict the output. Trace it. Both tuples have priority one, so Python compares the second elements. Two Job objects have no less than method, so the comparison fails. The output is TypeError, then: less than is not supported between instances of Job and Job. Gotcha: if priorities tie and the next elements cannot be compared, heappush raises TypeError. Merge K Sorted Lists with ListNode hits this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-10": {
+   "narration": "A counter as the tie break fix. Here we import count from itertools. Job again stores a name. Tie is a count, and h is an empty list. A loop over a, b, c pushes the tuple one, next of tie, and a Job of that name. Then we print the name of the third item from heappop, twice. Pause and predict the output. Trace it. The counter gives each push a unique, rising number. Priorities tie, but the number always breaks the tie, so Job objects are never compared. The earliest push wins. The output is a, then b. Gotcha: put a unique increasing number between priority and object. Event simulations use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-11": {
+   "narration": "Heappushpop versus heapreplace. Here a and b both start as two, five, nine. We print heappushpop of a and one, then a. Then we print heapreplace of b and one, then b. Pause and predict the output. Trace it. Heappushpop pushes first, then pops. One is the smallest, so one comes straight back and a is unchanged. Heapreplace pops first, so two leaves, then one is pushed in. The output is one, and the list two, five, nine. Then two, and the list one, five, nine. Gotcha: heapreplace pops then pushes, so it can return something smaller than the new item. Kth Largest in a Stream uses these.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-12": {
+   "narration": "Nlargest and nsmallest with a key. Here pts is three points: three and three, one and zero, two and two. We print the two smallest points, with a key of x squared plus y squared. Then we print the two largest of four, nine, one, seven. Pause and predict the output. Trace it. The key scores the points as eighteen, one, and eight. The two lowest scores belong to one, zero and two, two. Nlargest simply picks nine and seven. The output is the list of tuples one, zero and two, two. Then the list nine, seven. Gotcha: both take a key function and return a new list, already sorted. K Closest Points to Origin is exactly this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-13": {
+   "narration": "Top K with a size K heap. Here k is two and h is empty. A loop over four, nine, one, seven, three pushes each x. If the length of h goes above k, we pop once. We print h at zero, then sorted h. Pause and predict the output. Trace it. After each push, the smallest value is dropped whenever the heap holds more than two items. Four, nine, then one is dropped, then four, then three. Seven and nine remain. The output is seven. Then the list seven, nine. Gotcha: to keep the k largest, use a min heap of size k and pop its smallest. Kth Largest Element works this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-14": {
+   "narration": "Top K frequent with a Counter. Here cnt is a Counter of one, one, one, two, two, three. So one appears three times, two twice, three once. We print nlargest of two over cnt, with key cnt dot get. Then we print cnt dot most common of one. Pause and predict the output. Trace it. Nlargest ranks the keys by their counts and returns the top two keys, one and two. Most common of one returns a pair, the key and its count. The output is the list one, two. Then the list holding the pair one, three. Gotcha: most common of k and nlargest with key cnt dot get both give the k most frequent keys. Top K Frequent Elements.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-15": {
+   "narration": "Objects need a less than method. Here class Task stores a priority and a name. It defines dunder lt, which returns whether this priority is below the other priority. The list h holds Task two and b, and Task one and a. We heapify h, then print the name of the heappop. Pause and predict the output. Trace it. Heapify compares the two tasks with the less than method. Priority one beats priority two, so Task a is the smallest and pops first. The output is a. Gotcha: heapq only uses less than. Define it on your class, or pushing two objects raises TypeError. Merge K Sorted Lists with ListNode needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-16": {
+   "narration": "Lazy deletion. Here h holds one and a, two and b, three and c. The set dead holds a and b. A while loop runs as long as h is not empty and the label of h at zero is in dead. Each time it pops. Then we print h at zero. Pause and predict the output. Trace it. The top, one and a, is dead, so it pops. The new top, two and b, is dead too, so it pops. Three and c is alive, so the loop stops. The output is the tuple three, c. Gotcha: heapq cannot remove from the middle. Mark items dead, and skip them when they reach the top. Sliding Window Maximum uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-17": {
+   "narration": "Heapq dot merge of sorted inputs. Here merged is heapq dot merge of three lists: one, four, then two, five, then three. We print list of merged. Pause and predict the output. Trace it. Merge looks at the front of each input and yields the smallest, one after another. It works because every input is already sorted. It returns a lazy iterator, so we wrap it in list to see the values. The output is the list one, two, three, four, five. Gotcha: merge needs already sorted inputs and returns a lazy iterator, not a list. Merge Sorted Arrays and Merge K Sorted Lists use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-18": {
+   "narration": "An empty heap raises IndexError. Here h is an empty list. Inside a try, we call heappop of h. If an IndexError happens, we print IndexError and the message. After that, we print bool of h. Pause and predict the output. Trace it. Popping from an empty list fails, so the except block runs and prints the message. Then bool of an empty list is False. The output is IndexError, then: index out of range. Then False. Gotcha: heappop, and h at zero, on an empty list raise IndexError. Check the list first. Loops that pop until empty, like Last Stone Weight, use while h.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-19": {
+   "narration": "Skeleton, k way merge. Here lists holds one, four, then two, five, then three. The heap h gets the first value of each list, with the list index and position zero. We heapify it, and out is empty. While h has items, we pop v, i, and j, append v to out, and if j plus one is inside list i, we push the next item from that same list. We print out. Pause and predict the output. Trace it. Each pop yields the smallest front value, then refills from its own list. The output is the list one, two, three, four, five. Gotcha: push value, list index, and position. Merge K Sorted Lists is this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "heap-20": {
+   "narration": "Skeleton, two heaps for the median. Here lo and hi are empty heaps. For each x in five, two, eight, we push minus x onto lo. Then we pop the largest from lo and push it onto hi. If hi grows longer than lo, we move one back. We print minus lo at zero, then sorted hi. Pause and predict the output. Trace it. After five, lo holds five. After two, lo holds two and five. After eight, hi holds eight, and lo holds five and two. The output is five. Then the list eight. Gotcha: the small half is a negated max heap, the large half a min heap. Find Median from Data Stream.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "heap-01",
+    "heap-02",
+    "heap-03",
+    "heap-04",
+    "heap-05",
+    "heap-06",
+    "heap-07",
+    "heap-08",
+    "heap-09",
+    "heap-10",
+    "heap-11",
+    "heap-12",
+    "heap-13",
+    "heap-14",
+    "heap-15",
+    "heap-16",
+    "heap-17",
+    "heap-18",
+    "heap-19",
+    "heap-20"
+   ],
+   "title": "Heaps with heapq",
+   "subtitle": "heappush \u00b7 tuples \u00b7 top k \u00b7 merge",
+   "items": [
+    "heappush and heappop",
+    "Peek with h at zero",
+    "heapify works in place",
+    "Max-heap by negating",
+    "A heap list is not sorted",
+    "Pop everything gives sorted",
+    "Tuples as priorities",
+    "Tie-breaks go to next element",
+    "TypeError on object tie-break",
+    "Counter as tie-break fix",
+    "heappushpop vs heapreplace",
+    "nlargest and nsmallest with key",
+    "Top k with a size-k heap",
+    "Top k frequent with Counter",
+    "Objects need less than",
+    "Lazy deletion",
+    "heapq.merge of sorted inputs",
+    "Empty heap raises IndexError",
+    "Skeleton: k-way merge",
+    "Skeleton: two heaps median"
+   ],
+   "map": "This is Python Drill for DSA, episode fourteen. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section nine, Heaps. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section nine, Heaps. Twenty drills on four ideas. First, the basics: push, pop, peek, heapify, and why a heap list is not sorted. Second, priorities: negating for a max heap, tuples, tie breaks, and objects with a less than method. Third, the tools: pushpop, replace, nlargest, top k, lazy deletion, and merge. Fourth, two skeletons: k way merge and two heaps for the median. Let's begin.",
+   "recap": "Let's recap the traps. One: heappop always returns the smallest item. Two: heapify returns None and works in place, so never assign its result. Three: heapq is a min heap, so negate on push and on pop. Four: a heap list is not sorted, only index zero is the smallest. Five: when priorities tie, tuple comparison moves to the next element. Six: objects that cannot be compared raise TypeError, so add a counter or a less than method. Seven: heapreplace pops first, then pushes. Eight: heapq cannot delete from the middle, so use lazy deletion. Nine: popping an empty heap raises IndexError. Next time, Linked List begins section ten. Until then, practise all twenty of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "heap-01",
+    "heap-03",
+    "heap-04",
+    "heap-05",
+    "heap-08",
+    "heap-09",
+    "heap-11",
+    "heap-16",
+    "heap-18"
+   ],
+   "summary": "Heaps of Python Drill for DSA: 20 drills on heapq, covering heappush, heappop, peek, heapify, max heaps by negation, tuple priorities and tie breaks, objects and the TypeError trap, nlargest, top k with a size k heap, lazy deletion, heapq merge, a k way merge and two heaps for the median. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 14 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

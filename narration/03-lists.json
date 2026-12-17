@@ -1,0 +1,814 @@
+{
+ "section": "03-lists",
+ "drills": {
+  "list-01": {
+   "narration": "Append and pop at the end. Here a is one, two, and we append three. Then we print a, a dot pop, and a again. Next, b is an empty list. In a try, we call b dot pop, and on failure we print IndexError and its message. Pause and predict the output. Trace it. Both a's are the same list object, and it is only printed after pop has run. Pop removes and returns three, so a is one, two again. Popping the empty b raises. The output is: one, two, then three, then one, two. Then IndexError, pop from empty list. Gotcha: append and pop at the end are constant time, but pop on an empty list raises IndexError. Valid Parentheses uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-02": {
+   "narration": "Insert and pop zero. Here a is two, three, four. We insert one at index zero and print a. Then we print a dot pop of zero, and a. Last, we insert five at index ninety nine, and print a. Pause and predict the output. Trace it. Inserting at the front shifts every item right. Pop zero removes the first item and shifts the rest left. An index past the end just appends. The output is: one, two, three, four. Then one, then two, three, four. Then two, three, four, five. Gotcha: insert at zero and pop zero shift every element, so they are linear time. Use a deque for a queue. Level Order Traversal needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-03": {
+   "narration": "Extend versus append versus plus. Here a is one, and we append the list two, three. We print a. Then b is one, and we extend it with two, three. We print b. Then c is one plus the list two, three. Last, we print the result of b dot append of four, and b dot extend of five. Pause and predict the output. Trace it. Append adds one item, even a list. Extend adds each item. Plus builds a new list. The output is: one, then the list two, three. Then one, two, three twice. Then None, None. Gotcha: append adds one item, extend adds each item, and plus builds a new list. Subsets and Permutations use these.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-04": {
+   "narration": "Make a list of n zeros. Here n is four, and dp is a list of zero, times n. We set dp at index one to five and print dp. Then we print a list of None times three, and a list of False times three. Last, we print the list one, two, times two. Pause and predict the output. Trace it. Times n repeats the item n times. Changing one slot only rebinds that slot, because ints are immutable. The output is: zero, five, zero, zero. Then None, None, None, and False, False, False. Then one, two, one, two. Gotcha: zero times n makes independent ints, which is safe because ints cannot change. Climbing Stairs and House Robber start like this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-05": {
+   "narration": "The aliasing trap with a grid. Here grid is the list of three zeros, times two, as an outer list. We set grid at row zero, column one, to seven. We print grid. Then we print whether grid zero is grid one. Pause and predict the output. Trace it. The outer times two copies the same inner row twice. There is only one row object, with two names for it. Setting one cell changes both rows. The output is: zero, seven, zero, twice, in two rows. Then True. Gotcha: a list of rows times m copies the same row m times, so changing one cell changes every row. Unique Paths and Number of Islands bite people here.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-06": {
+   "narration": "A correct grid with a comprehension. Here m is two and n is three. Grid is a list of n zeros, for each underscore in range m. We set grid row zero, column one, to seven. We print grid, then whether grid zero is grid one. Pause and predict the output. Trace it. The comprehension runs its body m times. Each pass builds a brand new row. Only row zero changes. The output is: zero, seven, zero, then zero, zero, zero. Then False. Gotcha: build a grid with a comprehension, so you get m separate rows. Never multiply a list of rows. Edit Distance and Game of Life start this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-07": {
+   "narration": "Rows, columns and indexing a grid. Here grid has two rows: one, two, three, and four, five, six. Rows is len of grid, and cols is len of grid zero. We print rows and cols. Then grid one, two, grid zero, zero, and grid minus one, minus one. Then each row. Pause and predict the output. Trace it. Two rows, three columns. Row comes first, then column. Grid one, two is six. Minus one, minus one is the last cell, also six. The output is: two, three. Then six, one, six. Then one, two, three. Then four, five, six. Gotcha: row first, then column. Check for an empty grid before reading grid zero.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-08": {
+   "narration": "Grid bounds check. Here grid is one, two, and three, four. Rows and cols are both two. R is minus one and c is zero. We print grid at r, c. Then we print whether r is between zero and rows, and c between zero and cols. In a try, we read grid two, zero, and print IndexError and the message on failure. Pause and predict the output. Trace it. A negative index counts from the end, so row minus one is the last row. Index two is too big. The output is: three. Then False. Then IndexError, list index out of range. Gotcha: a negative index does not raise, so test zero up to rows, or you silently wrap around. Flood Fill needs this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-09": {
+   "narration": "Visiting the four neighbours. Here grid is one, two, and three, four. R and c are both zero. We loop over the pairs dr, dc: one zero, minus one zero, zero one, and zero minus one. The new row is r plus dr, the new column c plus dc. If both are inside zero to two, we print the pair and the grid value. Pause and predict the output. Trace it. Down gives one, zero. Right gives zero, one. Up and left go out of bounds. The output is: the pair one, zero, then three. Then the pair zero, one, then two. Gotcha: loop over direction pairs and bounds check each neighbour before reading it. Number of Islands uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-10": {
+   "narration": "Transpose a matrix with zip. Here grid is one, two, three, and four, five, six. First we print list of zip of star grid. Then a list of list col, for each col in zip of star grid. Then each row reversed, using colon colon minus one. Pause and predict the output. Trace it. Zip with star grid pairs up the first items, then the second, then the third. Each column is a tuple. The output is: the tuples one, four, then two, five, then three, six. Then the lists one, four, two, five, three, six. Then three, two, one, and six, five, four. Gotcha: zip star grid returns tuples, so wrap each column with list. Rotate Image uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-11": {
+   "narration": "Index finds the first match. Here a is five, seven, five. We print a dot index of five, and a dot index of five starting at one. Then in a try, a dot index of nine, and on ValueError we print ValueError. Pause and predict the output. Trace it. The first call scans from the start and finds five at zero. The second starts at position one, so it skips the first five and finds position two. Nine is missing, so it raises. The output is: zero, two. Then ValueError. Gotcha: index returns the first position only, and raises ValueError when the value is missing. Two Sum and Search Insert Position use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-12": {
+   "narration": "Remove, del and clear. Here a is one, two, one, three. We remove one and print a. Then we delete a at zero and print a. Then clear a and print it. Last, in a try, we remove nine from the list one, and print ValueError and the message. Pause and predict the output. Trace it. Remove deletes the first matching value, so the first one goes. Del deletes by position, so two goes. Clear empties the same list. The output is: two, one, three. Then one, three. Then an empty list. Then ValueError, list dot remove of x, x not in list. Gotcha: remove deletes the first value, del deletes by position, and clear empties in place. Move Zeroes uses these.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-13": {
+   "narration": "Slice delete and slice assign. Here a is zero, one, two, three, four. We delete a from one to three, and print. Then we assign a from the start to two the list nine, and print. Last, we assign a colon the list seven, seven, and print. Pause and predict the output. Trace it. Deleting indexes one and two leaves zero, three, four. Replacing the first two items with nine shrinks the list. Assigning to a colon replaces everything, in place. The output is: zero, three, four. Then nine, four. Then seven, seven. Gotcha: slices can be deleted or assigned. A colon assignment replaces the contents in place. Remove Duplicates and Merge Sorted Array use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-14": {
+   "narration": "Alias versus copy. Here a is one, two. B is a. C is a dot copy. D is a, colon. Then we append three to a. We print b, c, d. Then we print whether a is b, a is c, and a equals c. Pause and predict the output. Trace it. B is just another name for a, so it sees three. C and d are separate lists, made before the append. The output is: one, two, three, then one, two, then one, two. Then True, False, False. Gotcha: b equals a makes one list with two names. Use a colon, a dot copy, or list of a to copy. Backtracking, such as Subsets, depends on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-15": {
+   "narration": "Shallow copy of nested lists. Here g is one, two, and three, four. Shallow is g dot copy. Real is each row, colon, for each row in g. We set g zero, zero to ninety nine. Then we print shallow zero, zero and real zero, zero. Pause and predict the output. Trace it. Copy builds a new outer list, but the inner rows are the same objects. So shallow sees the change. Real copied every row, so it keeps one. The output is: ninety nine, one. Gotcha: copy only duplicates the outer list, and inner lists are shared. Rebuild each row to copy a grid. Game of Life and Clone Graph care about this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-16": {
+   "narration": "Append a copy in backtracking. Here path, wrong and right are empty lists. For x in one, two, we append x to path. We append path itself to wrong, and a copy path, colon, to right. Then we print wrong and right. Pause and predict the output. Trace it. Wrong stores the same path list twice, so both entries show the final path. Right stores a snapshot each time. The output is: one, two, and one, two. Then one, then one, two. Gotcha: appending path stores a reference, so later changes show up. Append a copy instead. Subsets, Permutations and Combination Sum all do this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-17": {
+   "narration": "In on a list is linear. Here a is three, one, two. We print two in a, nine in a, and nine not in a. Then s is a set of a, and we print two in s. Last, we print each x in one, five, two, if x in s. Pause and predict the output. Trace it. On a list, in scans every element. On the set, it is a hash lookup. Five is not in s, so it drops out. The output is: True, False, True. Then True. Then one, two. Gotcha: in on a list scans everything, so convert to a set for constant time membership. Contains Duplicate and Longest Consecutive Sequence rely on it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-18": {
+   "narration": "List as a stack. Here stack is empty. For each c in the string a, b, we append c. We print stack minus one, and len of stack. Then we print stack dot pop twice. Last, we print not stack. Pause and predict the output. Trace it. Pushing a then b gives a stack of a, b. Peek is the last item, b, and the length is two. Pop returns b first, then a. An empty list is falsy, so not stack is True. The output is: b, two. Then b, a. Then True. Gotcha: append pushes, pop takes the last item, peek is minus one, and an empty list means an empty stack. Daily Temperatures uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-19": {
+   "narration": "Sort in place versus sorted. Here a is three, one, two. B is sorted of a. We print a and b. Then r is a dot sort. We print a and r. Last, we sort a in reverse and print it. Pause and predict the output. Trace it. Sorted returns a new list and leaves a alone. Dot sort reorders a in place and returns None. Reverse true gives descending order. The output is: three, one, two, and one, two, three. Then one, two, three, and None. Then three, two, one. Gotcha: dot sort returns None, and sorted returns a new list. Merge Intervals and Three Sum start with a sort.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-20": {
+   "narration": "Sort with a key. Here words is c c c, a, b b. We sort the words with key equals len, and print. Then we print sorted of b, a, c with a key of minus ord of w. Then sorted of minus three, two, minus one with key abs. Pause and predict the output. Trace it. Lengths sort the words shortest first. Minus ord reverses the letters. Absolute values put minus one first. The output is: a, b b, c c c. Then c, b, a. Then minus one, two, minus three. Gotcha: key takes one item and returns what to compare by. It is not a comparison of two items. K Closest Points uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-21": {
+   "narration": "Sorting rows by a column. Here iv is three, four, one, nine, and one, two. We print sorted of iv. Then sorted by x one, the second item. Then sorted by the pair x zero, and minus x one. Pause and predict the output. Trace it. By default rows compare from the left. Ties on one are broken by the second item, so one, two comes first. By second item gives two, four, nine. The pair key sorts start ascending, then end descending. The output is: one, two, one, nine, three, four. Then one, two, three, four, one, nine. Then one, nine, one, two, three, four. Gotcha: sort rows with a key on the column. Merge Intervals and Meeting Rooms rely on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-22": {
+   "narration": "Tuples as immutable records. Here p is the pair three, four. We unpack it into x and y, and print x, y and p zero. In a try, we set p zero to nine, and print TypeError and its message. Last, we print one with a comma, the plain one in parentheses, and the type names of both. Pause and predict the output. Trace it. Unpacking works. Assigning to an item raises. Without the trailing comma, parentheses are just grouping, so you get the int one. The output is: three, four, three. Then TypeError, tuple object does not support item assignment. Then the tuple one, then one, then tuple, tuple. Gotcha: tuples cannot change, but they unpack, compare, and work as dict keys.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-23": {
+   "narration": "Tuple and list comparison order. Here we print whether the pair one, five is less than two, zero. Then less than one, six. Then less than the triple one, five, zero. Then list one, two is less than one, three, and list two is greater than one, nine, nine. Last, we print the max of one b, one a, and zero z. Pause and predict the output. Trace it. Comparison goes left to right, and the first difference decides. If one is a prefix of the other, the shorter wins. Max compares the first items first. The output is: True, True, True. Then True, True. Then one, b. Gotcha: sequences compare from the left, and the shorter one wins ties.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-24": {
+   "narration": "List equality is by value. Here a is one, then the list two, three. B is the same. We print a equals b, and a is b. Then one, two equals two, one, and one, two equals the tuple one, two. Last, we print a not equal to one, then two, four. Pause and predict the output. Trace it. Equals compares contents, including inner lists. Is compares identity, and these are two objects. Order matters. A list never equals a tuple. The output is: True, False. Then False, False. Then True. Gotcha: equals compares contents, is compares identity. Same Tree and Group Anagrams depend on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-25": {
+   "narration": "Lists inside lists, and membership. Here res is the list one, two, and the list three. We print whether one, two is in res, two, one is in res, and one is in res. Then we append another list three, and print res dot count of the list three. Last, we print whether one, two is in a list holding the tuple one, two. Pause and predict the output. Trace it. In checks each element for equality. The inner one, two matches. Two, one differs in order. Count finds two copies of three. A list is not a tuple. The output is: True, False, False. Then two. Then False. Gotcha: in tests whole elements, so an inner list must match exactly.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-26": {
+   "narration": "Flatten a list of lists. Here grid is one, two, then three, then four, five. Flat is each x, for each row in grid, for each x in row. We print flat. Then sum of grid with start an empty list. Then the max of the max of each row. Pause and predict the output. Trace it. The for clauses read like nested loops, outer first. Sum with an empty list start concatenates the rows. The inner max is per row, the outer max is across rows. The output is: one, two, three, four, five. Then one, two, three, four, five. Then five. Gotcha: in a nested comprehension, the for order matches nested loops. Spiral Matrix and Kth Smallest in a Sorted Matrix use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-27": {
+   "narration": "Reverse in place versus a reversed copy. Here a is one, two, three. We print a colon colon minus one, and a. Then list of reversed of a, and a. Last, r is a dot reverse. We print a and r. Pause and predict the output. Trace it. Both the slice and reversed leave a untouched. Reversed is a one shot iterator. Dot reverse changes a itself and returns None. The output is: three, two, one, then one, two, three. Then three, two, one, then one, two, three. Then three, two, one, and None. Gotcha: dot reverse mutates and returns None. The slice makes a new list, and reversed gives an iterator. Rotate Image uses these.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-28": {
+   "narration": "Prefix sums array. Here nums is three, one, four, one. Prefix is zeros, one longer than nums. For each index i and value x, prefix at i plus one is prefix at i plus x. We print prefix. Then we print prefix three minus prefix one. Pause and predict the output. Trace it. Each slot adds the next number to the running total. So we get zero, three, four, eight, nine. The range from index one up to three adds one and four. The output is: zero, three, four, eight, nine. Then five. Gotcha: a leading zero makes prefix i the sum of the first i items, so a range sum is prefix j plus one minus prefix i. Subarray Sum Equals K uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-29": {
+   "narration": "Min, max, sum and len. Here a is four, minus one, seven. We print min, max, sum and len of a. Then max of an empty list with default zero. Last, in a try, max of an empty list, and on ValueError we print ValueError and the message. Pause and predict the output. Trace it. The minimum is minus one, the maximum is seven. The sum is ten, and the length is three. A default covers the empty case. Without a default, max of nothing raises. The output is: minus one, seven, ten, three. Then zero. Then ValueError, max argument is empty. Gotcha: min and max of an empty list raise ValueError. Pass default, or guard against emptiness. Maximum Subarray needs it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-30": {
+   "narration": "Negative indices and slices. Here a is ten, twenty, thirty, forty. We print a minus one, a minus two, a from minus three, and a up to minus one. Then a at len a minus one, and a from one to minus one. Last, a from ten onward, and a from minus ten to two. Pause and predict the output. Trace it. Minus one is the last item. Colon minus one drops the last. The output is: forty, thirty, twenty, thirty, forty, ten, twenty, thirty. Then forty, twenty, thirty. Then an empty list, and ten, twenty. Gotcha: slices clamp quietly, and a negative index counts from the end.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-31": {
+   "narration": "Enumerate, zip and unpacking. Here a is x, y. For i and v in enumerate of a starting at one, we print i and v. Then we print list of zip of one, two, three with the string a, b. Last, first and star rest equal one, two, three, and we print first and rest. Pause and predict the output. Trace it. Zip stops at the shortest. Star rest collects the leftovers. The output is: one, x. Then two, y. Then the pairs one, a, and two, b. Then one, then the list two, three. Gotcha: enumerate with one starts the counter at one, and zip stops at the shortest. Two Sum uses enumerate.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-32": {
+   "narration": "Swap with tuple assignment. Here a is one, two, three. We assign a zero, a two to a two, a zero, and print a. Then x, y is one, two. Then x, y becomes y, and x plus y. We print x and y. Pause and predict the output. Trace it. The right side is evaluated fully first, as the pair three, one. Then it is assigned. So the ends swap. For x and y, the right side is two, and one plus two, which is three. The output is: three, two, one. Then two, three. Gotcha: the right side is fully evaluated before any assignment, so a swap needs no temp. Sort Colors and Next Permutation use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "list-33": {
+   "narration": "Removing while looping. Here a is one, one, two, three. For each x in a, if x is one, we remove x. We print a. Then b is the same list. We rebuild b as each x in b, if x is not one. We print b. Pause and predict the output. Trace it. The loop walks by position. After the first remove, the second one slides into position zero, and the loop moves on to position one, skipping it. So one survives. The comprehension checks every item and keeps two and three. The output is: one, two, three. Then two, three. Gotcha: removing while looping skips items. Iterate over a copy, or build a new list. Remove Element and Move Zeroes need this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "list-01",
+    "list-02",
+    "list-03",
+    "list-04",
+    "list-05",
+    "list-06",
+    "list-07",
+    "list-08",
+    "list-09",
+    "list-10",
+    "list-11",
+    "list-12",
+    "list-13",
+    "list-14",
+    "list-15",
+    "list-16",
+    "list-17"
+   ],
+   "items": [
+    "append and pop",
+    "insert and pop zero",
+    "extend, append, plus",
+    "list of n zeros",
+    "list of rows aliasing trap",
+    "grid with a comprehension",
+    "rows, cols, indexing",
+    "grid bounds check",
+    "four neighbours",
+    "transpose with zip",
+    "index finds first match",
+    "remove, del, clear",
+    "slice delete and assign",
+    "alias vs copy",
+    "shallow copy of nested lists",
+    "append a copy",
+    "in on a list is linear"
+   ],
+   "title": "Lists, grids and copies",
+   "subtitle": "list methods \u00b7 grids \u00b7 copies",
+   "map": "This is Python Drill for DSA, episode six. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section three, Lists and Grids. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section three, Lists and Grids, part one. Seventeen drills on three ideas. First, list methods: append, pop, insert, extend, index, remove, del and slice edits. Second, grids: building them, indexing, bounds checks, neighbours and transposing. Third, copies: aliases, shallow copies, appending a copy in backtracking, and why in on a list is slow. Let's begin.",
+   "recap": "Let's recap the traps. One: pop on an empty list raises IndexError. Two: insert at zero and pop zero are linear, so use a deque. Three: append adds one item, extend adds each item. Four: a list of rows times m repeats one row, so build grids with a comprehension. Five: a negative index does not raise, so bounds check first. Six: index returns the first match and raises if missing. Seven: b equals a copies nothing. Eight: copy is shallow, so rebuild rows to copy a grid. Nine: append a copy of path in backtracking. Ten: in on a list scans everything, so use a set. Next time, Lists and Grids part two continues section three. Until then, practise all seventeen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "list-01",
+    "list-02",
+    "list-03",
+    "list-05",
+    "list-08",
+    "list-11",
+    "list-14",
+    "list-15",
+    "list-16",
+    "list-17"
+   ],
+   "summary": "Lists, grids and copies, part one, in Python Drill for DSA: 17 drills on append, pop, insert, extend, index, remove, del and slice edits, then 2D grids, bounds checks, neighbours and transposing with zip, then aliases, shallow copies, appending a copy in backtracking and the cost of in on a list. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 6 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  },
+  {
+   "drills": [
+    "list-18",
+    "list-19",
+    "list-20",
+    "list-21",
+    "list-22",
+    "list-23",
+    "list-24",
+    "list-25",
+    "list-26",
+    "list-27",
+    "list-28",
+    "list-29",
+    "list-30",
+    "list-31",
+    "list-32",
+    "list-33"
+   ],
+   "items": [
+    "list as a stack",
+    "sort vs sorted",
+    "sort with key",
+    "sorting rows by column",
+    "tuples as records",
+    "tuple comparison order",
+    "list equality by value",
+    "membership in nested lists",
+    "flatten a list of lists",
+    "reverse vs reversed",
+    "prefix sums",
+    "min, max, sum, len",
+    "negative indices and slices",
+    "enumerate, zip, unpacking",
+    "swap with tuple assignment",
+    "removing while looping"
+   ],
+   "title": "Sorting, tuples and slices",
+   "subtitle": "sorting \u00b7 tuples \u00b7 slices",
+   "map": "This is Python Drill for DSA, episode seven. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section three, Lists and Grids. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section three, Lists and Grids, part two. Sixteen drills on three ideas. First, the list as a stack, plus sorting: sort versus sorted, keys, and sorting rows. Second, tuples: immutable records, comparison order, and equality and membership in nested lists. Third, everyday tools: flattening, reversing, prefix sums, min and max, negative indices and slices, enumerate, zip, swaps, and removing while looping. Let's begin.",
+   "recap": "Let's recap the traps. One: dot sort returns None, sorted returns a new list. Two: a sort key takes one item and returns what to compare by. Three: tuples cannot change, and a single item needs a trailing comma. Four: sequences compare from the left, and the shorter one wins ties. Five: in tests whole elements, so an inner list must match exactly. Six: dot reverse returns None, the slice makes a copy. Seven: min and max of an empty list raise ValueError. Eight: slices clamp quietly and never raise. Nine: the right side of a swap is evaluated first. Ten: removing while looping skips items. Next time, Hashing part one begins section four. Until then, practise all sixteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "list-19",
+    "list-20",
+    "list-22",
+    "list-23",
+    "list-25",
+    "list-27",
+    "list-29",
+    "list-30",
+    "list-32",
+    "list-33"
+   ],
+   "summary": "Lists, grids and tuples, part two, in Python Drill for DSA: 16 drills on the list as a stack, sort versus sorted, sort keys and sorting rows, tuples as records and comparison order, list equality and membership, flattening, reverse, prefix sums, min and max, negative indices and slices, enumerate, zip, swaps and removing while looping. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 7 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

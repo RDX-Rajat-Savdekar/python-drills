@@ -1,0 +1,671 @@
+{
+ "section": "22-inheritance",
+ "drills": {
+  "inh-01": {
+   "narration": "Subclass and override. Here class Animal has a method speak that returns three dots. Class Dog extends Animal and redefines speak to return woof. We print Animal's speak, then Dog's speak. Pause and predict the output. Trace it. Animal dot speak finds the method on Animal and returns three dots. Dog dot speak starts its lookup on Dog, finds the override there, and returns woof. The parent version is never reached. The output is: dot dot dot, woof. Gotcha: a subclass inherits everything and replaces any method it redefines, and lookup starts at the object's own class. Every Vehicle and Car, Shape and Circle hierarchy uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-02": {
+   "narration": "Inherited methods come free. Here Base has a method hello that returns hello. Child extends Base, and its body is just pass. We print Child's hello. Pause and predict the output. Trace it. Child defines nothing, so Python looks on Child, finds no hello, then moves up to Base and finds it. That method runs on the Child object and returns hello. The output is hello. Gotcha: a subclass that defines nothing still has all of the parent's methods and attributes. This is how LLD code reuses base behaviour without copying it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-03": {
+   "narration": "Super dot dunder init runs the parent setup. Here class A takes a name and stores it. Class B extends A, and its init takes a name and an age. It calls super dot init with the name, then stores the age. We build B with sam and three, then print the name and the age. Pause and predict the output. Trace it. B's init runs first. The super call hands the name to A's init, which sets the name. Then B sets the age. The output is sam, three. Gotcha: a subclass init must call super dot init to get the parent's attributes. LLD subclasses like Car and SavingsAccount do this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-04": {
+   "narration": "Forgetting super dot init. Here A's init sets x to one. B extends A, but its init only sets y to two. We build B, then print b dot y and whether b has an attribute named x. Pause and predict the output. Trace it. B's init replaces A's init completely. Nothing ever calls A's init, so x is never created. Only y exists. The output is two, False. Gotcha: if a subclass defines init and skips super dot init, the parent's attributes are never set. This is the classic AttributeError bug in inheritance code.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-05": {
+   "narration": "Parent init runs by default. Here A's init takes n and stores it. B extends A with just pass. We build B with five and print its n. Pause and predict the output. Trace it. B defines no init, so Python finds the init on A. The same argument, five, goes straight to it, and n becomes five. The output is five. Gotcha: if the subclass defines no init, the parent's init runs automatically with the same arguments. It helps when reading hierarchies full of minimal subclasses.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-06": {
+   "narration": "Super in an overridden method. Here A's info returns the letter A. B overrides info, and returns super dot info, plus the letter B. We print B's info. Pause and predict the output. Trace it. B's info runs. Super dot info calls A's info, which returns A. Then B adds its own letter on the end. The output is A B, joined as one word. Gotcha: use super dot method to extend the parent's behaviour instead of copying its code. LLD overrides use this to call base validation or logging.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-07": {
+   "narration": "Calling the parent method explicitly. Here A's hi returns A. B's hi returns A dot hi of self, plus B. We print B's hi. Pause and predict the output. Trace it. B's hi calls A's hi by name, passing self by hand. That returns A, and B appends its letter. The output is A B, joined as one word. Gotcha: calling Parent dot method with self works, but it hard codes the parent. Super follows the method resolution order and is safer with many bases. You meet this style in older code.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-08": {
+   "narration": "Method resolution order. Here A is empty. B and C both extend A. D extends B and C, in that order. We print the names of the classes in D's dunder mro. Pause and predict the output. Trace it. Python lists D first, then its parents left to right, B then C. A comes after both, because both lead to it. Object always ends the list. The output is the list D, B, C, A, object. Gotcha: Python searches classes in mro order: the class, then parents left to right, ending at object. Multiple inheritance questions test exactly this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-09": {
+   "narration": "MRO decides which method runs. Here A's f returns A. B extends A and adds nothing. C extends A and overrides f to return C. D extends B and C. We print D's f. Pause and predict the output. Trace it. The order is D, B, C, A. D has no f. B has none either. C is next and has one, so it wins before A is ever checked. The output is C. Gotcha: in a diamond, D of B, C uses B's method first, then C's, then A's. The first match wins. Diamond problem questions are built on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-10": {
+   "narration": "Cooperative super in a diamond. Here each class's f returns a list. A returns the list with A. B returns B plus super dot f. C returns C plus super dot f. D returns D plus super dot f. D extends B and C. We print D's f. Pause and predict the output. Trace it. D adds D, then super goes to B. B adds B, and its super goes to C, not A. C adds C, then super reaches A, which adds A. The output is the list D, B, C, A. Gotcha: super calls the next class in the object's MRO, not the parent of the current class. Mixin questions rely on it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-11": {
+   "narration": "Isinstance and issubclass with subclasses. Here B extends A, and b is a B. First line prints isinstance of b with A, with B, and isinstance of a fresh A with B. Second line prints issubclass of B and A, then whether type of b equals A. Pause and predict the output. Trace it. A B object counts as an A and as a B. A plain A is not a B. B is a subclass of A. But type of b is exactly B. The output is: True, True, False. Then True, False. Gotcha: isinstance is True for any subclass instance, but type equals Parent is not. Use it to dispatch on type or validate arguments.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-12": {
+   "narration": "Polymorphism, same call, different behaviour. Here Circle, Square and Tri are unrelated classes. Their area methods return three, four and two. We build one of each in a list and print the area of every item. Pause and predict the output. Trace it. The loop calls the same method name on each object. Each object runs its own class's version, in list order. The output is the list three, four, two. Gotcha: call the same method on every object, and the object's own class decides what runs, not the caller. Payment methods and notification senders work this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-13": {
+   "narration": "A base class raising NotImplementedError. Here Shape has an area method that raises NotImplementedError. Sq extends Shape and passes. Inside a try, we call Sq's area. If NotImplementedError is raised, we print its name. Pause and predict the output. Trace it. Sq has no area of its own, so the call reaches Shape's version. That raises NotImplementedError, and the except block catches it. The output is NotImplementedError. Gotcha: this forces subclasses to override the method, but it only fails when the method is called. It gives simple interfaces in interviews without abc.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-14": {
+   "narration": "ABC and abstract method. Here Shape extends ABC, and its area method is marked abstract. Inside a try, we build a Shape. If that raises TypeError, we print TypeError and the message. Pause and predict the output. Trace it. Building Shape checks for unimplemented abstract methods. Area has no override, so construction fails right there with a TypeError. The output is TypeError, then the message: can't instantiate abstract class Shape without an implementation for abstract method area. Gotcha: a class with an unimplemented abstract method cannot be instantiated. You get the error at construction. LLD interfaces like PaymentMethod use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-15": {
+   "narration": "Subclass must implement all abstract methods. Here S is an abstract class with two abstract methods, a and b. Half extends S and implements only a, returning one. Full extends Half and implements b, returning two. In a try, we build Half and print Half fails on TypeError. Then we print Full's a and Full's b. Pause and predict the output. Trace it. Half still has b abstract, so building it fails. Full covers both, so it works. The output is: Half fails. Then one, two. Gotcha: a subclass is concrete only when every abstract method is overridden. Missing even one raises TypeError. LLD rounds use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-16": {
+   "narration": "ABC with concrete methods. Here Report is abstract. It has an abstract body, and a normal render method that returns an open bracket, then self dot body, then a close bracket. Hello implements body to return hello. We print Hello's render. Pause and predict the output. Trace it. Render is inherited from Report. Inside it, self dot body resolves on Hello, so it returns hello. Brackets wrap it. The output is: open bracket, hello, close bracket. Gotcha: an abstract base can mix concrete methods with abstract hooks, and the concrete ones call the abstract ones through self. This is the template method pattern.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-17": {
+   "narration": "Duck typing, no shared base needed. Here Duck and Robot are unrelated classes. Each has a speak method. Duck returns quack, and Robot returns beep. We loop over a Duck and a Robot, printing each one's speak. Pause and predict the output. Trace it. The first pass calls Duck's speak and prints quack. The second calls Robot's speak and prints beep. Neither class inherits from anything. The output is quack, then beep, on two lines. Gotcha: Python only checks that the method exists when it is called. The class hierarchy does not matter. Plug in objects and test fakes use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-18": {
+   "narration": "Duck typing fails at call time. Here Cat is an empty class. Inside a try, we call Cat's speak. On an AttributeError, we print AttributeError and the message. Pause and predict the output. Trace it. Cat has no speak, and neither does object, so the lookup fails the moment the call is made. The except block prints the message. The output is AttributeError, then: Cat object has no attribute speak. Gotcha: a missing method is discovered at call time, not when the object is passed in. That is why ABC and Protocol exist, and it is a common debugging story.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-19": {
+   "narration": "Typing dot Protocol, structural typing. Here Speaker is a Protocol with a speak method that returns a string. Dog has a matching speak that returns woof. A function talk takes a Speaker and returns its speak. We print talk of a Dog. Pause and predict the output. Trace it. Dog never inherits from Speaker. It simply has the right method. Python just calls speak and gets woof. The output is woof. Gotcha: a Protocol needs no inheritance. Any class with matching methods fits, and tools check it, not runtime. Modern LLD code uses it for interfaces without ABC.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-20": {
+   "narration": "Protocol is not enforced at runtime. Here Speaker is a runtime checkable Protocol with a speak method. Dog has speak. Rock is an empty class. We print isinstance of a Dog with Speaker, and isinstance of a Rock with Speaker. Pause and predict the output. Trace it. With runtime checkable, isinstance only looks for the method name. Dog has speak, so True. Rock does not, so False. The output is True, False. Gotcha: a Protocol does not block bad objects at runtime, and runtime checkable lets isinstance test method names only. Know what it does and does not guarantee.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-21": {
+   "narration": "Composition over inheritance. Here Engine has a start method that returns vroom. Car builds an Engine in its init and keeps it as an attribute. Car's start calls self dot engine dot start. We print Car's start. Pause and predict the output. Trace it. Building a Car creates an Engine inside it. Calling start on the Car forwards the call to that engine, which returns vroom. The output is vroom. Gotcha: prefer has a over is a. Hold another object in an attribute and delegate to it. ParkingLot has Levels, and Library has Books. Interviewers expect this in LLD.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-22": {
+   "narration": "Swapping behaviour by composition. Here Flat's price returns n. Half's price returns n floor divided by two. Cart takes a pricing object, and its total calls pricing dot price of n. We print a Cart with Flat, total of ten, then a Cart with Half, total of ten. Pause and predict the output. Trace it. Each Cart stores a different object and delegates to it. Flat returns ten. Half floor divides ten by two and returns five. The output is ten, five. Gotcha: passing a strategy object in lets you swap behaviour at runtime, while subclassing fixes it at class definition. This is the strategy pattern.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-23": {
+   "narration": "A mixin adds one capability. Here LogMixin has a log method that returns the class name in brackets, then the message. Base is empty. Service extends LogMixin first, then Base. We print Service's log of up. Then we print the names in Service's mro. Pause and predict the output. Trace it. The type of self is Service, so the bracket holds Service. The mro puts LogMixin right after Service, before Base. The output is: open bracket, Service, close bracket, up. Then the list Service, LogMixin, Base, object. Gotcha: a mixin is a small class with no state of its own, listed first in the bases to add methods. LoggingMixin and SerializableMixin appear in LLD codebases.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-24": {
+   "narration": "Overriding a class attribute. Here Vehicle has a class attribute rate of one, and a cost method that returns self dot rate times hours. Truck extends it and sets rate to five. We print Vehicle's cost for two hours, then Truck's cost for two hours. Pause and predict the output. Trace it. Self dot rate looks on the object's own class first. Vehicle finds one, so cost is two. Truck finds its own five, so cost is ten. The output is two, ten. Gotcha: class attributes are inherited too. A subclass can shadow them, and self dot attribute finds the subclass version. Use it for a fee or rate per subclass.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-25": {
+   "narration": "Rebinding a class attribute on a subclass. Here A has class attribute n of one. B extends A with pass. We set B dot n to five, then print A dot n and B dot n. Then we set A dot n to nine and print both again. Pause and predict the output. Trace it. Before the assignment, B would have shared A's value. Setting B dot n creates B's own attribute. So the first line is one, five. Changing A afterwards no longer reaches B. The output is: one, five. Then nine, five. Gotcha: assigning B dot n makes B's own attribute, and later changes to A dot n no longer reach B. Shared counters and registries in a hierarchy hit this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-26": {
+   "narration": "Call super dot init first. Here A's init sets x to one. B's init calls super dot init, then sets y to self dot x plus one. We build B and print its y. Pause and predict the output. Trace it. B's init runs the super call first, so x exists and equals one. Then y becomes one plus one, which is two. The output is two. Gotcha: call super dot init before using attributes the parent sets. Calling it last can break earlier lines, because x would not exist yet. Debugging AttributeError in subclasses often comes down to this order.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "inh-27": {
+   "narration": "A subclass can add new methods. Here A is empty. B extends A and adds a method extra that returns extra. We build a B and print its extra. Then, in a try, we call extra on a plain A, and print AttributeError if it fails. Pause and predict the output. Trace it. The B object has extra, so it prints extra. A plain A has no such method, so the call raises AttributeError, and the except block prints its name. The output is extra, then AttributeError. Gotcha: a subclass can add methods, but a parent object cannot call them. The call depends on the object's real type. Employee and Manager hierarchies show it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "inh-01",
+    "inh-02",
+    "inh-03",
+    "inh-04",
+    "inh-05",
+    "inh-06",
+    "inh-07",
+    "inh-08",
+    "inh-09",
+    "inh-10",
+    "inh-11",
+    "inh-12",
+    "inh-13",
+    "inh-14"
+   ],
+   "title": "Subclassing, super and the MRO",
+   "subtitle": "subclassing · super · MRO · ABC",
+   "items": [
+    "Subclass and override",
+    "Inherited methods come free",
+    "super().__init__ runs setup",
+    "Forgetting super().__init__",
+    "Parent __init__ runs by default",
+    "super() in an override",
+    "Calling the parent explicitly",
+    "Method resolution order",
+    "MRO decides which method",
+    "Cooperative super in a diamond",
+    "isinstance and issubclass",
+    "Polymorphism: same call",
+    "Base raising NotImplementedError",
+    "abc.ABC and @abstractmethod"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty nine. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty two, Inheritance and Polymorphism. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty two, Inheritance and Polymorphism, part one. Fourteen drills on three ideas. First, subclassing: overriding methods, inherited methods, and getting super dot init right. Second, super and the method resolution order, including the diamond. Third, polymorphism: isinstance, NotImplementedError, and abstract base classes. Let's begin.",
+   "recap": "Let's recap the traps. One: a subclass replaces any method it redefines, and lookup starts at the object's own class. Two: a subclass init must call super dot init, or the parent's attributes are never set. Three: super dot method extends the parent, instead of copying its code. Four: Python searches classes in mro order, parents left to right, ending at object. Five: super calls the next class in the mro, not the parent of the current class. Six: isinstance is True for subclass instances, but type equals Parent is not. Seven: an unimplemented abstract method makes construction raise TypeError. Next time, section twenty two continues with part two: abstract classes, duck typing, Protocol, composition and mixins. Until then, practise all fourteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "inh-01",
+    "inh-04",
+    "inh-06",
+    "inh-08",
+    "inh-10",
+    "inh-11",
+    "inh-14"
+   ],
+   "summary": "Inheritance and Polymorphism I of Python Drill for DSA: 14 drills on subclassing and overriding, super dot init and the forgotten call, calling the parent explicitly, the method resolution order, cooperative super in a diamond, isinstance, polymorphism, NotImplementedError and abstract base classes. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 29 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  },
+  {
+   "drills": [
+    "inh-15",
+    "inh-16",
+    "inh-17",
+    "inh-18",
+    "inh-19",
+    "inh-20",
+    "inh-21",
+    "inh-22",
+    "inh-23",
+    "inh-24",
+    "inh-25",
+    "inh-26",
+    "inh-27"
+   ],
+   "title": "ABCs, duck typing, composition, mixins",
+   "subtitle": "ABC · duck typing · Protocol · composition · mixins",
+   "items": [
+    "Must implement all abstracts",
+    "ABC with concrete methods",
+    "Duck typing: no shared base",
+    "Duck typing fails at call time",
+    "typing.Protocol",
+    "Protocol not enforced at runtime",
+    "Composition over inheritance",
+    "Swapping behaviour by composition",
+    "A mixin adds one capability",
+    "Overriding a class attribute",
+    "Rebinding a class attribute",
+    "Call super().__init__ first",
+    "Subclass can add new methods"
+   ],
+   "map": "This is Python Drill for DSA, episode thirty. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty two, Inheritance and Polymorphism. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty two, Inheritance and Polymorphism, part two. Thirteen drills on three ideas. First, abstract base classes and duck typing, including Protocol. Second, composition over inheritance and mixins. Third, class attributes in a hierarchy, super init order, and methods only a subclass has. Let's begin.",
+   "recap": "Let's recap the traps. One: a subclass is concrete only when every abstract method is overridden. Two: a missing method is found at call time as AttributeError, which is why ABC and Protocol exist. Three: a Protocol does not block bad objects at runtime. Four: prefer has a over is a, and delegate to an attribute. Five: pass a strategy object in to swap behaviour at runtime. Six: a mixin has no state of its own, and goes first in the bases. Seven: assigning B dot n makes B's own attribute, so later changes to A dot n no longer reach B. Eight: call super dot init before using attributes the parent sets. Next time, section twenty three, Dataclasses, Enums and Typing, part one. Until then, practise all thirteen of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "inh-15",
+    "inh-18",
+    "inh-20",
+    "inh-21",
+    "inh-22",
+    "inh-23",
+    "inh-25",
+    "inh-26"
+   ],
+   "summary": "Inheritance and Polymorphism II of Python Drill for DSA: 13 drills on abstract methods and concrete hooks, duck typing and its call-time failure, typing Protocol, composition over inheritance, the strategy pattern, mixins, class attribute overrides and rebinding, super init order and subclass-only methods. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 30 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

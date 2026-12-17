@@ -1,0 +1,560 @@
+{
+ "section": "17-bits-math",
+ "drills": {
+  "bit-01": {
+   "narration": "Binary strings with bin and format. Here x is ten. We print bin of x. Then format of x with the code b. Then format of x with the code zero eight b. Pause and predict the output. Trace it. Bin gives the binary digits with a zero b prefix. Format with b gives bare digits. Zero eight b pads them with zeros to width eight. The output is zero b one zero one zero. Then one zero one zero. Then zero zero zero zero one zero one zero. Gotcha: bin keeps the zero b prefix, so use format with b, or slice off the first two characters. Counting Bits and Reverse Bits use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-02": {
+   "narration": "Parsing binary. Here s is the string one, zero, one. We print int of s with base two, and plain int of s. Then int of the string zero b one zero one, with base two. Pause and predict the output. Trace it. With base two, one zero one means four plus one, which is five. Plain int reads it as decimal, one hundred and one. The zero b prefix is allowed when the base is two. The output is five, one hundred and one. Then five. Gotcha: int of a string with base two parses binary, but plain int of one zero one is one hundred and one. Add Binary uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-03": {
+   "narration": "Bitwise and, or, xor. Here a is zero b one one zero zero, and b is zero b one zero one zero. We print bin of a and b, then a or b, then a xor b. Pause and predict the output. Trace it. Compare bit by bit. And keeps bits set in both, leaving one zero zero zero. Or keeps bits set in either, giving one one one zero. Xor keeps bits that differ, giving zero one one zero. The output is zero b one zero zero zero. Then zero b one one one zero. Then zero b one one zero. Gotcha: and needs both bits, or needs either, and xor needs them to differ. Single Number uses xor.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-04": {
+   "narration": "Xor cancels pairs. Here nums is four, one, two, one, two. Ans starts at zero. For each x in nums, ans is xor equals x. Then we print ans. Pause and predict the output. Trace it. Zero xor four is four. Then each one and each two meets its twin and cancels back out. Only four has no partner, so it is left. The output is four. Gotcha: x xor x is zero, and x xor zero is x, so xor folding a list leaves the unpaired value. Single Number and Missing Number use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-05": {
+   "narration": "Shifts as multiply and divide. Here we print three shifted left by two, and thirteen shifted right by two. Then one shifted left by five. Then minus thirteen shifted right by two. Pause and predict the output. Trace it. Left by two multiplies by four, so three becomes twelve. Right by two floors thirteen over four, which is three. One shifted left by five is thirty two. Minus thirteen over four is minus three point two five, and the floor is minus four. The output is twelve, three. Then thirty two. Then minus four. Gotcha: shift left by k multiplies by two to the k, shift right floors, and one shifted left by k makes a mask. Subsets with bitmasks use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-06": {
+   "narration": "Check bit i with a shift. Here x is zero b one zero one zero. We print a list: for i in range four, x shifted right by i, and one. Then we print bool of x and one shifted left by three. Pause and predict the output. Trace it. Bit zero is the rightmost bit. Shifting right by i brings bit i to the end, and and one reads it. So we read zero, one, zero, one. Bit three is set, so the mask test is True. The output is the list zero, one, zero, one. Then True. Gotcha: bit zero is the rightmost, so shift right by i first, then and with one. Number of One Bits uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-07": {
+   "narration": "Set, clear and toggle bit i. Here x is zero b one zero one zero. We print bin of x or one shifted left by zero. Then x and the inverse of one shifted left by one. Then x xor one shifted left by three. Pause and predict the output. Trace it. Or sets bit zero, so ten becomes eleven. And with the inverted mask clears bit one, leaving one zero zero zero. Xor flips bit three off. The output is zero b one zero one one. Then zero b one zero zero zero. Then zero b one zero. Gotcha: set with or, clear with and plus an inverted mask, toggle with xor..",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-08": {
+   "narration": "Clear the lowest bit. Here x is zero b one zero one one zero zero. We print bin of x and x minus one. Then we print whether eight and seven equals zero, and whether six and five equals zero. Pause and predict the output. Trace it. Subtracting one flips the lowest one and the zeros below it, so and drops that one. Eight is a power of two, so eight and seven is zero. Six and five is four, not zero. The output is zero b one zero one zero zero zero. Then True, False. Gotcha: x and x minus one drops the lowest one bit, and a power of two becomes zero..",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-09": {
+   "narration": "Isolate the lowest bit. Here x is zero b one zero one one zero zero. We print bin of x and minus x. Then x and minus x again, as a plain number. Pause and predict the output. Trace it. Minus x is the inverse of x, plus one. That flips every bit above the lowest one and keeps the lowest one itself. So and leaves only that bit, which is one zero zero, or four. The output is zero b one zero zero. Then four. Gotcha: x and minus x keeps only the lowest one bit. Counting Bits and Single Number Three use it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-10": {
+   "narration": "Counting ones with bit count. Here x is zero b one zero one one. We print x dot bit count, and bin of x dot count of the string one. Then bit count of five xor six. Pause and predict the output. Trace it. Both ways find three ones in one zero one one. Five xor six is three, which has two ones. The output is three, three. Then two. Gotcha: bit count, in Python three point ten and up, counts one bits directly. It matches counting ones in the bin string for non negative numbers. Hamming Distance uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-11": {
+   "narration": "Negative numbers. Here we print bin of minus five. Then the inverse of five, and minus five shifted right by one. Then minus five and zero x F F. Pause and predict the output. Trace it. Bin shows a minus sign and the plain magnitude, not twos complement. The inverse of five is minus six. Shifting right floors, so minus five over two gives minus three. And with zero x F F reads the low eight bits, which is two hundred fifty one. The output is minus zero b one zero one. Then minus six, minus three. Then 251. Gotcha: bin of minus five is minus zero b one zero one, because Python ints have no fixed width. Sum of Two Integers needs masks.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-12": {
+   "narration": "Masking to thirty two bits. Here mask is zero x F F F F F F F F. X is minus one and mask. We print x. Back is the inverse of x xor mask, if x is over zero x seven F F F F F F F, otherwise x. We print back. Pause and predict the output. Trace it. Minus one and mask gives thirty two ones. That is above the signed maximum, so we convert back, giving minus one. The output is 4294967295. Then minus one. Gotcha: and with zero x F F F F F F F F to act like a thirty two bit unsigned int, and convert back if bit thirty one is set.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-13": {
+   "narration": "Add without plus. Here a is five and b is three. Mask is zero x F F F F F F F F. While b is not zero, a becomes a xor b, masked, and b becomes a and b shifted left by one, masked. Then we print a. Pause and predict the output. Trace it. Five xor three is six, with carry two. Six xor two is four, with carry four. Four xor four is zero, with carry eight. Then the sum is eight and the carry is zero. The output is eight. Gotcha: xor adds without carry, and a and b shifted left by one is the carry. Masking stops negatives looping forever.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-14": {
+   "narration": "Bitmask subsets. Here items is a, b, c. For mask in range of one shifted left by the length of items, we print mask, and the items i where mask shifted right by i, and one. Pause and predict the output. Trace it. Three items give eight masks. Mask five is one zero one, so a and c. The output is eight lines. Zero, empty list. One, a. Two, b. Three, a and b. Four, c. Five, a and c. Six, b and c. Seven, a, b and c. Gotcha: every integer from zero up to two to the n minus one is one subset, and bit i says whether item i is in. Subsets uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-15": {
+   "narration": "gcd and lcm. Here we import math. We print gcd of twelve and eighteen, and lcm of four and six. Then gcd of twelve, eighteen and thirty, and lcm of two, three and four. Pause and predict the output. Trace it. The gcd of twelve and eighteen is six. The lcm of four and six is twelve. Both functions accept several arguments. The gcd of all three is still six, and the lcm of two, three and four is twelve. The output is six, twelve. Then six, twelve. Gotcha: lcm of a and b is a times b floor divided by gcd, and math lcm needs Python three point nine. Water and Jug Problem uses gcd.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-16": {
+   "narration": "comb and factorial. Here we import math. We print comb of five and two, and factorial of five. Then comb of four plus three, and three. Pause and predict the output. Trace it. Five choose two is ten. Five factorial is one hundred twenty. Four plus three is seven, and seven choose three is thirty five. The output is ten, one hundred twenty. Then thirty five. Gotcha: comb is an exact big integer, so avoid n factorial divided by the other factorials with a slash, which gives a float. Unique Paths uses comb.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-17": {
+   "narration": "isqrt versus the power of one half. Here n is ten to the thirty, minus one. We print isqrt of n. Then int of n to the power zero point five. Then whether isqrt of thirty six, squared, equals thirty six. Pause and predict the output. Trace it. Isqrt is exact and gives fifteen nines. The float version rounds n up to ten to the thirty, so its root is ten to the fifteenth. Isqrt of thirty six is six, and six squared is thirty six. The output is fifteen nines. Then one followed by fifteen zeros. Then True. Gotcha: a float root can be off for big numbers, while isqrt is the exact integer floor root. Sqrt of x uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-18": {
+   "narration": "Modular power. Here we print pow of two, ten and one thousand. Then pow of three, two hundred and seven. Then pow of three, minus one and seven. Pause and predict the output. Trace it. Two to the ten is one thousand twenty four, and mod one thousand that is twenty four. Three to the two hundred, mod seven, is two. Three to the minus one, mod seven, is the modular inverse. That is five, since three times five is fifteen, which leaves one. The output is twenty four. Then two. Then five. Gotcha: pow with three arguments is fast modular exponentiation, while a to the b then mod builds the huge number first. Pow of x and n uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-19": {
+   "narration": "The ten to the nine plus seven modulus. Here mod is ten to the nine plus seven. We print mod, the type name of mod, and the type name of one e nine plus seven. Then x starts at one. Repeat a hundred times: x is x times three, mod mod. We print x. Pause and predict the output. Trace it. Mod is an int, but the literal one e nine plus seven is a float. The loop reduces each step, so x stays small, ending at 886041711. The output is 1000000007, int, float. Then 886041711. Gotcha: write ten to the nine plus seven, since one e nine plus seven is a float. Take mod after each step. Count Good Numbers uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-20": {
+   "narration": "Floor division and mod with negatives. Here we print minus seven floor divided by two, and minus seven mod three. Then int of minus seven divided by two. Then divmod of minus seven and two. Pause and predict the output. Trace it. Floor division goes toward minus infinity, so minus three point five becomes minus four. Minus seven mod three is two, since the result takes the sign of the divisor. Int of true division truncates toward zero, giving minus three. Divmod gives minus four and one. The output is minus four, two. Then minus three. Then minus four, one. Gotcha: floor division floors and mod follows the divisor, but int of a over b truncates toward zero. Divide Two Integers cares.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-21": {
+   "narration": "Float precision. Here we import math. We print zero point one plus zero point two, and whether it equals zero point three. Then isclose of that sum and zero point three. Then the sum rounded to two places. Pause and predict the output. Trace it. Floats are binary approximations, so the sum is slightly above zero point three, and the equality fails. Isclose allows a tiny tolerance. Rounding to two places gives zero point three. The output is 0.30000000000000004, False. Then True. Then zero point three. Gotcha: floats are binary approximations, so compare with isclose, never with double equals. Average computations care.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-22": {
+   "narration": "Python ints never overflow. Here x is two to the thirty one. We print x, and x times x times x. Then whether minus two to the thirty one is at most x, and x is at most two to the thirty one minus one. Pause and predict the output. Trace it. X is 2147483648, just above the thirty two bit maximum. Python keeps growing the integer, so the cube is exact: 9903520314283042199192993792. The range check fails. The output is 2147483648, then 9903520314283042199192993792. Then False. Gotcha: Python has no thirty two bit overflow, so a return zero on overflow rule needs an explicit range check. Reverse Integer and atoi need it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "bit-23": {
+   "narration": "Counting bits, the skeleton. Here n is five. Ans is a list of zeros, of length n plus one. For i from one to n, ans at i is ans at i shifted right by one, plus i and one. We print ans. Pause and predict the output. Trace it. Shifting right drops the last bit, and that answer is already known. Then we add one back if the last bit was set. So one gives one, two gives one, three gives two, four gives one, five gives two. The output is the list zero, one, one, two, one, two. Gotcha: ans at i is ans at i shifted right by one, plus the last bit. Counting Bits is this exact loop.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "bit-01",
+    "bit-02",
+    "bit-03",
+    "bit-04",
+    "bit-05",
+    "bit-06",
+    "bit-07",
+    "bit-08",
+    "bit-09",
+    "bit-10",
+    "bit-11",
+    "bit-12",
+    "bit-13",
+    "bit-14",
+    "bit-15",
+    "bit-16",
+    "bit-17",
+    "bit-18",
+    "bit-19",
+    "bit-20",
+    "bit-21",
+    "bit-22",
+    "bit-23"
+   ],
+   "title": "Bits, math and modular arithmetic",
+   "subtitle": "bit tricks · negatives and masks · math module · floats",
+   "items": [
+    "bin and format",
+    "int with base two",
+    "and, or, xor",
+    "xor cancels pairs",
+    "Shifts as multiply, divide",
+    "Check bit i",
+    "Set, clear, toggle bit i",
+    "Clear lowest bit",
+    "Isolate lowest bit",
+    "bit_count",
+    "Negative numbers and bits",
+    "Mask to 32 bits",
+    "Add without plus",
+    "Bitmask subsets",
+    "gcd and lcm",
+    "comb and factorial",
+    "isqrt vs float root",
+    "pow with a modulus",
+    "Modulus ten to the nine plus seven",
+    "Floor division, negative mod",
+    "Float precision",
+    "Ints never overflow",
+    "Skeleton: counting bits"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty three. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section seventeen, Bits and math. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section seventeen, Bits and math. Twenty three drills on four ideas. First, binary strings and the bitwise operators. Second, classic bit tricks: shifts, set and clear, lowest bit, xor cancelling, masks and subsets. Third, the math module, with gcd, comb, isqrt and modular power. Fourth, the traps: negative division, float precision and ints that never overflow. Let's begin.",
+   "recap": "Let's recap the traps. One: bin keeps its zero b prefix, so use format with b. Two: plain int of a string reads decimal, so pass base two for binary. Three: x and x minus one drops the lowest one bit. Four: bin of a negative number shows a minus sign, because Python ints have no fixed width. Five: adding with xor and carry needs a mask, or negatives loop forever. Six: a float root can be off for big numbers, so use isqrt. Seven: one e nine plus seven is a float, so write ten to the nine plus seven. Eight: floor division floors, but int of a over b truncates toward zero. Nine: never compare floats with double equals. Ten: Python ints never overflow, so check the range yourself. Next time, Itertools, section eighteen, the last section of Part A. Until then, practise all twenty three of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "bit-01",
+    "bit-02",
+    "bit-08",
+    "bit-11",
+    "bit-13",
+    "bit-17",
+    "bit-19",
+    "bit-20",
+    "bit-21",
+    "bit-22"
+   ],
+   "summary": "Bits and math of Python Drill for DSA: 23 drills on bin and format, parsing binary, the bitwise operators, xor cancelling, shifts and masks, set, clear and toggle, the lowest set bit, negative numbers and thirty two bit masking, bitmask subsets, then gcd, lcm, comb, isqrt, modular power, the ten to the nine plus seven modulus, negative floor division, float precision and unbounded ints. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 23 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

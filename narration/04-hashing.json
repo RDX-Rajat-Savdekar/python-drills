@@ -1,0 +1,1134 @@
+{
+ "section": "04-hashing",
+ "drills": {
+  "hash-01": {
+   "narration": "Create a dict. Here a is a dict, x one, y two. B is dict of x equals one, y equals two. C is dict of a list of pairs. We print whether a equals b equals c, and the length of a. Then a literal with k one and k two. Last, an empty dict, and the type names of empty braces and of set. Pause and predict the output. Trace it. All three builds match, with two keys. The repeated key keeps the last value. The output is: True, two. Then the dict k, two. Then an empty dict, dict, set. Gotcha: keys must be unique and hashable, and a repeated key silently keeps the last value. Two Sum starts here.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-02": {
+   "narration": "Brackets versus get. Here d is a dict, a one. We print d of a, get of a, get of z, and get of z with default zero. In a try, we read d of z, and on KeyError print KeyError and the error. Then print d. Pause and predict the output. Trace it. Get never raises. A missing key gives None, or your default. Brackets raise, and the error shows the key. The output is: one, one, None, zero. Then KeyError, z. Then the dict a one. Gotcha: d of k raises KeyError for a missing key, while get returns None or your default. Two Sum uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-03": {
+   "narration": "Assignment adds or overwrites. Here d starts empty. We set a to one, then a to two, then b to three. We print d and its length. Pause and predict the output. Trace it. The first assignment inserts a. The second finds a and replaces its value, so the dict does not grow. The third inserts b. The output is: the dict a two, b three, then two. Gotcha: assigning with brackets inserts a new key or overwrites an existing one. There is no separate add. LRU Cache and Group Anagrams lean on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-04": {
+   "narration": "The in operator checks keys. Here d is a dict, a ten. We print whether a is in d, whether ten is in d, and whether ten is in d dot values. Then whether z is not in d. Pause and predict the output. Trace it. The in operator looks at keys only. A is a key, so True. Ten is a value, so False. Searching the values view does find ten. And z is absent. The output is: True, False, True. Then True. Gotcha: k in d tests keys, fast on average. Values need d dot values, which scans every item. Contains Duplicate uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-05": {
+   "narration": "Setdefault. Here d starts empty. We call d dot setdefault of a and an empty list, and append one. Then again, appending two. We print d. Then we print setdefault of a with ignored, and setdefault of b with zero. Then d again. Pause and predict the output. Trace it. The first call inserts an empty list and returns it. The second returns that same list. An existing value is never replaced. Key b is new, so it gets zero. The output is: the dict a, list one, two. Then the list one, two, and zero. Then a, list one, two, and b zero. Gotcha: setdefault returns the value, inserting only if the key is missing. Group Anagrams uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-06": {
+   "narration": "Pop with a default. Here d is a dict, a one, b two. We print d dot pop of a, and d. Then pop of zz with default None. In a try, we pop zz with no default, and on KeyError print KeyError and the error. Pause and predict the output. Trace it. Pop removes a and returns one, leaving b. A missing key with a default quietly returns None. Without a default, it raises. The output is: one, and the dict b two. Then None. Then KeyError, zz. Gotcha: pop of k raises KeyError if k is missing, so pass a default to be safe. LRU Cache uses pop.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-07": {
+   "narration": "Del and popitem. Here d is a dict, a one, b two, c three. We delete a, and print d. Then we print d dot popitem, and d. Last, we clear d and print it. Pause and predict the output. Trace it. Delete removes a, leaving b and c. Popitem removes the pair inserted last, c three, and returns it as a tuple. Only b remains. Clear empties the dict. The output is: the dict b two, c three. Then the tuple c, three, and the dict b two. Then an empty dict. Gotcha: del raises KeyError if the key is absent, and popitem removes the last inserted pair. LRU Cache uses these.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-08": {
+   "narration": "Update merges dicts. Here a is a dict, x one, y two. We update a with y twenty and z thirty, and print a. Then x one piped with x nine and w zero. Last, update a with q equals five, and print a. Pause and predict the output. Trace it. Update overwrites y and adds z. The pipe makes a new dict, and the right side wins. The keyword update adds q. The output is: the dict x one, y twenty, z thirty. Then x nine, w zero. Then x one, y twenty, z thirty, q five. Gotcha: update overwrites matching keys with the right hand values, and the pipe makes a merged copy. LFU Cache uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-09": {
+   "narration": "Keys, values and items. Here d is a dict, a one, b two. We print lists of its keys, values and items. Then k is d dot keys. We add c three, and print list of k. Last, in a try, we index d dot keys at zero, and on TypeError print TypeError and the error. Pause and predict the output. Trace it. The keys object is a live view, so it sees c later. A view cannot be indexed. The output is: a, b. Then one, two. Then the pairs. Then a, b, c. Then TypeError, not subscriptable. Gotcha: these return live views, not lists, so wrap them in list. Top K Frequent uses items.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-10": {
+   "narration": "Looping over a dict. Here d is a dict, a one, b two. First we loop over d, printing each k on one line. Then we loop over items, printing k and v times ten. Last, we print the sum of the values, and max of d with key d dot get. Pause and predict the output. Trace it. A plain loop gives keys, a and b. Items gives pairs, so a ten, then b twenty. The sum is three, and the largest value belongs to b. The output is: a b. Then a ten. Then b twenty. Then three, b. Gotcha: for k in d gives keys, so use items for key and value together. Top K Frequent uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-11": {
+   "narration": "Insertion order is preserved. Here d starts empty. We loop over b, a, c, setting each to zero. Then set b to nine, and print the list of d. Then delete b, set it to one, and print the list again. Pause and predict the output. Trace it. Keys go in as b, a, c. Overwriting b keeps its position, so the list is still b, a, c. Deleting b removes it, and setting it again inserts it at the end. The output is: the list b, a, c. Then the list a, c, b. Gotcha: dicts remember insertion order, and overwriting a key keeps its original position. LRU Cache uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-12": {
+   "narration": "Changing a dict while iterating. Here d is a dict, a one, b two, c three. In a try, we loop over d, and delete the key whose value is two. On RuntimeError we print RuntimeError and the error. Then we loop over a list of d, deleting the key whose value is three. We print d. Pause and predict the output. Trace it. Deleting b during the first loop changes the size, so Python raises. The second loop walks a copy, so deleting c is safe. The output is: RuntimeError, dictionary changed size during iteration. Then the dict a one. Gotcha: adding or deleting keys while iterating raises RuntimeError, so loop over a list of d. LRU Cache hits this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-13": {
+   "narration": "Dict comprehension. Here nums is five, seven, five. We print x to i, for i and x in enumerate of nums. Then each letter c of a, b, c mapped to ord of c minus ninety six. Then dict of zip of a, b with one, two. Last, a flipped dict, swapping keys and values. Pause and predict the output. Trace it. The later index two overwrites zero. Ord of a is ninety seven, so a is one. The output is: the dict five two, seven one. Then a one, b two, c three. Then a one, b two. Then one a, two b. Gotcha: later duplicate keys overwrite earlier ones. Two Sum uses an index map.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-14": {
+   "narration": "Default dict of int. Here we import defaultdict, and d is defaultdict of int. We loop over a, a, b, adding one to d of c. We print dict of d. Then we print d of zzz, and the length of d. Pause and predict the output. Trace it. A missing key gets zero, so each plus equals works. The counts are a two, b one. Reading zzz gives zero, but also inserts that key, so the length is three. The output is: the dict a two, b one. Then zero, three. Gotcha: reading a missing key on a defaultdict inserts it, so even a lookup grows the dict. Valid Anagram uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-15": {
+   "narration": "Default dict of list. Here g is defaultdict of list. We loop over the pairs one two, one three, two three, appending b to g of a. We print dict of g. Then we print g of nine, and whether nine is in g. Pause and predict the output. Trace it. Each missing key gets a fresh empty list. Key one collects two and three. Key two collects three. Reading nine creates an empty list, so nine is now in g. The output is: the dict one, list two, three, and two, list three. Then an empty list, and True. Gotcha: defaultdict of list calls list for a missing key, so append just works. Course Schedule builds graphs this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-16": {
+   "narration": "Default dict of set. Here rows is defaultdict of set. We loop over the pairs zero five, zero five, zero three, one five, adding v to rows of r. We print each key with its sorted values. Then whether five is in rows of zero, and seven in rows of one. Pause and predict the output. Trace it. Row zero gets five twice, but a set keeps one, plus three. Row one gets five. The checks are True and False. The output is: the dict zero, list three, five, and one, list five. Then True, False. Gotcha: defaultdict of set groups unique values per key, and you use add, not append. Valid Sudoku uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-17": {
+   "narration": "Counting with get plus one. Here d starts empty. For each x in banana, d of x is d dot get of x with zero, plus one. We print d. Then in a try, e is empty, and we do e of a plus equals one. On KeyError we print KeyError and the error. Pause and predict the output. Trace it. Get supplies zero for a new letter. B once, a three times, n twice, in first seen order. Plus equals alone reads a missing key, and raises. The output is: the dict b one, a three, n two. Then KeyError, a. Gotcha: get with zero plus one counts with no import, while plus equals alone raises KeyError. Valid Anagram uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-18": {
+   "narration": "Counter basics. Here c is Counter of banana. We print c. Then c of a, the length of c, and the sum of its values. Last, Counter of one, one, two, and an empty Counter. Pause and predict the output. Trace it. A appears three times, n twice, b once, and it prints biggest count first. The length is three, the distinct letters, and the values add to six. The output is: Counter with a three, n two, b one. Then three, three, six. Then Counter with one two, two one, and an empty Counter. Gotcha: Counter counts an iterable, and it is a dict subclass, so keys, items and len all work. Top K Frequent uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-19": {
+   "narration": "Counter returns zero for missing keys. Here c is Counter of a, a, b. We print c of z and the length. Then we add one to c of z, and print c of z and the length again. Last, whether q is in c. Pause and predict the output. Trace it. Reading z gives zero, but is not stored, so the length stays two. After plus equals one, z exists, and the length is three. Q was never added. The output is: zero, two. Then one, three. Then False. Gotcha: Counter returns zero for a missing key and does not insert it, unlike defaultdict. Ransom Note relies on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-20": {
+   "narration": "Most common. Here c is Counter of a, b, b, c, c, c, d, d. We print most common of two. Then just the items from the top two. Last, the final pair of most common with no argument. Pause and predict the output. Trace it. Counts are a one, b two, c three, d two. The top two are c, then b. Ties keep first seen order. With no argument, it lists everything, highest to lowest, so the last is a. The output is: the pairs c three and b two. Then the list c, b. Then the pair a, one. Gotcha: most common of k returns item and count pairs, sorted by count descending. Top K Frequent Words uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-21": {
+   "narration": "Counter equality for anagrams. Here we print whether Counter of rat equals Counter of tar. Then rat against tars. Last, Counter of a, a, b against a plain dict, a two, b one. Pause and predict the output. Trace it. Rat and tar have the same counts. Tars has an extra s. A Counter is a dict, so it can equal a plain dict with the same contents. The output is: True. Then False. Then True. Gotcha: Counters compare by contents, so Counter of a equals Counter of b is a complete anagram test. Valid Anagram uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-22": {
+   "narration": "Counter arithmetic. Here a is Counter of a, a, b, b, c, and b is Counter of a, b, d. We print a plus b, a minus b, a and b with the ampersand, and b minus a. Pause and predict the output. Trace it. Plus adds counts. Minus subtracts and drops anything at zero or below. The ampersand takes the minimum. For b minus a, only d is left. The output is: a three, b three, c one, d one. Then a one, b one, c one. Then a one, b one. Then d one. Gotcha: Counter minus Counter drops counts that fall to zero. The ampersand is the minimum, the pipe the maximum. Ransom Note uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-23": {
+   "narration": "Counter elements. Here c is Counter of abab. We print the list of c dot elements. Then the sorted elements joined into a string. Last, each key repeated its count, joined, over most common. Pause and predict the output. Trace it. Elements expands counts back into repeated items, grouped by key, so a, a, b, b. Sorting and joining gives the string a a b b. The last line repeats each key by its count, giving the same string. The output is: the list a, a, b, b. Then a a b b joined. Then a a b b joined again. Gotcha: elements expands counts into repeated items, grouped by key. Sort Characters by Frequency uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-24": {
+   "narration": "Counter subtract and update. Here c is Counter of a, a, b. We update c with a, b, and print c. Then subtract four a letters, and print c. Then print plus c. Last, whether all values are at least zero. Pause and predict the output. Trace it. Update adds, so a is three and b is two. Subtract makes a minus one, which Counter allows. Plus c drops zero and negative counts, leaving b two. The last check finds a negative, so False. The output is: a three, b two. Then b two, a minus one. Then b two. Then False. Gotcha: update adds and subtract subtracts, with negatives allowed, unlike Counter minus Counter. Minimum Window Substring uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-25": {
+   "narration": "Set basics. Here s is an empty set. We loop over three, one, three, adding each. We print sorted s and its length. Then the type names of empty braces, and of braces with one. Then whether two is in s, and three. Last, whether the list three, one, three differs in length from its set. Pause and predict the output. Trace it. The duplicate three is stored once, so s is one and three. Empty braces make a dict. The list has three items, the set two. The output is: the list one, three, then two. Then dict, set. Then False, True. Then True. Gotcha: empty braces are a dict, so use set for an empty set. Contains Duplicate uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-26": {
+   "narration": "Remove versus discard. Here s is the set one, two. We discard nine, remove one, and print sorted s. In a try, we remove nine, and on KeyError print KeyError and the error. Last, we print s dot pop, and s. Pause and predict the output. Trace it. Discard of a missing item does nothing. Remove of one works, leaving two. Removing nine raises. Pop takes the only item left, two, so s is empty and prints as set with brackets. The output is: the list two. Then KeyError, nine. Then two, and set. Gotcha: remove raises KeyError when the item is absent, while discard silently does nothing. Longest Consecutive Sequence uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-27": {
+   "narration": "Set operations. Here a is one, two, three, and b is three, four. We print sorted a union b, and a intersect b. Then a minus b, b minus a, and the symmetric difference. Last, whether a is a subset of one, two, three, nine. Pause and predict the output. Trace it. Union is one to four. Intersection is three. A minus b is one, two. B minus a is four. Symmetric difference keeps items in only one set. The output is: one, two, three, four, and three. Then one, two, and four, and one, two, four. Then True. Gotcha: a minus b depends on order, but union and intersection do not. Missing Number uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-28": {
+   "narration": "Set methods accept any iterable. Here a is the set one, two. We print sorted a dot union of the list five, six. In a try, we pipe a with that list, and on TypeError print TypeError. Then update a with seven, eight, and print sorted a. Last, sorted intersection with one, seven, ninety nine. Pause and predict the output. Trace it. The method takes a list, so union works. The operator needs two sets, so it raises. Update adds seven and eight. Intersection keeps one and seven. The output is: one, two, five, six. Then TypeError. Then one, two, seven, eight. Then one, seven. Gotcha: methods like union take any iterable, but the operators need two sets. Contains Duplicate uses these.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-29": {
+   "narration": "Set comprehension. Here nums is one, two, two, three, three, three. We print sorted x mod two as a set. Then sorted x times x as a set. Last, the type names of a braces comprehension with x, and one with x colon one. Pause and predict the output. Trace it. Mod two gives only zero and one, as duplicates collapse. Squares are one, four, nine. Braces with just a value make a set. Braces with a colon make a dict. The output is: the list zero, one. Then one, four, nine. Then set, dict. Gotcha: a comprehension in braces is a set, and one with a colon between key and value is a dict. Happy Number uses sets this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-30": {
+   "narration": "Sets lose order and cannot be indexed. Here s is the set b, a, c. We print sorted s. In a try, we read s of zero, and on TypeError print TypeError and the error. Last, we print next of iter of the set five, then min of s, then the length. Pause and predict the output. Trace it. Sorted gives a, b, c. A set has no positions, so indexing raises. Min is a. The output is: the list a, b, c. Then TypeError, set object is not subscriptable. Then five, a, three. Gotcha: sets have no order and no index, so print sorted s, never a set of strings. Longest Consecutive Sequence uses sets.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-31": {
+   "narration": "Lists cannot be dict keys. Here d is empty. In a try, we set d of the list one, two to x, and on TypeError print TypeError. In another try, we make a set containing the list one, and print TypeError on failure. Last, whether hash of tuple one, two equals hash of tuple one, two. Pause and predict the output. Trace it. A list is mutable, so it has no stable hash. Both attempts raise. Equal tuples hash the same. The output is: TypeError. Then TypeError. Then True. Gotcha: mutable types like list, dict and set are unhashable, so using one as a key or set item raises TypeError. Group Anagrams runs into this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-32": {
+   "narration": "Tuples as dict keys. Here d is empty. We set d of zero, one to wall, and two, three to open. We print the value at zero, one, whether two, three is in d, and whether nine, nine is. Then a dict keyed by tuple of the list one, two, with value five. Last, a set with zero, zero, checked. Pause and predict the output. Trace it. Tuples of numbers are hashable. Tuple of a list turns it into one, two. The output is: wall, True, False. Then the dict one two to five. Then True. Gotcha: a tuple key works if all its items are hashable, and tuple converts a list. Perfect for row and column pairs. Number of Islands uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-33": {
+   "narration": "Frozenset as a key. Here fs is frozenset of two, one, two. We print sorted fs and its length. Then d maps fs to x, and we print d at frozenset one, two. Next, whether a set of frozensets one two and two one equals a set of one frozenset. Last, in a try, fs dot add three, and on AttributeError print AttributeError. Pause and predict the output. Trace it. Equal frozensets hash alike, so lookups work. Frozenset has no add. The output is: the list one, two, and two. Then x. Then True. Then AttributeError. Gotcha: frozenset is an immutable set, so it can be a dict key or live inside a set.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-34": {
+   "narration": "Group anagrams with a sorted key. Here groups is a defaultdict of list. We loop over eat, tea, tan, ate, nat. The key is the sorted letters joined into a string, and we append the word to that group. We print the values, then the keys. Pause and predict the output. Trace it. Eat, tea and ate all sort to a, e, t. Tan and nat both sort to a, n, t. Groups form in order of arrival. The output is: the lists eat, tea, ate, and tan, nat. Then the keys, aet and ant. Gotcha: key by join of sorted w, a string, and never by the list that sorted returns. Group Anagrams is this exact pattern.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-35": {
+   "narration": "Group anagrams with a count tuple. Here groups is a defaultdict of list. We loop over ab, ba, cc. For each word, count is twenty six zeros. For each letter, we add one at ord of c minus ord of a. Then we append the word to groups of tuple of count. We print the values, and the length of the first key. Pause and predict the output. Trace it. Ab and ba give the same counts, so they share a key. Cc has its own. The output is: the lists ab, ba, and cc. Then twenty six. Gotcha: turn the count list into a tuple to use it as a key, because lists are unhashable. Group Anagrams uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-36": {
+   "narration": "The two sum skeleton. Here nums is two, seven, eleven, fifteen, and target is nine. Seen starts empty. For each index i and number x, if target minus x is in seen, we print its index and i, then break. Otherwise we store seen of x as i. Then we print seen. Pause and predict the output. Trace it. At zero, x is two, and seven is not seen, so we store two at zero. At one, x is seven, and nine minus seven is two, found at zero. We print and break. The output is: zero, one. Then the dict two zero. Gotcha: check the complement before storing the current number, so an item cannot pair with itself. Two Sum is exactly this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-37": {
+   "narration": "First unique character. Here s is leetcode, and c is Counter of s. We loop over index i and letter ch, and if c of ch is one, we print i and ch, then break. Then we print the first key with value one, with default None. Pause and predict the output. Trace it. L appears once. At index zero, c of l is one, so we print zero and l. The second line walks the counter in insertion order, and l is the first key with count one. The output is: zero, l. Then l. Gotcha: count first, then scan the original string in order, because the dict alone does not know which position wins. First Unique Character in a String is this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-38": {
+   "narration": "Sort dict items by value. Here d is a dict, a two, b five, c one. We print sorted items by value, then the top two by negative value. Next, sorted d with key d dot get, reversed. Last, the dict of sorted items. Pause and predict the output. Trace it. Sorting by value goes c, a, b. Negating puts the largest first, and the slice takes two. Sorting keys by get, reversed, gives b, a, c. The output is: the pairs c one, a two, b five. Then b five, a two. Then b, a, c. Then the dict a two, b five, c one. Gotcha: sorted of items returns a list of pairs, so wrap it in dict to rebuild one.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-39": {
+   "narration": "Sort by count, then key. Here c is Counter of b, a, b, c, a, d. We print sorted items with the key negative count, then word. Then the words from that order, first three. Pause and predict the output. Trace it. Counts are b two, a two, c one, d one. Higher counts come first. Ties break alphabetically, so a before b, and c before d. The words begin a, b, c. The output is: the pairs a two, b two, c one, d one. Then the list a, b, c. Gotcha: a tuple key sorts by the first item, then the second, so negative count and word gives count descending, word ascending. Top K Frequent Words needs exactly this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-40": {
+   "narration": "Max and min by dict value. Here d is a dict, a two, b five, c one. We print max of d, then max of d with key d dot get, then min with that key. Then max of items by value. Pause and predict the output. Trace it. Max of d alone compares keys, so it gives c, the largest letter. With key get, it compares values, so b for five, and c for one. Max of items gives the pair b five. The output is: c, b, c. Then the pair b, five. Gotcha: max of d with key d dot get returns the key with the largest value. Majority Element uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-41": {
+   "narration": "A hash map of prefix sums. Here nums is one, two, three, and k is three. Seen is zero to one. For each x, we add x to total, add seen dot get of total minus k, default zero, to ans, then count total in seen. We print ans and seen. Pause and predict the output. Trace it. At three, we look for zero, found once, so ans is one. At six, three is found once, so ans is two. The output is: two, then the dict zero one, one one, three one, six one. Gotcha: seed the map with zero to one, so a prefix equal to k on its own is counted. Subarray Sum Equals K uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-42": {
+   "narration": "An index map for a pattern check. Here a is egg and b is add. M one and m two are empty, and ok is True. We zip a and b. For each x and y, if setdefault of x to y differs from y, or the reverse map differs, ok is False. We print ok and m one. Then whether the set sizes of a, b and the pairs match. Pause and predict the output. Trace it. E maps to a, g maps to d, and g again still maps to d. The output is: True, and the dict e a, g d. Then True. Gotcha: check both directions, or one letter can map to two others. Isomorphic Strings uses it.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-43": {
+   "narration": "The shared list trap in fromkeys. Here d is fromkeys of a, b, with an empty list. We append one to d of a, and print d. Then e is a comprehension giving each key a new empty list. Same append, print e. Last, fromkeys with zero. Pause and predict the output. Trace it. Fromkeys uses one list for every key, so appending through a shows under b too. The comprehension builds a list per key. The output is: the dict a, list one, and b, list one. Then a, list one, and b, empty list. Then a zero, b zero. Gotcha: fromkeys with an empty list shares one list across all keys. Use a comprehension. Group Anagrams hits this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-44": {
+   "narration": "Get with a mutable default. Here d is empty. We call get of a with an empty list, and append one. We print d. Then setdefault of a with an empty list, append one, and print d. Last, d of b is get of b with an empty list, plus the list two, and print d. Pause and predict the output. Trace it. Get hands back a throwaway list that is never stored, so d stays empty. Setdefault stores it. Adding lists makes a new one. The output is: an empty dict. Then the dict a, list one. Then a, list one, and b, list two. Gotcha: get with an empty list returns one that is not stored, so appending changes nothing.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-45": {
+   "narration": "Check and delete in one step. Here d is a dict, a two, b one. For each c in a, b, we subtract one from d of c, and if it hits zero, we delete the key. We print d and its length. Pause and predict the output. Trace it. For a, two becomes one, so a stays. For b, one becomes zero, so b is deleted. One key remains. The output is: the dict a one, then one. Gotcha: decrement a count and delete the key at zero, so the length tracks the number of distinct items. Minimum Window Substring, and Fruits into Baskets, use this idea.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-46": {
+   "narration": "Counter on lists needs hashable items. Here rows is the lists one two, one two, and three. In a try, we call Counter of rows, and on TypeError print TypeError and the error. Then we print Counter of tuple r for each r in rows. Pause and predict the output. Trace it. Counter uses a dict, so items must be hashable. A list is not, so it raises. Converting each row to a tuple fixes it. One two appears twice, and three once. The output is: TypeError, unhashable type list. Then Counter with the tuple one two counting two, and the tuple three counting one. Gotcha: Counter counts hashable items only, so convert inner lists to tuples first. Duplicate Subtrees uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "hash-47": {
+   "narration": "One, one point zero and True collide. Here d is the dict one to a. We set d of one point zero to b, then d of True to c. We print d and its length. Then hash of two against two point zero, and the set one, True, one point zero. Pause and predict the output. Trace it. One, one point zero and True are equal and hash the same, so they are one key. The key stays one, but the value ends as c. The length is one. The output is: the dict one to c, and one. Then True, and the set one. Gotcha: one, one point zero and True collide as one dict key. Contains Duplicate touches this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "hash-01",
+    "hash-02",
+    "hash-03",
+    "hash-04",
+    "hash-05",
+    "hash-06",
+    "hash-07",
+    "hash-08",
+    "hash-09",
+    "hash-10",
+    "hash-11",
+    "hash-12",
+    "hash-13",
+    "hash-14",
+    "hash-15",
+    "hash-16",
+    "hash-17",
+    "hash-18",
+    "hash-19",
+    "hash-20",
+    "hash-21",
+    "hash-22",
+    "hash-23",
+    "hash-24"
+   ],
+   "title": "Dicts, defaultdict and Counter",
+   "subtitle": "dict · defaultdict · Counter",
+   "items": [
+    "Create a dict",
+    "[] raises, get does not",
+    "Assignment adds or overwrites",
+    "in checks keys",
+    "setdefault",
+    "pop with a default",
+    "del and popitem",
+    "update merges dicts",
+    "keys, values and items",
+    "Loop over a dict",
+    "Insertion order is preserved",
+    "Changing a dict while iterating",
+    "Dict comprehension",
+    "defaultdict of int",
+    "defaultdict of list",
+    "defaultdict of set",
+    "Counting with get plus one",
+    "Counter basics",
+    "Counter returns 0 for missing",
+    "most_common",
+    "Counter equality for anagrams",
+    "Counter arithmetic",
+    "Counter elements",
+    "Counter subtract and update"
+   ],
+   "map": "This is Python Drill for DSA, episode eight. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section four, Hashing. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section four, Hashing, part one. Twenty four drills on three ideas. First, plain dicts: creating, reading with brackets and get, setdefault, pop, del, update, views, loops, order and safe iteration. Second, defaultdict with int, list and set. Third, counting: get plus one, Counter, most common, Counter arithmetic, elements, update and subtract. Let's begin.",
+   "recap": "Let's recap the traps. One: a repeated key in a dict literal keeps the last value. Two: d of k raises KeyError, while get returns None or your default. Three: in checks keys, not values. Four: pop of a missing key raises unless you pass a default. Five: keys, values and items are live views, so wrap them in list. Six: deleting keys while iterating raises RuntimeError, so loop over a list of d. Seven: reading a missing key on a defaultdict inserts it. Eight: Counter returns zero for a missing key without inserting it. Nine: Counter minus Counter drops counts at zero, but subtract allows negatives. Next time, Hashing part two covers sets, hashable keys and classic hash map patterns. Until then, practise all twenty four of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "hash-01",
+    "hash-02",
+    "hash-04",
+    "hash-06",
+    "hash-09",
+    "hash-12",
+    "hash-14",
+    "hash-19",
+    "hash-24"
+   ],
+   "summary": "Hashing I of Python Drill for DSA: 24 drills on creating dicts, brackets versus get, setdefault, pop, del, update, keys, values and items views, looping, insertion order, changing a dict while iterating, dict comprehensions, defaultdict with int, list and set, counting with get, and Counter including most_common, arithmetic, elements, update and subtract. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 8 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  },
+  {
+   "drills": [
+    "hash-25",
+    "hash-26",
+    "hash-27",
+    "hash-28",
+    "hash-29",
+    "hash-30",
+    "hash-31",
+    "hash-32",
+    "hash-33",
+    "hash-34",
+    "hash-35",
+    "hash-36",
+    "hash-37",
+    "hash-38",
+    "hash-39",
+    "hash-40",
+    "hash-41",
+    "hash-42",
+    "hash-43",
+    "hash-44",
+    "hash-45",
+    "hash-46",
+    "hash-47"
+   ],
+   "title": "Sets, hashable keys, patterns",
+   "subtitle": "sets · hashability · hash map patterns",
+   "items": [
+    "Set basics",
+    "remove vs discard",
+    "Set operations",
+    "Set methods take any iterable",
+    "Set comprehension",
+    "Sets lose order, no index",
+    "Lists cannot be dict keys",
+    "Tuples as dict keys",
+    "frozenset as a key",
+    "Group anagrams: sorted key",
+    "Group anagrams: count tuple",
+    "Two sum seen-map skeleton",
+    "First unique character",
+    "Sort dict items by value",
+    "Sort by count, then key",
+    "Max and min by dict value",
+    "Prefix sums in a hash map",
+    "Index map for a pattern",
+    "fromkeys shares one list",
+    "get with a mutable default",
+    "Check and delete in one step",
+    "Counter needs hashable items",
+    "1, 1.0 and True collide"
+   ],
+   "map": "This is Python Drill for DSA, episode nine. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section four, Hashing. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section four, Hashing, part two. Twenty three drills on three ideas. First, sets: basics, remove and discard, operations, methods, comprehensions and order. Second, hashability: why lists fail as keys, tuples and frozensets as keys, and the one, one point zero and True collision. Third, classic hash map patterns: group anagrams, two sum, first unique character, sorting by value, prefix sums and pattern checks. Let's begin.",
+   "recap": "Let's recap the traps. One: empty braces make a dict, so use set for an empty set. Two: remove raises KeyError, while discard does not. Three: set operators need two sets, but methods take any iterable. Four: sets have no order and no index, so print sorted s. Five: lists are unhashable, so use tuples as keys. Six: key group anagrams by the joined sorted string, never by a list. Seven: in two sum, check the complement before storing the number. Eight: fromkeys with an empty list shares one list, and get with an empty list is never stored. Nine: one, one point zero and True are the same key. Next time, section five, Two Pointers. Until then, practise all twenty three of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "hash-25",
+    "hash-26",
+    "hash-28",
+    "hash-30",
+    "hash-31",
+    "hash-34",
+    "hash-36",
+    "hash-43",
+    "hash-47"
+   ],
+   "summary": "Hashing II of Python Drill for DSA: 23 drills on set basics, remove versus discard, set operations and methods, set comprehensions, why sets have no order, hashability, tuples and frozensets as keys, group anagrams, two sum, first unique character, sorting dict items, prefix sum hash maps, pattern checks, shared mutable defaults and the one, 1.0 and True key collision. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 9 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}

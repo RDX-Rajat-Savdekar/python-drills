@@ -1,0 +1,559 @@
+{
+ "section": "21-decorators",
+ "drills": {
+  "deco-01": {
+   "narration": "Functions are values. Here hi is a function that returns the string hi. G equals hi, with no parentheses. We print g called, and whether g is hi. Then funcs is a list holding hi and len. We print funcs at index one, called on the string a, b, c. Pause and predict the output. Trace it. Assigning hi to g copies no code. Both names point at the same function object, so g is hi is True. Funcs at index one is len, and len of three letters is three. The output is: hi, True. Then three. Gotcha: a function name is just a variable, so you can assign, store and pass it without calling it. Sort keys and dispatch tables use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-02": {
+   "narration": "Passing a function as an argument. Here apply takes f and x, and returns f of x. Double returns n times two. We print apply of double and four. Then we print apply of len and the string a, b, c, d. Pause and predict the output. Trace it. In the first call, f is double, so f of four is eight. In the second call, f is len, so f of the string is four. The output is eight, then four. Gotcha: pass f, not f with parentheses. With parentheses you pass the result, not the function. Sorted with a key, map and callbacks all rely on this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-03": {
+   "narration": "Returning a function. Here make adder takes n, and defines an inner function add that returns x plus n. It returns add itself. Add three is make adder of three. We print add three of ten, and make adder of one hundred, called on one. Pause and predict the output. Trace it. Add three remembers that n is three, so ten becomes thirteen. The second maker remembers n as one hundred, so one becomes one hundred and one. The output is thirteen, then one hundred and one. Gotcha: a function can build and return another function, and the inner one remembers the outer variables. Decorators are built exactly this way.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-04": {
+   "narration": "A closure captures a variable. Here counter sets n to zero, then defines inc. Inc says nonlocal n, adds one to n, and returns n. Counter returns inc. We call counter once and keep it as c. Then we print c called three times. Pause and predict the output. Trace it. All three calls share the same n. The first call makes it one, then two, then three. Nonlocal lets inc rebind n instead of making a new local. The output is one, two, three. Gotcha: a closure sees the outer variable, not a copy, and to rebind it you need nonlocal. Every stateful decorator uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-05": {
+   "narration": "Closure in a loop trap. Here fs is a list of lambdas that each return i, one for each i in range three. We print every f called. Then gs is the same, but each lambda has i equals i as a default argument. We print every g called. Pause and predict the output. Trace it. Closures look up i when they are called, and by then the loop has ended with i equal to two. So fs gives two, two, two. Defaults are evaluated at definition time, so gs freezes zero, one, two. The output is the list two, two, two, then the list zero, one, two. Gotcha: bind with a default argument. Callbacks built in loops hit this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-06": {
+   "narration": "A decorator by hand. Here shout takes a function f, and defines wrapper. Wrapper calls f, uppercases the result, and adds an exclamation mark. Shout returns wrapper. Hello returns the string hello. Then hello equals shout of hello. We print hello called. Pause and predict the output. Trace it. Shout receives the old hello and hands back wrapper. The name hello now points at wrapper. Calling it runs the old hello, which gives hello, then uppercases it and adds the mark. The output is HELLO with an exclamation mark. Gotcha: a decorator takes a function and returns a new function that wraps it. Knowing this lets you read any decorated code.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-07": {
+   "narration": "The at syntax is sugar. Here shout is the same decorator as before. It wraps f in a wrapper that uppercases the result and adds an exclamation mark. But now hello is written with at shout on the line above def. We print hello called. Pause and predict the output. Trace it. At shout above def hello means exactly hello equals shout of hello. It happens once, when the def runs. After that, hello is the wrapper. The output is HELLO with an exclamation mark, same as before. Gotcha: at deco is just f equals deco of f, applied once at definition time.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-08": {
+   "narration": "A wrapper must pass arguments through. Here twice takes f, and its wrapper accepts star args and star star kwargs. Wrapper calls f once, then returns a second call of f. Add takes a, with b defaulting to zero. It prints add and returns a plus b. We print add of one, with b equals two. Pause and predict the output. Trace it. The wrapper forwards one and b equals two. The first call prints add. The second call prints add again and returns three. The output is add, add, three. Gotcha: use star args and star star kwargs, and return the result. Forget return, and the decorated function gives None.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-09": {
+   "narration": "Forgetting return in the wrapper. Here log takes f. Its wrapper accepts star a, and calls f of star a, but never returns it. Add returns a plus b, and is decorated with at log. We print add of one, two. Pause and predict the output. Trace it. The name add now points at wrapper. Wrapper calls the real add, which computes three. But that value is thrown away. Without a return statement, wrapper gives back None. The output is None. Gotcha: if the wrapper calls f but does not return it, every decorated call quietly returns None. This is a classic bug in logging and timing decorators.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-10": {
+   "narration": "A logging decorator. Here log takes f. Its wrapper accepts star args. It prints call, then f dot name, then the args. It calls f, prints done and the result, and returns the result. Add returns a plus b, decorated with at log. We call add of two, three. Pause and predict the output. Trace it. The wrapper runs first. It prints call add, with the args as the tuple two, three. Then the real add gives five. The wrapper prints done five, and returns five. The output is: call add, two, three. Then done five. Gotcha: a logging decorator runs code before and after f, and returns f's result unchanged. Timing and access checks follow this shape.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-11": {
+   "narration": "A decorator hides the function's name. Here deco takes f, and wrapper accepts star a and returns f of star a. Add has the docstring adds, and is decorated with at deco. We print add dot name, and add dot doc. Pause and predict the output. Trace it. After decoration, add is really wrapper. So its name is wrapper. Wrapper has no docstring of its own, so its doc is None. The output is wrapper, None. Gotcha: after decoration, the name and docstring belong to the wrapper, which makes stack traces and documentation confusing.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-12": {
+   "narration": "Functools wraps keeps the name. Here we import wraps from functools. Deco takes f, and wrapper is decorated with wraps of f. Wrapper accepts star a and returns f of star a. Add has the docstring adds, and is decorated with at deco. We print add dot name and add dot doc. Pause and predict the output. Trace it. Wraps copies the name and docstring from f onto wrapper. So even though add is now the wrapper, it still reports its original identity. The output is add, adds. Gotcha: put wraps of f on the wrapper so the decorated function keeps its name and docstring. Every well written decorator does this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-13": {
+   "narration": "Decorator with arguments, three levels. Here repeat takes n. Inside it, deco takes f. Inside that, wrapper accepts star a, loops n times calling f, and returns the last result. Hi takes a name and prints hi and the name. It is decorated with at repeat of three. We call hi with the string sam. Pause and predict the output. Trace it. Repeat of three runs first, and returns deco. Then deco wraps hi. Calling the wrapper runs hi three times. The output is hi sam, three times. Gotcha: at deco of three calls deco of three first, which must return the real decorator. So you need a factory, a decorator and a wrapper.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-14": {
+   "narration": "Stacked decorators apply bottom up. Here A takes f and returns a lambda that gives the string A, open bracket, plus f called, plus close bracket. B does the same with the letter B. Hi returns the string hi, with at A above at B above it. We print hi called. Pause and predict the output. Trace it. B wraps hi first, since it is closest to def. Then A wraps the result. When called, the outermost one runs first, and calls inward. So the text nests with A outside and B inside. The output is A, open bracket, B, open bracket, hi, close bracket, close bracket. Gotcha: decorators apply from the one closest to def upward, but the outermost runs first when called.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-15": {
+   "narration": "A decorator that keeps state. Here count takes f. Its wrapper adds one to wrapper dot calls, and returns f of star a. After defining wrapper, we set wrapper dot calls to zero. F returns x, and is decorated with at count. We call f of one, and f of two. Then we print f dot calls. Pause and predict the output. Trace it. The name f is now the wrapper, so the attribute lives on it. Each call adds one. Two calls give two. The output is two. Gotcha: attach state to the wrapper, or use a closure variable. Each decorated function gets its own state.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-16": {
+   "narration": "Memoize by hand. Here memo takes f, and creates an empty dict called seen. Its wrapper takes n. If n is not in seen, it stores f of n in seen at n. Then it returns seen at n. Fib returns n if n is below two, else fib of n minus one plus fib of n minus two, and is decorated with at memo. We print fib of thirty. Pause and predict the output. Trace it. Each value is computed once, then reused from seen. The output is eight hundred thirty two thousand, and forty. Gotcha: a dict in the closure maps arguments to results, and arguments must be hashable.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-17": {
+   "narration": "At property as a getter. Here Rect has an init that stores w and h. Area is decorated with at property, and returns w times h. R is Rect of two, three. We print r dot area. Then we set r dot w to ten, and print r dot area again. Pause and predict the output. Trace it. Area is read without parentheses, and the method runs each time. At first it gives two times three, which is six. After w changes, it recomputes ten times three. The output is six, then thirty. Gotcha: a property is read without parentheses, so r dot area, not r dot area called. Derived values like area, balance and size in LLD classes use this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-18": {
+   "narration": "At property with a setter and validation. Here Account stores b in self dot balance. The getter returns self dot underscore balance. The setter, declared with at balance dot setter, raises ValueError with the message negative if v is below zero, otherwise it stores v. A is Account of five. In a try, we set a dot balance to minus one, and on ValueError we print ValueError and the message. Then we print a dot balance. Pause and predict the output. Trace it. The setter rejects minus one, so nothing is stored. The balance stays five. The output is: ValueError negative. Then five. Gotcha: the setter has the same name, and runs on every assignment, even inside init. Validating balance, capacity or price uses this.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-19": {
+   "narration": "Read only property. Here class A has x, decorated with at property, returning one. A is A called. In a try, we set a dot x to five. If AttributeError is raised, we print AttributeError. Then we print a dot x. Pause and predict the output. Trace it. There is no setter, so the assignment fails with AttributeError, and the except branch prints its name. Nothing changes, so a dot x is still one. The output is AttributeError, then one. Gotcha: assigning to a property that has no setter raises AttributeError. LLD classes use this for read only fields such as an id or a created at time.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-20": {
+   "narration": "At lru cache is a decorator. Here we import lru cache from functools. Fib is decorated with lru cache, with maxsize None, and computes the usual recursion. We print fib of fifty. Then we print whether fib dot cache info dot hits is above zero. In a try, we call fib on a list holding one, and print TypeError and its message. Pause and predict the output. Trace it. Repeated subcalls count as hits, so that is True. A list cannot be hashed, so the cache fails. The output is twelve billion, five hundred eighty six million, two hundred sixty nine thousand, and twenty five. Then True. Then TypeError, unhashable type: list. Gotcha: arguments must be hashable.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-21": {
+   "narration": "At classmethod and at staticmethod recap. Here class A has make, decorated with at classmethod, taking cls and returning cls called. It also has util, decorated with at staticmethod, taking x and returning x times two. We print the type name of A dot make called, and A dot util of four. Pause and predict the output. Trace it. Make receives the class itself as cls, so it builds an A, and its type name is A. Util receives only x, so four times two is eight. The output is A, eight. Gotcha: both are decorators that change how the first argument is passed. Classmethod passes cls, staticmethod passes nothing.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-22": {
+   "narration": "A decorator can be a class. Here Count has an init taking f, which stores f and sets n to zero. Its call method accepts star a, adds one to self dot n, and returns self dot f of star a. Sq returns x times x, and is decorated with at Count. We call sq of two. Then we print sq of three, and sq dot n. Pause and predict the output. Trace it. Sq is now a Count object. Two calls make n two, and the second returns nine. The output is nine, two. Gotcha: a class with init and call works as a decorator, with state stored on self.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  },
+  "deco-23": {
+   "narration": "Decorators run at definition time. Here deco takes f, and prints decorating with f dot name. It defines wrapper, which prints calling and returns f called. It returns wrapper. Go is decorated with at deco, and returns one. After that we print defined, and then call go. Pause and predict the output. Trace it. When the def of go runs, deco runs immediately and prints decorating go. Then the module prints defined. Only then does the call run the wrapper, which prints calling. The output is: decorating go, defined, calling. Gotcha: the decorator itself runs once when def is executed, not on each call. Only the wrapper runs per call.",
+   "cues": {
+    "code": [
+     "here",
+     1
+    ],
+    "run": [
+     "trace",
+     1
+    ],
+    "output": [
+     "output",
+     2
+    ],
+    "gotcha": [
+     "gotcha",
+     1
+    ]
+   }
+  }
+ },
+ "videos": [
+  {
+   "drills": [
+    "deco-01",
+    "deco-02",
+    "deco-03",
+    "deco-04",
+    "deco-05",
+    "deco-06",
+    "deco-07",
+    "deco-08",
+    "deco-09",
+    "deco-10",
+    "deco-11",
+    "deco-12",
+    "deco-13",
+    "deco-14",
+    "deco-15",
+    "deco-16",
+    "deco-17",
+    "deco-18",
+    "deco-19",
+    "deco-20",
+    "deco-21",
+    "deco-22",
+    "deco-23"
+   ],
+   "title": "Decorators, closures, property, lru cache",
+   "subtitle": "closures · decorators · property · lru cache",
+   "items": [
+    "Functions are values",
+    "Function as argument",
+    "Returning a function",
+    "Closure captures a variable",
+    "Closure in a loop trap",
+    "A decorator by hand",
+    "The at syntax is sugar",
+    "Pass arguments through",
+    "Forgetting return",
+    "A logging decorator",
+    "Decorators hide the name",
+    "functools wraps",
+    "Decorator with arguments",
+    "Stacked decorators",
+    "A decorator with state",
+    "Memoize by hand",
+    "property as a getter",
+    "property with a setter",
+    "Read only property",
+    "lru cache",
+    "classmethod, staticmethod",
+    "A decorator as a class",
+    "Runs at definition time"
+   ],
+   "map": "This is Python Drill for DSA, episode twenty eight. A quick reminder of how it works. Every drill is a few lines of code and a tiny input. You predict the output. Then we dry run it line by line, see the real output, and finish with the gotcha. The series has two parts. Part A is Python for DSA, sections one to eighteen. Part B is Python for LLD, sections nineteen to twenty five. We are in section twenty one, Decorators and Closures. You can practise every drill in the browser, in QBank. The link is in the description.",
+   "intro": "Today is section twenty one, Decorators and Closures. Twenty three drills on four ideas. First, functions as values, and closures that remember variables. Second, writing decorators by hand: the at syntax, passing arguments through, wraps, decorators with arguments, stacking and state. Third, property with getters, setters and read only fields. Fourth, lru cache, classmethod, staticmethod and class based decorators. Let's begin.",
+   "recap": "Let's recap the traps. One: pass f, not f with parentheses, or you pass the result. Two: a closure looks up its variable when it runs, so bind loop values with a default argument. Three: forget return in the wrapper, and the decorated function gives None. Four: without wraps, the name and docstring become the wrapper's. Five: at deco of three needs three levels, a factory, a decorator and a wrapper. Six: stacked decorators apply bottom up, but the outermost runs first. Seven: assigning to a property with no setter raises AttributeError. Eight: lru cache needs hashable arguments. Nine: the decorator runs once at definition time, only the wrapper runs per call. Next time, Inheritance part one begins section twenty two. Until then, practise all twenty three of these in QBank. The link is in the description.",
+   "recap_ids": [
+    "deco-02",
+    "deco-05",
+    "deco-09",
+    "deco-11",
+    "deco-13",
+    "deco-14",
+    "deco-19",
+    "deco-20",
+    "deco-23"
+   ],
+   "summary": "Decorators and Closures in Python Drill for DSA: 23 drills on functions as values, closures and the loop trap, writing decorators by hand, the at syntax, passing arguments and return values through, functools wraps, decorators with arguments, stacked and stateful decorators, memoization, property getters and setters, lru cache, classmethod, staticmethod and class based decorators. Predict the output, watch the dry run line by line, and learn the gotcha. Episode 28 of Python Drill for DSA, an exhaustive and approachable review of the Python you need for coding interviews (DSA and LLD)."
+  }
+ ]
+}
