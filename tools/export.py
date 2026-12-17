@@ -19,6 +19,8 @@ def main() -> int:
             blurb = "\n".join(lines[1:]).strip().replace("`", "")  # plain text for cards
         sections.append({"id": sdir.name, "title": title, "blurb": blurb, "drills": []})
     by_id = {s["id"]: s for s in sections}
+    vfile = ROOT / "videos.json"  # drill id -> {url, t, video}; written by the video pipeline after each upload
+    videos = json.loads(vfile.read_text()) if vfile.exists() else {}
     failed = 0
     for d in all_drills():
         out, err = run(d)
@@ -33,6 +35,7 @@ def main() -> int:
             "gotcha": m["gotcha"], "why": m.get("why", ""), "level": m.get("level", "core"), "runs": m.get("runs", "anywhere"),
             "code": d.code, "expected": d.expected, "trace": trace(d),
             "source": f"drills/{d.path.parent.name}/{d.path.name}",
+            **({"video": videos[m["id"]]} if m["id"] in videos else {}),
         })
     data = {"version": 1, "sections": [s for s in sections if s["drills"]]}
     out = ROOT / "dist" / "drills.json"
